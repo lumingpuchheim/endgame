@@ -229,6 +229,48 @@ def _shown(moves) -> str:
 # Writing the chapter
 # ---------------------------------------------------------------------------------------------
 
+def _used(seconds: float) -> str:
+    """Time spent on a move: m:ss, or h:mm:ss from an hour on (e.g. 1588 -> 26:28)."""
+    seconds = int(round(seconds))
+    hours, rest = divmod(seconds, 3600)
+    minutes, secs = divmod(rest, 60)
+    return f"{hours}:{minutes:02d}:{secs:02d}" if hours else f"{minutes}:{secs:02d}"
+
+
+def _time_control(text: str):
+    """(starting time, increment from which move, increment) in seconds, from a PGN TimeControl such as
+    "5400+30" or "120'/40m + 30'/end, 30/move from move 41". Unknown parts are None or 0."""
+    text = text or ""
+    m = re.match(r"\s*(\d+)(?:\+(\d+))?\s*$", text)                       # 5400+30
+    if m:
+        return int(m.group(1)), 1, int(m.group(2) or 0)
+    base = re.match(r"\s*(\d+)'", text)                                      # 120'/40m ...
+    inc = re.search(r"(\d+)(?:\"|s|)/move from move (\d+)", text)
+    return (int(base.group(1)) * 60 if base else None,
+            int(inc.group(2)) if inc else 1, int(inc.group(1)) if inc else 0)
+
+
+def _times_used(game) -> Dict[int, float]:
+    """{ply: seconds spent on that move}, from the [%clk] times after each move: the side's clock before
+    the move minus its clock after it, plus the increment. Moves whose time cannot be told are left out."""
+    base, inc_from, inc = _time_control(game.headers.get("TimeControl", ""))
+    before = {True: base, False: base}            # each side's clock before its next move
+    used: Dict[int, float] = {}
+    board = game.board()
+    for ply, node in enumerate(game.mainline()):
+        white = board.turn
+        clock = node.clock()
+        if clock is not None:
+            previous = before[white]
+            if previous is not None:
+                spent = previous - clock + (inc if board.fullmove_number >= inc_from else 0)
+                if spent >= 0:                     # a time bonus (e.g. after move 40) makes it unknowable
+                    used[ply] = spent
+            before[white] = clock
+        board.push(node.move)
+    return used
+
+
 def game_latex(name: str, folder: str, report: List[str]) -> str:
     """One game as LaTeX: heading, the moves with your comments between them, boards where you asked."""
     with open(os.path.join(folder, name + ".pgn"), encoding="utf-8") as handle:
@@ -259,13 +301,16 @@ def game_latex(name: str, folder: str, report: List[str]) -> str:
     run: List[str] = []
     resume = True                                   # write the move number of a black move after a break
     found = set()
-    for node in game.mainline():
+    used = _times_used(game)
+    for ply, node in enumerate(game.mainline()):
         move = node.move
         label = label_of(board, move)
         number = (f"{board.fullmove_number}." if board.turn
                   else (f"{board.fullmove_number}..." if resume else ""))
         mark = "".join(NAG.get(n, "") for n in sorted(node.nags))
-        run.append(number + figurines(board.san(move)) + mark)
+        spent = used.get(ply)       # from the [%clk] times in the PGN
+        shown = f"\\egclock{{{_used(spent)}}}" if spent is not None else ""
+        run.append(number + figurines(board.san(move)) + mark + shown)
         resume = False
         board.push(move)
         note = by_move.get(key(label))
@@ -397,6 +442,7 @@ MAIN = r"""\documentclass[11pt,a4paper,oneside]{memoir}
 % Both disappear when you fix the move.
 \providecommand{\nocheck}[1]{#1}
 \providecommand{\egx}{\ensuremath{\times}}    % the capture sign
+\providecommand{\egclock}[1]{\,{\scriptsize\color{muted}(#1)}}   % the time spent on a move, if the PGN has clock times
 \newcommand{\egbad}[1]{\textcolor{red}{\bfseries #1}}
 \newcommand{\egcheck}[1]{\marginpar{\raggedright\scriptsize\color{red}#1}}
 \hypersetup{pdftitle={@@TITLE@@}, pdfauthor={Ming Lu}}

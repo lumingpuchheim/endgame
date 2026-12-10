@@ -9,3 +9,4 @@ lasker-capablanca-1914
 fischer-unzicker-1970
 seirawan-kasparov-1989
 gukesh-sindarov-2026
+sindarov-gukesh-2026
