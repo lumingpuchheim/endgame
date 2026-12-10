@@ -22,9 +22,11 @@ import chess.pgn
 
 from .gamebook import FIGURE, GAMES
 
-# PGN's evaluation signs, as macros of the game book (see MAIN in gamebook.py)
-EVAL = {7: "\\egonly", 10: "\\egequal", 13: "\\egunclear", 14: "\\egwslight", 15: "\\egbslight",
-        16: "\\egwbetter", 17: "\\egbbetter", 18: "\\egwwins", 19: "\\egbwins", 40: "\\egattack"}
+# PGN's evaluation signs, written out as words in the notes (the book keeps only ! ? !! ?? !? ?!)
+EVAL = {10: "the position is equal", 13: "the position is unclear", 14: "White is slightly better",
+        15: "Black is slightly better", 16: "White is better", 17: "Black is better", 18: "White is winning",
+        19: "Black is winning", 40: "{side} has an attack"}
+ONLY_MOVE = 7
 MARK = {1: "!", 2: "?", 3: "!!", 4: "??", 5: "!?", 6: "?!"}
 DROP_HEADERS = ("StudyName", "ChapterName", "ChapterURL", "Annotator", "Orientation")
 _RESULT_NOTE = re.compile(r"^\s*(1-0|0-1|1/2-1/2)\s+(White wins|Black wins|The game is a draw)\.\s*")
@@ -59,8 +61,15 @@ def _san(board: chess.Board, node: chess.pgn.ChildNode) -> str:
     san = board.san(node.move)
     san = (FIGURE[san[0]] + san[1:] if san[0] in FIGURE else san).replace("#", "\\#")
     marks = "".join(MARK[n] for n in sorted(node.nags) if n in MARK)
-    evals = "".join(" " + EVAL[n] for n in sorted(node.nags) if n in EVAL)
-    return san + marks + evals
+    return san + marks
+
+
+def verdict(board: chess.Board, node: chess.pgn.ChildNode) -> str:
+    """The evaluation sign of a move as a sentence, e.g. 'White is slightly better.'; '' if none."""
+    side = "White" if board.turn else "Black"          # the side that made the move
+    words = (["the only move"] if ONLY_MOVE in node.nags else []) + \
+        [EVAL[n].format(side=side) for n in sorted(node.nags) if n in EVAL]
+    return " ".join(w[0].upper() + w[1:] + "." for w in words)
 
 
 def line_text(start: chess.pgn.ChildNode) -> str:
@@ -73,10 +82,11 @@ def line_text(start: chess.pgn.ChildNode) -> str:
         number = f"{board.fullmove_number}." if board.turn else (f"{board.fullmove_number}..." if resume else "")
         out.append(number + _san(board, node))
         resume = False
+        said = verdict(board, node)
         text = comment_text(node)
-        if text:
+        if said or text:
             out[-1] += ":"                  # so that a word of the comment is not read as the next move
-            out.append(text.replace("\n\n", " "))
+            out.append(" ".join(t for t in (said, text.replace("\n\n", " ")) if t))
             resume = True
         if subs:
             out += subs
@@ -164,6 +174,13 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
         board = node.parent.board()
         label = f"{board.fullmove_number}{'.' if board.turn else '...'}{board.san(node.move)}"
         parts = []
+        said = verdict(board, node)
+        if ONLY_MOVE in node.nags or said:
+            move = f"{board.fullmove_number}{'.' if board.turn else '...'}{_san(board, node)}"
+            only = ONLY_MOVE in node.nags
+            rest = said.split(". ", 1)[1] if only and ". " in said else ("" if only else said)
+            parts.append(" ".join(t for t in (f"{move} is the only move." if only else "",
+                                              f"After {move}: {rest[0].lower() + rest[1:]}" if rest else "") if t))
         text = comment_text(node)
         if text:
             parts.append(text)
@@ -186,7 +203,7 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
             copy.headers[key] = value
     target = copy
     for node in mainline[:last + 1]:
-        target = target.add_variation(node.move, nags={n for n in node.nags if n in MARK or n in EVAL})
+        target = target.add_variation(node.move, nags={n for n in node.nags if n in MARK})
         clock = node.clock()
         if clock is not None:
             target.set_clock(clock)

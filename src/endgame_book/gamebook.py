@@ -117,14 +117,26 @@ def check_comment(text: str, before: Dict[Tuple[int, bool], chess.Board],
     ends: List[Optional[chess.Board]] = []
     starts: List[Optional[chess.Board]] = []
     problems = []
+    def groups(pos: int) -> tuple:
+        """The parentheses open at pos: where each one starts."""
+        stack = []
+        for i, ch in enumerate(text[:pos]):
+            if ch == "(":
+                stack.append(i)
+            elif ch == ")" and stack:
+                stack.pop()
+        return tuple(stack)
+
     for r, (begin, _end, moves) in enumerate(runs):
         depth = text[:begin].count("(") - text[:begin].count(")")
+        opened = groups(begin)
         first = (moves[0][0], moves[0][1])
         candidates: List[chess.Board] = []
         for q in range(r - 1, -1, -1):                  # the line just before, or the one it branches off
             qdepth = text[:runs[q][0]].count("(") - text[:runs[q][0]].count(")")
-            if starts[q] is None or qdepth > depth:     # a side line closed before this one: not its start
-                continue
+            there = groups(runs[q][0])
+            if starts[q] is None or there != opened[:len(there)]:
+                continue                        # a side line in parentheses closed before this one: not its start
             board = starts[q].copy()
             for n, w, san in runs[q][2]:
                 if (n, w) == first:
@@ -409,31 +421,6 @@ def commented(path: str) -> bool:
     return any(note.text for note in notes)
 
 
-SYMBOLS = [   # (macro or sign, meaning), in the order of the legend
-    ("!", "a good move"), ("!!", "an excellent move"), ("?", "a mistake"), ("??", "a blunder"),
-    ("!?", "an interesting move"), ("?!", "a dubious move"),
-    ("\\egonly", "the only move"), ("\\egequal", "the position is equal"),
-    ("\\egunclear", "the position is unclear"),
-    ("\\egwslight", "White is slightly better"), ("\\egbslight", "Black is slightly better"),
-    ("\\egwbetter", "White is better"), ("\\egbbetter", "Black is better"),
-    ("\\egwwins", "White is winning"), ("\\egbwins", "Black is winning"),
-    ("\\egattack", "with an attack"),
-]
-
-
-def symbols_legend(games: str) -> str:
-    """The signs of the evaluation (the Informator's), explained once before the first game: only when
-    the book uses them."""
-    if not any(macro in games for macro, _ in SYMBOLS if macro.startswith("\\")):
-        return ""
-    rows = []
-    for sign, meaning in SYMBOLS:
-        if sign.startswith("\\") and sign not in games:
-            continue
-        rows.append(f"{sign} & {meaning} \\\\")
-    return ("\\section*{Symbols}\n\\begin{tabular}{@{}ll@{}}\n" + "\n".join(rows) + "\n\\end{tabular}\n")
-
-
 def chapter_latex(book: str, folder: str, report: List[str]) -> str:
     names = [l.strip() for l in open(os.path.join(folder, "games.txt"), encoding="utf-8")
              if l.strip() and not l.startswith("#")]
@@ -448,9 +435,6 @@ def chapter_latex(book: str, folder: str, report: List[str]) -> str:
             print(f"not yet   {name}: no comments yet, so it stays out of the book")
             continue
         games.append(game_latex(name, folder, report))
-    legend = symbols_legend("\n".join(games))
-    if legend:
-        parts.append(legend)
     parts += games
     body = "\n".join(parts)
     return library.link(body, library.units(), set(), ())
