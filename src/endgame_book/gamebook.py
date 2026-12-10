@@ -504,7 +504,7 @@ def build(book: str, compile_pdf: bool = True) -> int:
     new, total = boards.update(files=[chapter_path] + boards.tex_files(("lib",)), pdflatex=pdflatex)
     print(f"boards    {total} ({new} new)")
     title = _book_title(folder, book)
-    job = title.replace(" ", "-")
+    job = re.sub(r"[^A-Za-z0-9]+", "-", title).strip("-")      # a file name: no colon or other signs Windows forbids
     main = os.path.join(out_folder, "main.tex")
     with open(main, "w", encoding="utf-8") as handle:
         bib = ("\\chapter*{Bibliography}\\addcontentsline{toc}{chapter}{Bibliography}\n"
