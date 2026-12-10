@@ -8,7 +8,9 @@ their clock times and ! ? marks) and games/<book>/<name>.tex (the study's commen
 notes, in the format of gamebook.py: "@ <move>" and the text after that move). Boards are added where
 the reader needs one: before long analysis and at the turning points (moves marked ?, ?? or !!). A comment that says the
 player resigns ends the game there: what follows in the study is analysis and goes into the note.
-Run it again after you change the study: the files are written anew from the study."""
+Run it again after you change the study: the files are written anew from the study.
+If the book's folder has a language.json ({comment as in the study: comment as in the book}), the comments
+are printed in that wording; a comment you later change in the study is printed as you wrote it."""
 
 import argparse
 import io
@@ -49,9 +51,15 @@ def _escape(text: str) -> str:
     return text
 
 
+# Your comments in better English: {comment as in the study: comment as in the book}, from the book's
+# language.json. A comment you change in the study no longer matches and is printed as you wrote it.
+EDITED: dict = {}
+
+
 def comment_text(node: chess.pgn.GameNode) -> str:
     """The comment without [%clk] and other commands, as paragraphs of LaTeX."""
-    text = re.sub(r"\[%[^\]]*\]", "", node.comment or "")
+    text = re.sub(r"\[%[^\]]*\]", "", node.comment or "").strip()
+    text = EDITED.get(text, text)
     text = _RESULT_NOTE.sub("", text.strip()).strip()
     paragraphs = [p.strip() for p in re.split(r"\s*\n\s*", text) if p.strip()]
     return "\n\n".join(_escape(p) for p in paragraphs)
@@ -214,6 +222,11 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
 def run(pgn_path: str, book: str, players: List[str], title: Optional[str], event_short: str) -> int:
     folder = os.path.join(GAMES, book)
     os.makedirs(folder, exist_ok=True)
+    edits = os.path.join(folder, "language.json")
+    if os.path.exists(edits):
+        import json
+        with open(edits, encoding="utf-8") as handle:
+            EDITED.update(json.load(handle))
     names = []
     with open(pgn_path, encoding="utf-8") as handle:
         while True:
