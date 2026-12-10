@@ -31,7 +31,10 @@ from . import boards, compile as tex, library
 from .notecheck import plain, runs_of_moves, bare_move
 
 GAMES = "games"
-NAG = {1: "!", 2: "?", 3: "!!", 4: "??", 5: "!?", 6: "?!"}
+NAG = {1: "!", 2: "?", 3: "!!", 4: "??", 5: "!?", 6: "?!",
+       # evaluation signs, e.g. from a lichess study: macros defined in MAIN
+       7: " \\egonly", 10: " \\egequal", 13: " \\egunclear", 14: " \\egwslight", 15: " \\egbslight",
+       16: " \\egwbetter", 17: " \\egbbetter", 18: " \\egwwins", 19: " \\egbwins", 40: " \\egattack"}
 FIGURE = {"K": "\\K ", "Q": "\\Q ", "R": "\\R ", "B": "\\B ", "N": "\\N "}
 
 
@@ -120,7 +123,7 @@ def check_comment(text: str, before: Dict[Tuple[int, bool], chess.Board],
         candidates: List[chess.Board] = []
         for q in range(r - 1, -1, -1):                  # the line just before, or the one it branches off
             qdepth = text[:runs[q][0]].count("(") - text[:runs[q][0]].count(")")
-            if starts[q] is None:
+            if starts[q] is None or qdepth > depth:     # a side line closed before this one: not its start
                 continue
             board = starts[q].copy()
             for n, w, san in runs[q][2]:
@@ -310,7 +313,7 @@ def game_latex(name: str, folder: str, report: List[str]) -> str:
         mark = "".join(NAG.get(n, "") for n in sorted(node.nags))
         spent = used.get(ply)       # from the [%clk] times in the PGN
         shown = f"\\egclock{{{_used(spent)}}}" if spent is not None else ""
-        run.append(number + figurines(board.san(move)) + mark + shown)
+        run.append(number + figurines(board.san(move)).replace("#", "\\#") + mark + shown)
         resume = False
         board.push(move)
         note = by_move.get(key(label))
@@ -443,6 +446,18 @@ MAIN = r"""\documentclass[11pt,a4paper,oneside]{memoir}
 \providecommand{\nocheck}[1]{#1}
 \providecommand{\egx}{\ensuremath{\times}}    % the capture sign
 \providecommand{\egclock}[1]{\,{\scriptsize\color{muted}(#1)}}   % the time spent on a move, if the PGN has clock times
+% evaluation signs: = equal, ∞ unclear, +=/=+ slightly better, ± ∓ clearly better, +- -+ winning,
+% a box for the only move, an arrow for an attack
+\providecommand{\egequal}{\ensuremath{=}}
+\providecommand{\egunclear}{\ensuremath{\infty}}
+\providecommand{\egwslight}{\ensuremath{+\!=}}
+\providecommand{\egbslight}{\ensuremath{=\!+}}
+\providecommand{\egwbetter}{\ensuremath{\pm}}
+\providecommand{\egbbetter}{\ensuremath{\mp}}
+\providecommand{\egwwins}{\ensuremath{+-}}
+\providecommand{\egbwins}{\ensuremath{-+}}
+\providecommand{\egonly}{\tikz[baseline=-0.1ex]\draw (0,0) rectangle (0.55em,0.55em);}
+\providecommand{\egattack}{\ensuremath{\rightarrow}}
 \newcommand{\egbad}[1]{\textcolor{red}{\bfseries #1}}
 \newcommand{\egcheck}[1]{\marginpar{\raggedright\scriptsize\color{red}#1}}
 \hypersetup{pdftitle={@@TITLE@@}, pdfauthor={Ming Lu}}
@@ -454,9 +469,7 @@ MAIN = r"""\documentclass[11pt,a4paper,oneside]{memoir}
 \mainmatter
 \input{@@CHAPTER@@}
 \backmatter
-\chapter*{Bibliography}\addcontentsline{toc}{chapter}{Bibliography}
-\printbibliography[heading=bibempty]
-\printglossary[title={Glossary}]
+@@BIB@@\printglossary[title={Glossary}]
 \printindex
 \end{document}
 """
@@ -494,7 +507,10 @@ def build(book: str, compile_pdf: bool = True) -> int:
     job = title.replace(" ", "-")
     main = os.path.join(out_folder, "main.tex")
     with open(main, "w", encoding="utf-8") as handle:
-        handle.write(MAIN.replace("@@TITLE@@", title).replace("@@CHAPTER@@", chapter_path.replace(os.sep, "/")))
+        bib = ("\\chapter*{Bibliography}\\addcontentsline{toc}{chapter}{Bibliography}\n"
+               "\\printbibliography[heading=bibempty]\n") if "\\cite{" in chapter else ""    # only a book that cites
+        handle.write(MAIN.replace("@@TITLE@@", title).replace("@@CHAPTER@@", chapter_path.replace(os.sep, "/"))
+                     .replace("@@BIB@@", bib))
     tex.OUT = os.path.join(out_folder, "build")
     os.makedirs(tex.OUT, exist_ok=True)
     for number in range(1, tex.MAX_PASSES + 1):

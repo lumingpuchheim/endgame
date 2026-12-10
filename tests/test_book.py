@@ -1110,3 +1110,17 @@ def test_game_book_check_and_mate_signs():
     assert len(missing) == 1 and "30.Re8 mates: write 30.Re8#" in missing[0]
     extra = check_comment("30.\\R e7+ is slow.", before)
     assert len(extra) == 1 and "gives no check" in extra[0]
+
+
+def test_study_import_notes_and_resignation():
+    import io
+    import chess.pgn
+    from endgame_book.study_import import convert
+    pgn = ('[White "Gukesh D"]\n[Black "Sindarov, Javokhir"]\n[Round "6.1"]\n[Date "2026.11.11"]\n[Result "0-1"]\n\n'
+           '1. e4 { [%clk 1:59:55] } 1... e5 { [%clk 1:59:00] } 2. Nf3 { Leko: natural. } '
+           '(2. Bc4 Nf6 $10 { c2 is fine. }) 2... Nc6 { Gukesh resigns. } 3. Bb5 a6 0-1')
+    name, moves, notes = convert(chess.pgn.read_game(io.StringIO(pgn)), "World Championship 2026")
+    assert name == "gukesh-sindarov-2026-game6"
+    assert "[%clk" in moves and "Bb5" not in moves                   # the game ends where he resigns
+    assert "@ 1...e5\n2.\\B c4 \\N f6 \\egequal: c2 is fine." in notes   # a word after a line is kept apart
+    assert "@ 2...Nc6\nGukesh resigns.\n\n3.\\B b5 a6." in notes        # the rest is analysis

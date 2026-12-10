@@ -1,0 +1,217 @@
+"""A lichess study (exported as PGN) as a book of games for the game book builder.
+
+    python -m endgame_book.study_import <study.pgn> <book> [--players Gukesh Sindarov] [--title "..."]
+    (or scripts\\import_study.bat ...)
+
+Each game of the study whose players match --players becomes games/<book>/<name>.pgn (the moves with
+their clock times and ! ? marks) and games/<book>/<name>.tex (the study's comments and side lines as
+notes, in the format of gamebook.py: "@ <move>" and the text after that move). A comment that says the
+player resigns ends the game there: what follows in the study is analysis and goes into the note.
+Run it again after you change the study: the files are written anew from the study."""
+
+import argparse
+import io
+import os
+import re
+import sys
+from typing import List, Optional
+
+import chess
+import chess.pgn
+
+from .gamebook import FIGURE, GAMES
+
+# PGN's evaluation signs, as macros of the game book (see MAIN in gamebook.py)
+EVAL = {7: "\\egonly", 10: "\\egequal", 13: "\\egunclear", 14: "\\egwslight", 15: "\\egbslight",
+        16: "\\egwbetter", 17: "\\egbbetter", 18: "\\egwwins", 19: "\\egbwins", 40: "\\egattack"}
+MARK = {1: "!", 2: "?", 3: "!!", 4: "??", 5: "!?", 6: "?!"}
+DROP_HEADERS = ("StudyName", "ChapterName", "ChapterURL", "Annotator", "Orientation")
+_RESULT_NOTE = re.compile(r"^\s*(1-0|0-1|1/2-1/2)\s+(White wins|Black wins|The game is a draw)\.\s*")
+_SAN_IN_TEXT = re.compile(r"(?<![\w\\])(?:(\d+\.(?:\.\.)?)\s?)?([KQRBN])(x?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)(?![\w])")
+
+
+_NUMBERED_IN_TEXT = re.compile(r"(?<![\w.])(\d+\.(?:\.\.)?)\s?((?:\\[KQRBN] )?(?:[a-h]?x?[a-h][1-8](?:=[QRBN])?|O-O(?:-O)?)[+#]?)")
+
+
+def _escape(text: str) -> str:
+    """Plain text as LaTeX; moves like Rxf3 or 18. Bxh7 as in your notes (\\R xf3, 18.\\B xh7)."""
+    text = text.replace("\\", "/")
+    for ch in "&%$#_{}":
+        text = text.replace(ch, "\\" + ch)
+    text = text.replace("~", "-").replace("^", "")
+
+    text = _SAN_IN_TEXT.sub(lambda m: f"{m.group(1) or ''}\\{m.group(2)} {m.group(3)}", text)
+    # a move named in the text ("didn't take 18. Bxh7 seriously") is not a line to check
+    text = _NUMBERED_IN_TEXT.sub(lambda m: f"\\nocheck{{{m.group(1)}{m.group(2)}}}", text)
+    return text
+
+
+def comment_text(node: chess.pgn.GameNode) -> str:
+    """The comment without [%clk] and other commands, as paragraphs of LaTeX."""
+    text = re.sub(r"\[%[^\]]*\]", "", node.comment or "")
+    text = _RESULT_NOTE.sub("", text.strip()).strip()
+    paragraphs = [p.strip() for p in re.split(r"\s*\n\s*", text) if p.strip()]
+    return "\n\n".join(_escape(p) for p in paragraphs)
+
+
+def _san(board: chess.Board, node: chess.pgn.ChildNode) -> str:
+    san = board.san(node.move)
+    san = (FIGURE[san[0]] + san[1:] if san[0] in FIGURE else san).replace("#", "\\#")
+    marks = "".join(MARK[n] for n in sorted(node.nags) if n in MARK)
+    evals = "".join(" " + EVAL[n] for n in sorted(node.nags) if n in EVAL)
+    return san + marks + evals
+
+
+def line_text(start: chess.pgn.ChildNode) -> str:
+    """A side line from `start` on, with its comments, and its own side lines in parentheses right after
+    the move they replace, as in PGN."""
+    out: List[str] = []
+    node, resume, subs = start, True, []
+    while True:
+        board = node.parent.board()
+        number = f"{board.fullmove_number}." if board.turn else (f"{board.fullmove_number}..." if resume else "")
+        out.append(number + _san(board, node))
+        resume = False
+        text = comment_text(node)
+        if text:
+            out[-1] += ":"                  # so that a word of the comment is not read as the next move
+            out.append(text.replace("\n\n", " "))
+            resume = True
+        if subs:
+            out += subs
+            resume = True
+        if not node.variations:
+            return " ".join(out)
+        subs = [f"({line_text(v)})" for v in node.variations[1:]]
+        if subs:
+            out[-1] = out[-1].rstrip(":")
+        node = node.variations[0]
+
+
+def _closed(line: str) -> str:
+    """A line ends with a full stop, so that the next one is not read as its continuation."""
+    line = line.rstrip()
+    return line if line[-1:] in ".!?)" and not re.search(r"\d\.\S*[!?]$|[a-h][1-8][!?]+$", line) else line + "."
+
+
+def _last_name(name: str) -> str:
+    """'Sindarov, Javokhir' -> 'Sindarov'; 'Gukesh D' -> 'Gukesh'; 'Magnus Carlsen' -> 'Carlsen'."""
+    if "," in name:
+        return name.split(",")[0].strip()
+    parts = name.split()
+    if len(parts) == 2 and len(parts[1]) == 1:
+        return parts[0]
+    return parts[-1] if parts else name
+
+
+def _display(name: str) -> str:
+    """'Sindarov, Javokhir' -> 'J. Sindarov'; 'Gukesh D' -> 'D. Gukesh'."""
+    if "," in name:
+        last, first = [p.strip() for p in name.split(",", 1)]
+        return f"{first[:1]}. {last}"
+    parts = name.split()
+    if len(parts) == 2 and len(parts[1]) == 1:          # 'Gukesh D'
+        return f"{parts[1]}. {parts[0]}"
+    return f"{parts[0][:1]}. {' '.join(parts[1:])}" if len(parts) > 1 else name
+
+
+def convert(game: chess.pgn.Game, event_short: str) -> tuple:
+    """(name, pgn text, notes text) for one game of the study."""
+    h = game.headers
+    year = (h.get("UTCDate") or h.get("Date") or "????")[:4]
+    rnd = h.get("Round", "").split(".")[0]
+    white, black = _last_name(h.get("White", "")), _last_name(h.get("Black", ""))
+    name = f"{white}-{black}-{year}" + (f"-game{rnd}" if rnd.isdigit() else "")
+    name = re.sub(r"[^a-z0-9-]", "", name.lower())
+
+    # the game ends where a comment says the player resigns; the rest is analysis
+    mainline = list(game.mainline())
+    cut = None
+    for i, node in enumerate(mainline):
+        if re.search(r"\bresigns?\b", node.comment or "", re.I) and i + 1 < len(mainline):
+            cut = i
+            break
+
+    notes = [f"% {_display(h.get('White', ''))} - {_display(h.get('Black', ''))}, {event_short}: notes from the lichess "
+             f"study, written by study_import.py (run it again after changing the study)."]
+    title = f"{_display(h.get('White', ''))} - {_display(h.get('Black', ''))}, {event_short}" + \
+            (f", game {rnd}" if rnd.isdigit() else "")
+    notes.append(f"@ title | {title}")
+    start = comment_text(game)
+    if start:
+        notes += ["", "@ start", start]
+    last = cut if cut is not None else len(mainline) - 1
+    for i in range(last + 1):
+        node = mainline[i]
+        board = node.parent.board()
+        label = f"{board.fullmove_number}{'.' if board.turn else '...'}{board.san(node.move)}"
+        parts = []
+        text = comment_text(node)
+        if text:
+            parts.append(text)
+        if i < last:
+            parts += [_closed(line_text(v)) for v in node.variations[1:]]
+        else:
+            # after the last move: what the study goes on with is analysis
+            if node.variations:
+                parts.append(_closed(line_text(node.variations[0])))
+        if parts:
+            notes += ["", f"@ {label}", "\n\n".join(parts)]
+
+    # the moves of the game, with clocks and ! ? marks
+    copy = chess.pgn.Game()
+    for key, value in h.items():
+        if key not in DROP_HEADERS:
+            copy.headers[key] = value
+    target = copy
+    for node in mainline[:last + 1]:
+        target = target.add_variation(node.move, nags={n for n in node.nags if n in MARK or n in EVAL})
+        clock = node.clock()
+        if clock is not None:
+            target.set_clock(clock)
+    pgn = copy.accept(chess.pgn.StringExporter(headers=True, variations=False, comments=True))
+    return name, pgn + "\n", "\n".join(notes) + "\n"
+
+
+def run(pgn_path: str, book: str, players: List[str], title: Optional[str], event_short: str) -> int:
+    folder = os.path.join(GAMES, book)
+    os.makedirs(folder, exist_ok=True)
+    names = []
+    with open(pgn_path, encoding="utf-8") as handle:
+        while True:
+            game = chess.pgn.read_game(handle)
+            if game is None:
+                break
+            who = (game.headers.get("White", "") + " " + game.headers.get("Black", "")).lower()
+            if players and not all(p.lower() in who for p in players):
+                continue
+            name, pgn, notes = convert(game, event_short)
+            for ext, text in ((".pgn", pgn), (".tex", notes)):
+                with open(os.path.join(folder, name + ext), "w", encoding="utf-8") as out:
+                    out.write(text)
+            names.append(name)
+            print(f"written   {os.path.join(folder, name)}.pgn and .tex")
+    with open(os.path.join(folder, "games.txt"), "w", encoding="utf-8") as out:
+        out.write("# The games of this book, in order: one name per line (name.pgn and name.tex).\n")
+        out.write("".join(n + "\n" for n in names))
+    if title:
+        with open(os.path.join(folder, "title.tex"), "w", encoding="utf-8") as out:
+            out.write(f"\\newcommand{{\\gbtitle}}{{{title}}}\n")
+    print(f"{len(names)} games in {folder}. Build the book with: scripts\\make_games.bat {book}")
+    return 0 if names else 1
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m endgame_book.study_import",
+                                     description="Turn a lichess study (PGN) into a book of games.")
+    parser.add_argument("pgn", help="the study, downloaded from lichess as PGN")
+    parser.add_argument("book", help="the folder under games/ to write, e.g. gukesh-sindarov-2026")
+    parser.add_argument("--players", nargs="*", default=[], help="only games of these players, e.g. Gukesh Sindarov")
+    parser.add_argument("--title", help="the book's title")
+    parser.add_argument("--event", default="World Championship 2026", help="the event as the headings show it")
+    args = parser.parse_args(argv)
+    return run(args.pgn, args.book, args.players, args.title, args.event)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
