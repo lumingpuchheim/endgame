@@ -504,6 +504,8 @@ MAIN = r"""\documentclass[11pt,a4paper,oneside]{memoir}
 \makeatother
 % What a commentator or a player said: the name in small capitals, the words in italics
 \providecommand{\egquote}[2]{\textsc{#1}: {\itshape #2}}
+% An important idea ([prophylaxis] in a lichess study): in the margin, as in the endgame books
+\providecommand{\egidea}[1]{\marginpar{\raggedright\scriptsize\color{ocre}\textbf{Top idea}\\ #1}}
 % A lesson, for chess and for life (a comment that starts with "Lesson:" in a lichess study): in a box
 \providecommand{\eglesson}[1]{\par\medskip\noindent\colorbox{ocre!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
   {\color{ocre}\bfseries Lesson.}\ #1}}\par\medskip}

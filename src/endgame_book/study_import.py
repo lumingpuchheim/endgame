@@ -49,6 +49,7 @@ def _escape(text: str) -> str:
     text = text.replace("~", "-").replace("^", "")
 
     text = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text)       # **the point** in bold
+    text = re.sub(r"\s*\[([a-z][a-z-]*)\]", lambda m: _idea(m.group(1)), text)      # [prophylaxis]: an idea
     # what someone said: Leko: “...” in the commentators' own voice
     text = re.sub(r"\b((?:[A-Z][a-z]+ )?[A-Z][a-z]+):\s*(“[^”]*”)", lambda m: f"\\egquote{{{m.group(1)}}}{{{m.group(2)}}}"
                   if m.group(1).split()[-1] in SPEAKERS else m.group(0), text)
@@ -61,12 +62,38 @@ def _escape(text: str) -> str:
 # Your comments in better English: {comment as in the study: comment as in the book}, from the book's
 # language.json. A comment you change in the study no longer matches and is printed as you wrote it.
 EDITED: dict = {}
+CURRENT = {"game": ""}           # the game being converted: "<name>|<comment>" in language.json is for it alone
+WARNINGS: List[str] = []
+
+
+def _glossary() -> dict:
+    """{key: name} of the glossary entries (lib/glossary.tex)."""
+    path = os.path.join("lib", "glossary.tex")
+    text = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+    return dict(re.findall(r"\\newglossaryentry\{([^}]*)\}\{name=\{([^}]*)\}", text))
+
+
+GLOSSARY = _glossary()
+
+
+def _idea(key: str) -> str:
+    """[prophylaxis] in a comment: an important idea, in the margin as a Top idea, linked to the glossary
+    and in the index (e.g. under Strategy)."""
+    name = GLOSSARY.get(key)
+    if name is None:
+        WARNINGS.append(f"[{key}] has no glossary entry in lib/glossary.tex")
+        return f"\\egidea{{{key.replace('-', ' ')}}}\\index{{Ideas!{key.replace('-', ' ').capitalize()}}}"
+    m = re.match(r"(.*?)\s*\(([^)]*)\)\s*$", name)
+    entry, kind = (m.group(1), m.group(2)) if m else (name, "")
+    entry = entry[:1].upper() + entry[1:]
+    index = f"{kind[:1].upper() + kind[1:]}!{entry}" if kind else entry
+    return f"\\egidea{{\\term{{{key}}}}}\\index{{{index}}}"
 
 
 def comment_text(node: chess.pgn.GameNode) -> str:
     """The comment without [%clk] and other commands, as paragraphs of LaTeX."""
     text = re.sub(r"\[%[^\]]*\]", "", node.comment or "").strip()
-    text = EDITED.get(text, text)
+    text = EDITED.get(f"{CURRENT['game']}|{text}", EDITED.get(text, text))
     text = _RESULT_NOTE.sub("", text.strip()).strip()
     paragraphs = [p.strip() for p in re.split(r"\s*\n\s*", text) if p.strip()]
     out, takeaways = [], None
@@ -188,6 +215,7 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
     white, black = _last_name(h.get("White", "")), _last_name(h.get("Black", ""))
     name = f"{white}-{black}-{year}" + (f"-game{rnd}" if rnd.isdigit() else "")
     name = re.sub(r"[^a-z0-9-]", "", name.lower())
+    CURRENT["game"] = name
 
     # the game ends where a comment says the player resigns; the rest is analysis
     mainline = list(game.mainline())
@@ -244,6 +272,13 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
         if bodies[i] or boards[i]:
             notes += ["", f"@ {label}" + (" | board" if boards[i] else "")] + (["\n\n".join(bodies[i])] if bodies[i] else [])
 
+    # the game's summary ("What I take away") goes after the result, wherever the comment stood
+    for i, note in enumerate(notes):
+        cut_at = note.find("\\subsection*{What I take away}")
+        if cut_at > 0 and not end_text:
+            stop = note.index("\\end{itemize}", cut_at) + len("\\end{itemize}")
+            end_text = note[cut_at:stop]
+            notes[i] = (note[:cut_at].rstrip() + "\n\n" + note[stop:].lstrip()).strip()
     if end_text:
         notes += ["", "@ end", end_text]
 
@@ -291,6 +326,8 @@ def run(pgn_path: str, book: str, players: List[str], title: Optional[str], even
     if title:
         with open(os.path.join(folder, "title.tex"), "w", encoding="utf-8") as out:
             out.write(f"\\newcommand{{\\gbtitle}}{{{title}}}\n")
+    for warning in dict.fromkeys(WARNINGS):
+        print("warning   " + warning)
     print(f"{len(names)} games in {folder}. Build the book with: scripts\\make_games.bat {book}")
     return 0 if names else 1
 
