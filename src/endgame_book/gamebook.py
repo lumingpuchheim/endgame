@@ -252,6 +252,22 @@ def _used(seconds: float) -> str:
     return f"{hours}:{minutes:02d}:{secs:02d}" if hours else f"{minutes}:{secs:02d}"
 
 
+def _left(seconds: float) -> str:
+    """Time left on a clock as h:mm (1:59) or, under an hour, m:ss (43:28)."""
+    seconds = int(seconds)
+    return f"{seconds // 3600}:{seconds % 3600 // 60:02d}" if seconds >= 3600 else f"{seconds // 60}:{seconds % 60:02d}"
+
+
+def _surname(name: str) -> str:
+    """'Sindarov, Javokhir' -> 'Sindarov'; 'Gukesh D' -> 'Gukesh'; 'Magnus Carlsen' -> 'Carlsen'."""
+    if "," in name:
+        return name.split(",")[0].strip()
+    parts = name.split()
+    if len(parts) == 2 and len(parts[1]) == 1:
+        return parts[0]
+    return parts[-1] if parts else name
+
+
 def _time_control(text: str):
     """(starting time, increment from which move, increment) in seconds, from a PGN TimeControl such as
     "5400+30" or "120'/40m + 30'/end, 30/move from move 41". Unknown parts are None or 0."""
@@ -317,6 +333,8 @@ def game_latex(name: str, folder: str, report: List[str]) -> str:
     resume = True                                   # write the move number of a black move after a break
     found = set()
     used = _times_used(game)
+    left = {True: None, False: None}                # each side's clock after its last move
+    players = {True: _surname(h.get("White", "")), False: _surname(h.get("Black", ""))}
     for ply, node in enumerate(game.mainline()):
         move = node.move
         label = label_of(board, move)
@@ -327,6 +345,8 @@ def game_latex(name: str, folder: str, report: List[str]) -> str:
         shown = f"\\egclock{{{_used(spent)}}}" if spent is not None else ""
         run.append(number + figurines(board.san(move)).replace("#", "\\#") + mark + shown)
         resume = False
+        if node.clock() is not None:
+            left[board.turn] = node.clock()
         board.push(move)
         note = by_move.get(key(label))
         if note is None:
@@ -338,6 +358,8 @@ def game_latex(name: str, folder: str, report: List[str]) -> str:
         if note.board:
             if note.exercise:
                 out.append(f"% exercise: {name} {label}")
+            if left[True] is not None and left[False] is not None:   # the clocks, above the board
+                out.append(f"\\egclocks{{{players[True]} {_left(left[True])}}}{{{players[False]} {_left(left[False])}}}")
             out.append(f"\\diagram[{name}-{_slug(label)}]{{{board.fen()}}}")
         problems = check_comment(note.text, before, board)
         if note.text:
@@ -472,6 +494,12 @@ MAIN = r"""\documentclass[11pt,a4paper,oneside]{memoir}
 \providecommand{\egbwins}{\ensuremath{-+}}
 \providecommand{\egonly}{\tikz[baseline=-0.1ex]\draw (0,0) rectangle (0.55em,0.55em);}
 \providecommand{\egattack}{\ensuremath{\rightarrow}}
+% The clocks above a board: time left for White and for Black (if the PGN has clock times)
+\makeatletter
+\newcommand{\egclocks}[2]{\def\eg@game{{\small\color{muted}Time left: #1 \textbullet{} #2}\par\nopagebreak}}
+\makeatother
+% What a commentator or a player said: the name in small capitals, the words in italics
+\providecommand{\egquote}[2]{\textsc{#1}: {\itshape #2}}
 % A lesson, for chess and for life (a comment that starts with "Lesson:" in a lichess study): in a box
 \providecommand{\eglesson}[1]{\par\medskip\noindent\colorbox{ocre!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
   {\color{ocre}\bfseries Lesson.}\ #1}}\par\medskip}

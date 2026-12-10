@@ -30,6 +30,9 @@ EVAL = {10: "the position is equal", 13: "the position is unclear", 14: "White i
         19: "Black is winning", 40: "{side} has an attack"}
 ONLY_MOVE = 7
 MARK = {1: "!", 2: "?", 3: "!!", 4: "??", 5: "!?", 6: "?!"}
+# people whose words the notes quote; "Leko: “...”" is shown as their own voice
+SPEAKERS = {"Leko", "Svidler", "Niemann", "Sutovsky", "Ashley", "Carlsen", "Gukesh", "Sindarov", "Kramnik"}
+LONG_LINE = 10          # a side line of this many half-moves or more ends with a board of its last position
 DROP_HEADERS = ("StudyName", "ChapterName", "ChapterURL", "Annotator", "Orientation")
 _RESULT_NOTE = re.compile(r"^\s*(1-0|0-1|1/2-1/2)\s+(White wins|Black wins|The game is a draw)\.\s*")
 _SAN_IN_TEXT = re.compile(r"(?<![\w\\])(?:(\d+\.(?:\.\.)?)\s?)?([KQRBN])(x?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?)(?![\w])")
@@ -46,6 +49,9 @@ def _escape(text: str) -> str:
     text = text.replace("~", "-").replace("^", "")
 
     text = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text)       # **the point** in bold
+    # what someone said: Leko: “...” in the commentators' own voice
+    text = re.sub(r"\b((?:[A-Z][a-z]+ )?[A-Z][a-z]+):\s*(“[^”]*”)", lambda m: f"\\egquote{{{m.group(1)}}}{{{m.group(2)}}}"
+                  if m.group(1).split()[-1] in SPEAKERS else m.group(0), text)
     text = _SAN_IN_TEXT.sub(lambda m: f"{m.group(1) or ''}\\{m.group(2)} {m.group(3)}", text)
     # a move named in the text ("didn't take 18. Bxh7 seriously") is not a line to check
     text = _NUMBERED_IN_TEXT.sub(lambda m: f"\\nocheck{{{m.group(1)}{m.group(2)}}}", text)
@@ -139,6 +145,14 @@ def _needs_board(node: chess.pgn.ChildNode, has_next: bool, since_last: int) -> 
     return analysis >= 8 and since_last >= 6
 
 
+def _end_board(start: chess.pgn.ChildNode) -> str:
+    """After a long side line, a board of where it ends."""
+    node, plies = start, 1
+    while node.variations:
+        node, plies = node.variations[0], plies + 1
+    return f"\n\n\\diagram{{{node.board().fen()}}}" if plies >= LONG_LINE else ""
+
+
 def _closed(line: str) -> str:
     """A line ends with a full stop, so that the next one is not read as its continuation."""
     line = line.rstrip()
@@ -213,9 +227,9 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
         if text:
             parts.append(text)
         alternatives = node.parent.variations[1:]
-        parts += [_closed(line_text(v)) for v in alternatives]
+        parts += [_closed(line_text(v)) + _end_board(v) for v in alternatives]
         if i == last and node.variations:          # after the last move: what the study goes on with is analysis
-            parts.append(_closed(line_text(node.variations[0])))
+            parts.append(_closed(line_text(node.variations[0])) + _end_board(node.variations[0]))
         elif i == last and text and not alternatives:
             parts.pop()                             # the comment on the last move sums up the game:
             end_text = text                         # it goes after the result
