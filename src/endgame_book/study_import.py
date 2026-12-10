@@ -194,10 +194,13 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
     last = cut if cut is not None else len(mainline) - 1
     last_board = -99
     end_text = ""
+    # each move's note: its evaluation, its comment, then the other moves that were possible instead of
+    # it (as in PGN: 1.e4 (1.d4 is another possibility)); a board goes into the note before, where
+    # those side lines start
+    bodies, boards = [], [False] * (last + 1)
     for i in range(last + 1):
         node = mainline[i]
         board = node.parent.board()
-        label = f"{board.fullmove_number}{'.' if board.turn else '...'}{board.san(node.move)}"
         parts = []
         said = verdict(board, node)
         if ONLY_MOVE in node.nags or said:
@@ -209,20 +212,23 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
         text = comment_text(node)
         if text:
             parts.append(text)
-        if i < last:
-            parts += [_closed(line_text(v)) for v in node.variations[1:]]
-        else:
-            # after the last move: what the study goes on with is analysis
-            if node.variations:
-                parts.append(_closed(line_text(node.variations[0])))
-        if i == last and text and parts and parts[-1] == text:
+        alternatives = node.parent.variations[1:]
+        parts += [_closed(line_text(v)) for v in alternatives]
+        if i == last and node.variations:          # after the last move: what the study goes on with is analysis
+            parts.append(_closed(line_text(node.variations[0])))
+        elif i == last and text and not alternatives:
             parts.pop()                             # the comment on the last move sums up the game:
             end_text = text                         # it goes after the result
-        if parts:
-            board_here = _needs_board(node, i < last, i - last_board)
-            if board_here:
-                last_board = i
-            notes += ["", f"@ {label}" + (" | board" if board_here else ""), "\n\n".join(parts)]
+        bodies.append(parts)
+        if i > 0 and _needs_board(mainline[i - 1], True, i - 1 - last_board):
+            boards[i - 1] = True
+            last_board = i - 1
+    for i in range(last + 1):
+        node = mainline[i]
+        board = node.parent.board()
+        label = f"{board.fullmove_number}{'.' if board.turn else '...'}{board.san(node.move)}"
+        if bodies[i] or boards[i]:
+            notes += ["", f"@ {label}" + (" | board" if boards[i] else "")] + (["\n\n".join(bodies[i])] if bodies[i] else [])
 
     if end_text:
         notes += ["", "@ end", end_text]
