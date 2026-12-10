@@ -45,6 +45,7 @@ def _escape(text: str) -> str:
         text = text.replace(ch, "\\" + ch)
     text = text.replace("~", "-").replace("^", "")
 
+    text = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text)       # **the point** in bold
     text = _SAN_IN_TEXT.sub(lambda m: f"{m.group(1) or ''}\\{m.group(2)} {m.group(3)}", text)
     # a move named in the text ("didn't take 18. Bxh7 seriously") is not a line to check
     text = _NUMBERED_IN_TEXT.sub(lambda m: f"\\nocheck{{{m.group(1)}{m.group(2)}}}", text)
@@ -62,7 +63,22 @@ def comment_text(node: chess.pgn.GameNode) -> str:
     text = EDITED.get(text, text)
     text = _RESULT_NOTE.sub("", text.strip()).strip()
     paragraphs = [p.strip() for p in re.split(r"\s*\n\s*", text) if p.strip()]
-    return "\n\n".join(_escape(p) for p in paragraphs)
+    out, takeaways = [], None
+    for p in paragraphs:
+        if takeaways is not None and p.startswith("- "):
+            takeaways.append(_escape(p[2:]))
+            continue
+        if p.lower().startswith("takeaways:"):
+            takeaways = []
+            continue
+        if p.lower().startswith("lesson:"):           # a lesson for chess and for life: in a box
+            out.append(f"\\eglesson{{{_escape(p[len('lesson:'):].strip())}}}")
+            continue
+        out.append(_escape(p))
+    if takeaways:                                      # "Takeaways:" and "- ..." lines: the game's summary
+        out.append("\\subsection*{What I take away}\n\\begin{itemize}\n"
+                   + "\n".join(f"\\item {t}" for t in takeaways) + "\n\\end{itemize}")
+    return "\n\n".join(out)
 
 
 def _san(board: chess.Board, node: chess.pgn.ChildNode) -> str:
@@ -177,6 +193,7 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
         notes += ["", "@ start", start]
     last = cut if cut is not None else len(mainline) - 1
     last_board = -99
+    end_text = ""
     for i in range(last + 1):
         node = mainline[i]
         board = node.parent.board()
@@ -198,11 +215,17 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
             # after the last move: what the study goes on with is analysis
             if node.variations:
                 parts.append(_closed(line_text(node.variations[0])))
+        if i == last and text and parts and parts[-1] == text:
+            parts.pop()                             # the comment on the last move sums up the game:
+            end_text = text                         # it goes after the result
         if parts:
             board_here = _needs_board(node, i < last, i - last_board)
             if board_here:
                 last_board = i
             notes += ["", f"@ {label}" + (" | board" if board_here else ""), "\n\n".join(parts)]
+
+    if end_text:
+        notes += ["", "@ end", end_text]
 
     # the moves of the game, with clocks and ! ? marks
     copy = chess.pgn.Game()

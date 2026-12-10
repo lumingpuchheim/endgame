@@ -472,6 +472,9 @@ MAIN = r"""\documentclass[11pt,a4paper,oneside]{memoir}
 \providecommand{\egbwins}{\ensuremath{-+}}
 \providecommand{\egonly}{\tikz[baseline=-0.1ex]\draw (0,0) rectangle (0.55em,0.55em);}
 \providecommand{\egattack}{\ensuremath{\rightarrow}}
+% A lesson, for chess and for life (a comment that starts with "Lesson:" in a lichess study): in a box
+\providecommand{\eglesson}[1]{\par\medskip\noindent\colorbox{ocre!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+  {\color{ocre}\bfseries Lesson.}\ #1}}\par\medskip}
 \newcommand{\egbad}[1]{\textcolor{red}{\bfseries #1}}
 \newcommand{\egcheck}[1]{\marginpar{\raggedright\scriptsize\color{red}#1}}
 \hypersetup{pdftitle={@@TITLE@@}, pdfauthor={Ming Lu}}
