@@ -186,7 +186,10 @@
   \eg@links{#2}\par\nopagebreak
   \eg@game\global\let\eg@game\relax
   \eg@board{#2}
+  \eg@after\global\let\eg@after\relax
   \end{center}\nopagebreak}
+% \eg@after: printed under the next board (e.g. White's clock in the game book), then forgotten
+\let\eg@after\relax
 
 % \moves{61.\R b7? \K e6}: the moves of the game
 \newcommand{\moves}[1]{\textbf{#1}}

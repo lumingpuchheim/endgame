@@ -253,9 +253,9 @@ def _used(seconds: float) -> str:
 
 
 def _left(seconds: float) -> str:
-    """Time left on a clock as h:mm (1:59) or, under an hour, m:ss (43:28)."""
+    """Time left on a clock as on lichess: h:mm:ss (1:59:23)."""
     seconds = int(seconds)
-    return f"{seconds // 3600}:{seconds % 3600 // 60:02d}" if seconds >= 3600 else f"{seconds // 60}:{seconds % 60:02d}"
+    return f"{seconds // 3600}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}"
 
 
 def _surname(name: str) -> str:
@@ -359,7 +359,7 @@ def game_latex(name: str, folder: str, report: List[str]) -> str:
             if note.exercise:
                 out.append(f"% exercise: {name} {label}")
             if left[True] is not None and left[False] is not None:   # the clocks, above the board
-                out.append(f"\\egclocks{{{players[True]} {_left(left[True])}}}{{{players[False]} {_left(left[False])}}}")
+                out.append(f"\\egclocks{{{players[True]}}}{{{_left(left[True])}}}{{{players[False]}}}{{{_left(left[False])}}}")
             out.append(f"\\diagram[{name}-{_slug(label)}]{{{board.fen()}}}")
         problems = check_comment(note.text, before, board)
         if note.text:
@@ -496,7 +496,11 @@ MAIN = r"""\documentclass[11pt,a4paper,oneside]{memoir}
 \providecommand{\egattack}{\ensuremath{\rightarrow}}
 % The clocks above a board: time left for White and for Black (if the PGN has clock times)
 \makeatletter
-\newcommand{\egclocks}[2]{\def\eg@game{{\small\color{muted}Time left: #1 \textbullet{} #2}\par\nopagebreak}}
+% as on lichess: Black's name and clock above the board, White's below; \egclocks{White}{0:38:25}{Black}{1:11:12}
+\newcommand{\egclocks}[4]{%
+  \def\eg@game{\eg@player{\ensuremath{\bullet}}{#3}{#4}}%
+  \def\eg@after{\par\nopagebreak\eg@player{\ensuremath{\circ}}{#1}{#2}}}
+\newcommand{\eg@player}[3]{{\small #1~#2\hspace{2em}\textbf{#3}}\par\nopagebreak}
 \makeatother
 % What a commentator or a player said: the name in small capitals, the words in italics
 \providecommand{\egquote}[2]{\textsc{#1}: {\itshape #2}}
