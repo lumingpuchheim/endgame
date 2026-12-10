@@ -5,7 +5,8 @@
 
 Each game of the study whose players match --players becomes games/<book>/<name>.pgn (the moves with
 their clock times and ! ? marks) and games/<book>/<name>.tex (the study's comments and side lines as
-notes, in the format of gamebook.py: "@ <move>" and the text after that move). A comment that says the
+notes, in the format of gamebook.py: "@ <move>" and the text after that move). Boards are added where
+the reader needs one: before long analysis and at the turning points (moves marked ?, ?? or !!). A comment that says the
 player resigns ends the game there: what follows in the study is analysis and goes into the note.
 Run it again after you change the study: the files are written anew from the study."""
 
@@ -88,6 +89,22 @@ def line_text(start: chess.pgn.ChildNode) -> str:
         node = node.variations[0]
 
 
+def _count(node: chess.pgn.GameNode) -> int:
+    return 1 + sum(_count(child) for child in node.variations)
+
+
+def _needs_board(node: chess.pgn.ChildNode, has_next: bool, since_last: int) -> bool:
+    """A board where the reader needs one: before long analysis (side lines of 8 half-moves or more in
+    all), and at the turning points of the game (a move marked ?, ?? or !!, or the next one). Not within
+    six half-moves of the previous board, unless the move is a turning point."""
+    analysis = sum(_count(v) for v in node.variations[1:]) if has_next else 0
+    nxt = node.variations[0] if node.variations else None
+    turning = any(n in (2, 3, 4) for n in node.nags) or (nxt is not None and any(n in (2, 3, 4) for n in nxt.nags))
+    if turning:
+        return since_last >= 2
+    return analysis >= 8 and since_last >= 6
+
+
 def _closed(line: str) -> str:
     """A line ends with a full stop, so that the next one is not read as its continuation."""
     line = line.rstrip()
@@ -141,6 +158,7 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
     if start:
         notes += ["", "@ start", start]
     last = cut if cut is not None else len(mainline) - 1
+    last_board = -99
     for i in range(last + 1):
         node = mainline[i]
         board = node.parent.board()
@@ -156,7 +174,10 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
             if node.variations:
                 parts.append(_closed(line_text(node.variations[0])))
         if parts:
-            notes += ["", f"@ {label}", "\n\n".join(parts)]
+            board_here = _needs_board(node, i < last, i - last_board)
+            if board_here:
+                last_board = i
+            notes += ["", f"@ {label}" + (" | board" if board_here else ""), "\n\n".join(parts)]
 
     # the moves of the game, with clocks and ! ? marks
     copy = chess.pgn.Game()
