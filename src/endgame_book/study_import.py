@@ -50,6 +50,7 @@ def _escape(text: str) -> str:
 
     text = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text)       # **the point** in bold
     text = re.sub(r"\s*\[([a-z][a-z-]*)\]", lambda m: _idea(m.group(1)), text)      # [prophylaxis]: an idea
+    text = re.sub(r"\s*\[index:\s*([^\]]+)\]", lambda m: f"\\index{{{m.group(1).strip()}}}", text)   # an index entry only
     # what someone said: Leko: “...” in the commentators' own voice
     text = re.sub(r"\b((?:[A-Z][a-z]+ )?[A-Z][a-z]+):\s*(“[^”]*”)", lambda m: f"\\egquote{{{m.group(1)}}}{{{m.group(2)}}}"
                   if m.group(1).split()[-1] in SPEAKERS else m.group(0), text)
