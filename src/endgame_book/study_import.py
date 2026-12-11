@@ -309,6 +309,23 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
     return name, pgn + "\n", "\n".join(notes) + "\n"
 
 
+def _with_before(notes: str, path: str) -> str:
+    """before/<game>.tex in the book's folder: your own text at the start of that game, before the
+    study's first comment. It is kept when the study is imported again."""
+    if not os.path.exists(path):
+        return notes
+    text = "\n".join(l for l in open(path, encoding="utf-8").read().strip().split("\n")
+                     if not l.startswith("%"))
+    lines = notes.split("\n")
+    if "@ start" in lines:
+        i = lines.index("@ start")
+        lines[i + 1:i + 1] = [text, ""]
+    else:
+        i = next(k for k, l in enumerate(lines) if l.startswith("@ title"))
+        lines[i + 1:i + 1] = ["", "@ start", text]
+    return "\n".join(lines)
+
+
 def run(pgn_path: str, book: str, players: List[str], title: Optional[str], event_short: str) -> int:
     folder = os.path.join(GAMES, book)
     os.makedirs(folder, exist_ok=True)
@@ -327,6 +344,7 @@ def run(pgn_path: str, book: str, players: List[str], title: Optional[str], even
             if players and not all(p.lower() in who for p in players):
                 continue
             name, pgn, notes = convert(game, event_short)
+            notes = _with_before(notes, os.path.join(folder, "before", name + ".tex"))
             for ext, text in ((".pgn", pgn), (".tex", notes)):
                 with open(os.path.join(folder, name + ext), "w", encoding="utf-8") as out:
                     out.write(text)
