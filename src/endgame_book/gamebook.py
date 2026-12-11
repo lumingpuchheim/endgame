@@ -11,6 +11,7 @@ A book is a folder games/<book>/ with
                  text after the last move. Write variations as in the endgame notes: 7...O-O 8.c5, pieces
                  as \\K \\Q \\R \\B \\N, side lines in parentheses;
 - intro.tex      the chapter's introduction (optional); title.tex: \\newcommand{\\gbtitle}{...} (optional).
+- epilogue.tex   your text after the games (optional), e.g. a closing chapter of your own.
 
 The builder plays every game and every variation in your comments on a board and reports each move that
 cannot be played, with the line it is in, before anything is compiled. Boards are drawn once by the board
@@ -459,6 +460,9 @@ def chapter_latex(book: str, folder: str, report: List[str]) -> str:
             continue
         games.append(game_latex(name, folder, report, "chapter" if as_chapters else "section"))
     parts += games
+    epilogue = os.path.join(folder, "epilogue.tex")
+    if os.path.exists(epilogue):
+        parts.append(open(epilogue, encoding="utf-8").read())
     body = "\n".join(parts)
     return library.link(body, library.units(), set(), ())
 
