@@ -302,7 +302,7 @@ def _times_used(game) -> Dict[int, float]:
     return used
 
 
-def game_latex(name: str, folder: str, report: List[str]) -> str:
+def game_latex(name: str, folder: str, report: List[str], level: str = "section") -> str:
     """One game as LaTeX: heading, the moves with your comments between them, boards where you asked."""
     with open(os.path.join(folder, name + ".pgn"), encoding="utf-8") as handle:
         game = chess.pgn.read_game(handle)
@@ -317,7 +317,7 @@ def game_latex(name: str, folder: str, report: List[str]) -> str:
             continue
         by_move[key(note.label)] = note
 
-    out = [f"% note: @ {name}", f"\\section{{{_tex_title(title)}}}",
+    out = [f"% note: @ {name}", f"\\{level}{{{_tex_title(title)}}}",
            f"{{\\color{{muted}}{h.get('Event', '')} {h.get('Date', '')[:4]}, {h.get('Result', '')}}}\\par", ""]
     start_note = next((n for n in notes if n.label == "start"), None)
     if start_note and start_note.text:
@@ -447,7 +447,8 @@ def chapter_latex(book: str, folder: str, report: List[str]) -> str:
     names = [l.strip() for l in open(os.path.join(folder, "games.txt"), encoding="utf-8")
              if l.strip() and not l.startswith("#")]
     title = _book_title(folder, book)
-    parts = [f"\\chapter{{{title}}}\\label{{ch:{book}}}"]
+    as_chapters = _games_as_chapters(folder)
+    parts = [] if as_chapters else [f"\\chapter{{{title}}}\\label{{ch:{book}}}"]
     intro = os.path.join(folder, "intro.tex")
     if os.path.exists(intro):
         parts.append(open(intro, encoding="utf-8").read())
@@ -456,10 +457,16 @@ def chapter_latex(book: str, folder: str, report: List[str]) -> str:
         if not commented(os.path.join(folder, name + ".tex")):
             print(f"not yet   {name}: no comments yet, so it stays out of the book")
             continue
-        games.append(game_latex(name, folder, report))
+        games.append(game_latex(name, folder, report, "chapter" if as_chapters else "section"))
     parts += games
     body = "\n".join(parts)
     return library.link(body, library.units(), set(), ())
+
+
+def _games_as_chapters(folder: str) -> bool:
+    """A book of one match or one event: each game is a chapter of its own (\\gbchapters in title.tex)."""
+    path = os.path.join(folder, "title.tex")
+    return os.path.exists(path) and "\\gbchapters" in open(path, encoding="utf-8").read()
 
 
 def _book_title(folder: str, book: str) -> str:
@@ -471,7 +478,7 @@ def _book_title(folder: str, book: str) -> str:
     return book.replace("-", " ").title()
 
 
-MAIN = r"""\documentclass[11pt,a4paper,oneside]{memoir}
+MAIN = r"""\documentclass[12pt,a4paper,oneside]{memoir}
 \usepackage{endgame}
 % Your two voices, as in myChessNotebook: what you thought at the board, and what you saw afterwards.
 \providecommand{\mythoughts}[1]{{\itshape #1}}
@@ -506,6 +513,12 @@ MAIN = r"""\documentclass[11pt,a4paper,oneside]{memoir}
 \providecommand{\egquote}[2]{\textsc{#1}: {\itshape #2}}
 % An important idea ([prophylaxis] in a lichess study): in the margin, as in the endgame books
 \providecommand{\egidea}[1]{\marginpar{\raggedright\scriptsize\color{ocre}\textbf{Top idea}\\ #1}}
+% Notes as blocks: no indent, a little space between paragraphs
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.4\baselineskip plus 2pt}
+% The moves of the game: a paragraph of their own, so that the notes stand apart from them
+\renewcommand{\moves}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+% A side line (from a lichess study): smaller and indented, below the note it belongs to
+\providecommand{\egline}[1]{\par{\small\leftskip=1.5em\noindent #1\par}}
 % A lesson, for chess and for life (a comment that starts with "Lesson:" in a lichess study): in a box
 \providecommand{\eglesson}[1]{\par\medskip\noindent\colorbox{ocre!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
   {\color{ocre}\bfseries Lesson.}\ #1}}\par\medskip}

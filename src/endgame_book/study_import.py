@@ -172,6 +172,11 @@ def _needs_board(node: chess.pgn.ChildNode, has_next: bool, since_last: int) -> 
     return analysis >= 8 and since_last >= 6
 
 
+def _side(start: chess.pgn.ChildNode) -> str:
+    """A side line as its own small, indented paragraph, with a board where a long one ends."""
+    return f"\\egline{{{_closed(line_text(start))}}}" + _end_board(start)
+
+
 def _end_board(start: chess.pgn.ChildNode) -> str:
     """After a long side line, a board of where it ends."""
     node, plies = start, 1
@@ -227,8 +232,7 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
 
     notes = [f"% {_display(h.get('White', ''))} - {_display(h.get('Black', ''))}, {event_short}: notes from the lichess "
              f"study, written by study_import.py (run it again after changing the study)."]
-    title = f"{_display(h.get('White', ''))} - {_display(h.get('Black', ''))}, {event_short}" + \
-            (f", game {rnd}" if rnd.isdigit() else "")
+    title = (f"Game {rnd}: " if rnd.isdigit() else "") + f"{_display(h.get('White', ''))} -- {_display(h.get('Black', ''))}"
     notes.append(f"@ title | {title}")
     start = comment_text(game)
     if start:
@@ -255,9 +259,9 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
         if text:
             parts.append(text)
         alternatives = node.parent.variations[1:]
-        parts += [_closed(line_text(v)) + _end_board(v) for v in alternatives]
+        parts += [_side(v) for v in alternatives]
         if i == last and node.variations:          # after the last move: what the study goes on with is analysis
-            parts.append(_closed(line_text(node.variations[0])) + _end_board(node.variations[0]))
+            parts.append(_side(node.variations[0]))
         elif i == last and text and not alternatives:
             parts.pop()                             # the comment on the last move sums up the game:
             end_text = text                         # it goes after the result
@@ -325,7 +329,8 @@ def run(pgn_path: str, book: str, players: List[str], title: Optional[str], even
         out.write("".join(n + "\n" for n in names))
     if title:
         with open(os.path.join(folder, "title.tex"), "w", encoding="utf-8") as out:
-            out.write(f"\\newcommand{{\\gbtitle}}{{{title}}}\n")
+            out.write(f"\\newcommand{{\\gbtitle}}{{{title}}}\n"
+                      "\\newcommand{\\gbchapters}{}   % each game is a chapter\n")
     for warning in dict.fromkeys(WARNINGS):
         print("warning   " + warning)
     print(f"{len(names)} games in {folder}. Build the book with: scripts\\make_games.bat {book}")
