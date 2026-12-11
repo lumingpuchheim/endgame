@@ -77,6 +77,12 @@ def _glossary() -> dict:
 GLOSSARY = _glossary()
 
 
+# Ideas that your endgame books index under another name: the game books use the same entry.
+SAME_AS_ENDGAME_BOOK = {
+    "wrong-bishop": "Theoretical draws!Wrong bishop and rook's pawn against king",
+}
+
+
 def _idea(key: str) -> str:
     """[prophylaxis] in a comment: an important idea, in the margin as a Top idea, linked to the glossary
     and in the index (e.g. under Strategy)."""
@@ -88,6 +94,7 @@ def _idea(key: str) -> str:
     entry, kind = (m.group(1), m.group(2)) if m else (name, "")
     entry = entry[:1].upper() + entry[1:]
     index = f"{kind[:1].upper() + kind[1:]}!{entry}" if kind else entry
+    index = SAME_AS_ENDGAME_BOOK.get(key, index)
     return f"\\egidea{{\\term{{{key}}}}}\\index{{{index}}}"
 
 
