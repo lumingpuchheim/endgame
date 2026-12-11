@@ -1122,5 +1122,5 @@ def test_study_import_notes_and_resignation():
     name, moves, notes = convert(chess.pgn.read_game(io.StringIO(pgn)), "World Championship 2026")
     assert name == "gukesh-sindarov-2026-game6"
     assert "[%clk" in moves and "Bb5" not in moves                   # the game ends where he resigns
-    assert "@ 2.Nf3\nLeko: natural.\n\n2.\\B c4 \\N f6: The position is equal. c2 is fine." in notes   # after the move
-    assert "@ 2...Nc6\nGukesh resigns.\n\n3.\\B b5 a6." in notes        # the rest is analysis
+    assert "@ 2.Nf3\nLeko: natural.\n\n\\egline{2.\\B c4 \\N f6: The position is equal. c2 is fine.}" in notes
+    assert "@ 2...Nc6\nGukesh resigns.\n\n\\egline{3.\\B b5 a6.}" in notes   # the rest is analysis

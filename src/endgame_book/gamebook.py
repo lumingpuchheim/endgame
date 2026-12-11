@@ -514,11 +514,12 @@ MAIN = r"""\documentclass[12pt,a4paper,oneside]{memoir}
 % An important idea ([prophylaxis] in a lichess study): in the margin, as in the endgame books
 \providecommand{\egidea}[1]{\marginpar{\raggedright\scriptsize\color{ocre}\textbf{Top idea}\\ #1}}
 % Notes as blocks: no indent, a little space between paragraphs
-\setlength{\parindent}{0pt}\setlength{\parskip}{0.4\baselineskip plus 2pt}
-% The moves of the game: a paragraph of their own, so that the notes stand apart from them
-\renewcommand{\moves}[1]{\par\medskip\noindent{\large\bfseries #1}\par\smallskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.25\baselineskip plus 1pt}
+% A group: the moves of the game, then the note and the side lines that belong to them. Groups are
+% set apart by space; inside a group the paragraphs stay close
+\renewcommand{\moves}[1]{\par\vspace{1.6\baselineskip plus 4pt}\noindent{\large\bfseries #1}\par\nopagebreak[3]}
 % A side line (from a lichess study): smaller and indented, below the note it belongs to
-\providecommand{\egline}[1]{\par{\small\leftskip=1.5em\noindent #1\par}}
+\providecommand{\egline}[1]{\par{\small\leftskip=1.5em\noindent #1\par}\nopagebreak[2]}
 % A lesson, for chess and for life (a comment that starts with "Lesson:" in a lichess study): in a box
 \providecommand{\eglesson}[1]{\par\medskip\noindent\colorbox{ocre!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
   {\color{ocre}\bfseries Lesson.}\ #1}}\par\medskip}
