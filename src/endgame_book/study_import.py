@@ -6,7 +6,8 @@
 Each game of the study whose players match --players becomes games/<book>/<name>.pgn (the moves with
 their clock times and ! ? marks) and games/<book>/<name>.tex (the study's comments and side lines as
 notes, in the format of gamebook.py: "@ <move>" and the text after that move). Boards are added where
-the reader needs one: before long analysis and at the turning points (moves marked ?, ?? or !!). A comment that says the
+the reader needs one: before long analysis, at the turning points (moves marked ?, ?? or !!) and before a move
+that took more than 20 minutes. A comment that says the
 player resigns ends the game there: what follows in the study is analysis and goes into the note.
 Run it again after you change the study: the files are written anew from the study.
 If the book's folder has a language.json ({comment as in the study: comment as in the book}), the comments
@@ -22,7 +23,7 @@ from typing import List, Optional
 import chess
 import chess.pgn
 
-from .gamebook import FIGURE, GAMES
+from .gamebook import FIGURE, GAMES, _times_used
 
 # PGN's evaluation signs, written out as words in the notes (the book keeps only ! ? !! ?? !? ?!)
 EVAL = {10: "the position is equal", 13: "the position is unclear", 14: "White is slightly better",
@@ -172,6 +173,9 @@ def _count(node: chess.pgn.GameNode) -> int:
     return 1 + sum(_count(child) for child in node.variations)
 
 
+LONG_THINK = 20 * 60     # a move that took longer than this gets a board of the position before it
+
+
 def _needs_board(node: chess.pgn.ChildNode, has_next: bool, since_last: int) -> bool:
     """A board where the reader needs one: before long analysis (side lines of 8 half-moves or more in
     all), and at the turning points of the game (a move marked ?, ?? or !!, or the next one). Not within
@@ -281,6 +285,10 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
         if i > 0 and _needs_board(mainline[i - 1], True, i - 1 - last_board):
             boards[i - 1] = True
             last_board = i - 1
+    # a long think (more than LONG_THINK seconds on one move): the position the player was looking at
+    for ply, spent in _times_used(game).items():
+        if spent > LONG_THINK and 0 < ply <= last:
+            boards[ply - 1] = True
     for i in range(last + 1):
         node = mainline[i]
         board = node.parent.board()
