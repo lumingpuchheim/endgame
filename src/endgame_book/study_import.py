@@ -43,6 +43,8 @@ _NUMBERED_IN_TEXT = re.compile(r"(?<![\w.])(\d+\.(?:\.\.)?)\s?((?:\\[KQRBN] )?(?
 
 def _escape(text: str) -> str:
     """Plain text as LaTeX; moves like Rxf3 or 18. Bxh7 as in your notes (\\R xf3, 18.\\B xh7)."""
+    boards = re.findall(r'\[FEN\s+"([^"]+)"\]', text)     # [FEN "..."] in a comment: a board
+    text = re.sub(r'\s*\[FEN\s+"[^"]+"\]\s*', " @@BOARD@@ ", text)
     text = text.replace("\\", "/")
     for ch in "&%$#_{}":
         text = text.replace(ch, "\\" + ch)
@@ -57,6 +59,8 @@ def _escape(text: str) -> str:
     text = _SAN_IN_TEXT.sub(lambda m: f"{m.group(1) or ''}\\{m.group(2)} {m.group(3)}", text)
     # a move named in the text ("didn't take 18. Bxh7 seriously") is not a line to check
     text = _NUMBERED_IN_TEXT.sub(lambda m: f"\\nocheck{{{m.group(1)}{m.group(2)}}}", text)
+    for fen in boards:
+        text = text.replace(" @@BOARD@@ ", f"\n\\diagram{{{fen}}}\n", 1)
     return text
 
 

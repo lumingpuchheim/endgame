@@ -1,4 +1,5 @@
 # The games of this book, in order: one name per line (name.pgn and name.tex).
+sindarov-gukesh-2026-game1
 gukesh-sindarov-2026-game6
 sindarov-gukesh-2026-game9
 gukesh-sindarov-2026-game10
