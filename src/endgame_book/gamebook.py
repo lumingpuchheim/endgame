@@ -462,17 +462,39 @@ def chapter_latex(book: str, folder: str, report: List[str]) -> str:
     if os.path.exists(intro):
         parts.append(open(intro, encoding="utf-8").read())
     games: List[str] = []
-    for name in names:
+    score: Dict[str, float] = {}                   # a whole match: the score after each game
+    for number, name in enumerate(names, 1):
         if not all_games and not commented(os.path.join(folder, name + ".tex")):
             print(f"not yet   {name}: no comments yet, so it stays out of the book")
             continue
         games.append(game_latex(name, folder, report, "chapter" if as_chapters else "section"))
+        if all_games:
+            games.append(_match_score(name, folder, score, title, number))
     parts += games
     epilogue = os.path.join(folder, "epilogue.tex")
     if os.path.exists(epilogue):
         parts.append(open(epilogue, encoding="utf-8").read())
     body = "\n".join(parts)
     return library.link(body, library.units(), set(), ())
+
+
+def _half(points: float) -> str:
+    """2.5 -> 2\\textonehalf, 0.5 -> \\textonehalf, 3.0 -> 3."""
+    whole, half = int(points), points - int(points) >= 0.5
+    return (str(whole) if whole or not half else "") + ("\\textonehalf{}" if half else "")
+
+
+def _match_score(name: str, folder: str, score: Dict[str, float], title: str, number: int) -> str:
+    """'Score after game 5: Gukesh 2, Sindarov 3', from the game's result, the players in the title's order."""
+    with open(os.path.join(folder, name + ".pgn"), encoding="utf-8") as handle:
+        headers = chess.pgn.read_headers(handle)
+    white, black = _surname(headers.get("White", "")), _surname(headers.get("Black", ""))
+    points = {"1-0": (1, 0), "0-1": (0, 1), "1/2-1/2": (0.5, 0.5)}.get(headers.get("Result", ""), (0, 0))
+    for player, p in zip((white, black), points):
+        score[player] = score.get(player, 0) + p
+    players = sorted(score, key=lambda p: (title.find(p) if p in title else len(title), p))
+    shown = ", ".join(f"{p} {_half(score[p])}" for p in players)
+    return f"\\par\\bigskip\\noindent{{\\color{{ocre}}\\bfseries Score after game {number}:}} {shown}\\par"
 
 
 def _games_as_chapters(folder: str) -> bool:
