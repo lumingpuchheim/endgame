@@ -204,46 +204,43 @@ Qc8+ { [%clk 0:07:16] } 30... Kf7 { [%clk 0:18:33] } 31. Qb7+
 [BlackTitle "GM"]
 [BlackFideId "46616543"]
 [TimeControl "120'/40m + 30'/end, 30/move from move 41"]
+[Annotator "https://lichess.org/@/lumingpuchheim"]
 [Variant "Standard"]
 [ECO "A05"]
 [Opening "King's Indian Attack"]
+[StudyName "World Chess Championship 2026"]
+[ChapterName "Sindarov, Javokhir - Gukesh D"]
+[ChapterURL "https://lichess.org/study/28Jb1FtZ/Mq1HEuku"]
+[Orientation "white"]
 
-1. Nf3 { [%clk 1:59:56] } 1... d5 { [%clk 1:59:47] } 2. g3 { [%clk 1:59:46] }
-2... Nf6 { [%clk 1:49:50] } 3. Bg2 { [%clk 1:59:35] } 3... c5
-{ [%clk 1:49:42] } 4. O-O { [%clk 1:59:19] } 4... g6 { [%clk 1:49:37] } 5. d3
-{ [%clk 1:58:04] } 5... Bg7 { [%clk 1:49:24] } 6. Nbd2 { [%clk 1:57:26] } 6...
-O-O { [%clk 1:48:46] } 7. e4 { [%clk 1:57:15] } 7... Nc6 { [%clk 1:48:38] } 8.
-c3 { [%clk 1:57:08] } 8... dxe4 { [%clk 1:47:22] } 9. dxe4 { [%clk 1:57:01] }
-9... Qc7 { [%clk 1:47:10] } 10. Qe2 { [%clk 1:55:48] } 10... Rd8
-{ [%clk 1:21:30] } 11. Nc4 { [%clk 1:30:13] } 11... b5 { [%clk 1:18:28] } 12.
-Bf4 { [%clk 1:25:51] } 12... Qb7 { [%clk 1:17:46] } 13. e5 { [%clk 1:21:41] }
-13... Nd5 { [%clk 0:45:01] } 14. Ne3 { [%clk 1:20:32] } 14... Be6
-{ [%clk 0:42:01] } 15. Rfd1 { [%clk 1:07:43] } 15... Nxf4 { [%clk 0:34:32] }
-16. gxf4 { [%clk 1:07:13] } 16... Bh6 { [%clk 0:34:23] } 17. Ng5
-{ [%clk 0:46:02] } 17... Bxg5 { [%clk 0:34:17] } 18. fxg5 { [%clk 0:45:59] }
-18... Qb6 { [%clk 0:34:00] } 19. h4 { [%clk 0:41:19] } 19... c4
-{ [%clk 0:30:02] } 20. Nd5 { [%clk 0:38:22] } 20... Bxd5 { [%clk 0:24:09] } 21.
-Bxd5 { [%clk 0:37:56] } 21... e6 { [%clk 0:24:04] } 22. Bg2 { [%clk 0:32:28] }
-22... Qc5 { [%clk 0:17:18] } 23. h5 { [%clk 0:30:30] } 23... Rac8
-{ [%clk 0:13:53] } 24. Bxc6 { [%clk 0:30:17] } 24... Qxc6 { [%clk 0:13:52] }
-25. h6 { [%clk 0:30:07] } 25... Kf8 { [%clk 0:13:17] } 26. Kh2
-{ [%clk 0:27:02] } 26... Ke8 { [%clk 0:12:59] } 27. Qe3 { [%clk 0:25:10] }
-27... a6 { [%clk 0:11:46] } 28. Kg3 { [%clk 0:23:34] } 28... Rd5
-{ [%clk 0:11:33] } 29. Rxd5 { [%clk 0:22:10] } 29... Qxd5 { [%clk 0:11:28] }
-30. a4 { [%clk 0:21:46] } 30... Rd8 { [%clk 0:10:32] } 31. f3
-{ [%clk 0:21:28] } 31... Qd2 { [%clk 0:07:57] } 32. Qxd2 { [%clk 0:19:51] }
-32... Rxd2 { [%clk 0:07:56] } 33. axb5 { [%clk 0:19:16] } 33... axb5
-{ [%clk 0:07:55] } 34. Ra8+ { [%clk 0:19:10] } 34... Ke7 { [%clk 0:03:59] } 35.
-Rh8 { [%clk 0:18:32] } 35... Rd8 { [%clk 0:02:37] } 36. Rxh7 { [%clk 0:18:22] }
-36... Rb8 { [%clk 0:02:05] } 37. f4 { [%clk 0:17:30] } 37... Rd8
-{ [%clk 0:00:51] } 38. Rg7 { [%clk 0:12:40] } 38... Kf8 { [%clk 0:00:51] } 39.
-f5 { [%clk 0:12:34] } 39... gxf5 { [%clk 0:00:31] } 40. g6 { [%clk 0:39:11] }
-40... fxg6 { [%clk 0:30:54] } 41. Rxg6 { [%clk 0:31:20] } 41... Kf7
-{ [%clk 0:23:50] } 42. Rf6+ { [%clk 0:30:45] } 42... Kg8 { [%clk 0:23:32] } 43.
-Rxe6 { [%clk 0:30:35] } 43... Rd2 { [%clk 0:23:14] } 44. Re7 { [%clk 0:30:24] }
-44... Rxb2 { [%clk 0:23:32] } 45. e6 { [%clk 0:30:00] } 45... Re2
-{ [%clk 0:23:05] } 46. Rg7+ { [%clk 0:29:53] } 46... Kh8 { [%clk 0:23:29] } 47.
-e7 { [%clk 0:30:16] } 1-0
+1. Nf3 { [%clk 1:59:56] } 1... d5 { [%clk 1:59:47] } 2. g3 { [%clk 1:59:46] } 2... Nf6 { Leko: Gukesh has more options to play here. Besides g6 as we mentioned, he could also play e6, Nf6, aiming for playing against Catalan.
+Leko: Gukesh may have a dilemma in the preparation. Either he goes deep in Berlin Defense. Now Sindarov plays a surprising opening.
+(just my personal idea, not a lesson) I accept the players must adjust and find the right opening. Taking 10 minutes for the second move is still too much for me. If his own goal is to surprise the opponent, why not think a few possible openings and then choose one by random, like poker players decide if it is time to bluff or not? } { [%clk 1:49:50] } (2... g6 { Svidler: for me as a Reti player, black's d5, g6 move troubles me the most. Black plays symmetrical Gruenfeld. Me as a Gruenfeld player for black i know white cannot get advantage.
+Leko: i worked in 2013 as Anand's second against Magnus. We knew Magnus just wanted to play chess and Vishy defended well in the first two games using this d5, g6 setup against Reti. }) 3. Bg2 { [%clk 1:59:35] } 3... c5 { [%clk 1:49:42] } 4. O-O { [%clk 1:59:19] } 4... g6 { [%clk 1:49:37] } 5. d3 { Svidler: white could play d3, Nbd2, e4 kings Indian attack. these lines dont have good reputation.
+Seconds after the statement, Sindarov makes this moves. } { [%clk 1:58:04] } 5... Bg7 { [%clk 1:49:24] } 6. Nbd2 { [%clk 1:57:26] } 6... O-O { [%clk 1:48:46] } 7. e4 { [%clk 1:57:15] } 7... Nc6 { [%clk 1:48:38] } 8. c3 { Now White threats e5. } { [%clk 1:57:08] } 8... dxe4 { e5 is also possible here. } { [%clk 1:47:22] } (8... e5 9. exd5 Nxd5 10. Re1 Bf5 11. Nc4 { White plays Kings Indian with one tempo up, the position is still equal.
+Gukesh may feel he is not well prepared in the line above. }) 9. dxe4 { [%clk 1:57:01] } 9... Qc7 { [%clk 1:47:10] } 10. Qe2 { e4 pawn must be protected and knight on d2 goes to c4. White is not interested in move the rook to d1, since it leads to exchanges. } { [%clk 1:55:48] } 10... Rd8 { [%clk 1:21:30] } (10... e5 11. Nc4 { Leko: white aims to move the bishop to g5, then he has control over the d5 square with his knight. black can frustrate the plan.
+Svidler: White's worst piece is the bishop on c1. even i like bishop over knight, i would play Bg5 and exchange the knight in a heart beat.
+Leko: we have an inversed Kings indian. it is hard to play the move.
+1. d4 Nf6 2. c4 g6 3. g3 Bg7 4. Bg2 O-O 5. Nc3 d6 6. Nf3 Nbd7 7. O-O e5 8. e4 c6
+r1bq1rk1/pp1n1pbp/2pp1np1/4p3/2PPP3/2N2NP1/PP3PBP/R1BQ1RK1 w - - 0 9
+in this position, white should play h3 and would never play dxe5. it is therefore hard to play e5 from Black's perspective.
+Gukesh finally settles on Rd8 after a long thought. } 11... h6) (10... b6 11. e5 Ng4 12. Re1 { White threats h3. } 12... Rb8 13. Nc4 b5 $14 14. Ne3 Nxe3 15. Qxe3) 11. Nc4 { [%clk 1:30:13] } 11... b5 { The commentators dont like this move. Anish Giri: } { [%clk 1:18:28] } (11... Be6 { Knight on c4 is a good piece, we should try to exchange it. This move also follows Qc8, Bh3, exchanging the Fianchetto bishop. } 12. Bf4 (12. Ng5 Bg4? (12... Bxc4 13. Qxc4) 13. f3) 12... Qc8 13. a4 (13. Ng5 { Preventing Bh3. } 13... Bg4 14. Nf3 $10) 13... h6 14. Rfe1 Bh3 15. a5 Bxg2 16. Kxg2 $14) 12. Bf4 { Leko: Sindarov has now a very comfortable position in Kings Indian. } { [%clk 1:25:51] } 12... Qb7 { [%clk 1:17:46] } 13. e5 { The move can be made by Process of Elimination. } { [%clk 1:21:41] } (13. Nce5 Nh5 14. Nxc6 Nxf4 15. Nxe7+ Qxe7 16. gxf4 { Svidler shows this line. Black has no problems. }) (13. Ne3 Nxe4 { The commentators believe such pawn sacrifice is normal. they fail to name a move for white. } 14. Qc2! f5 15. Ng5 Nxg5 16. Bxg5 $14 { White has a nice pin along the long diagonal. }) 13... Nd5 { [%clk 0:45:01] } (13... bxc4 14. exf6 exf6 15. Qxc4 $10 { Svidler mentions this line. "If this doesnt work, it must really bad for black."
+Leko: i dont like the position for black. } (15. Nd2 Be6 16. Nxc4 Qa6 17. b3 { Anish: as a player i want to resolve tension. i have a pawn up so i wont discard this line easily. Stuff like isolated c5 pawn or knight on c4 doesnt scare me. I love the stuff too but they are old fashioned. The young players dont care too much.
+Leko: I know, I know.
+One can see a clear different way of thinking. Leko uses emotional shortcut to save energy. Giri tries to find concrete lines. I am a fan of asking "then what" to describe exactly what i am afraid of before my amygdala (fear) kidnapps my thinking. } 17... Rac8 18. Rfe1 Ne5 19. Nxe5 Qxe2 20. Rxe2 fxe5 21. Bxe5 Bxe5 22. Rxe5 Rd2 { Svidler mentions this line. he guesses rightly the position is holdable because black's rook is active. (draw the diagram here) }) 15... Be6 16. Qxc5 Bf8 (16... Bd5 17. c4 Be4 18. Qb5 $16) 17. Qe3 Qxb2 $10) (13... Be6 14. Ne3 Nd5 15. h4 (15. Ng5 Nxe3 16. Qxe3 (16. Nxe6? Nxg2 17. Nxd8 Rxd8 18. Bd2 Nxe5) 16... Bd5 $10) 15... Nxe3 16. Qxe3 Bd5 17. Rfd1 e6 $14) 14. Ne3 { Leko: this is a very dangerous position for black. } { [%clk 1:20:32] } 14... Be6 { [%clk 0:42:01] } (14... Nxf4 15. gxf4 $16) 15. Rfd1 { Leko starts the engine and tells only h4 brings white some advantage.
+Svidler says: it may be findable.
+Giri: with engine, everything is findable, but it is so hard without engine. I would spend a long time on Ng5.
+That is indeed something to learn from the discussion. How ready are we to discard our fixed ideas? } { [%clk 1:07:43] } (15. Ng5 Nxe3 16. Qxe3 (16. Nxe6 Nxg2 17. Nxd8 Rxd8 $17) 16... Bd5 $10) 15... Nxf4 { [%clk 0:34:32] } (15... Nxe3 16. Qxe3 Rxd1+ 17. Rxd1 Qb6? { Svidler believes it is necessary to move the queen away from the long diagonal. therefore he calculates this move. } (17... Rd8 { Interestingly, the queen doesnt need to move. exchanging the rooks and black is fine. } 18. Rxd8+ Nxd8 19. Qd3 Qd7 $10) 18. Ng5 Rd8 19. Rxd8+ Nxd8 20. Ne4 $16 { Svidler: the pieces are horrible. }) 16. gxf4 { [%clk 1:07:13] } 16... Bh6 { [%clk 0:34:23] } 17. Ng5 { Svidler: a soft draw offer because the pieces get exchanged. } { [%clk 0:46:02] } (17. f5 { Svidler mentions this idea. He believes comparing to the text move where Black has clear moves, this line is more tricky given Gukesh's clock situation.
+He describes his style as "play quickly, play confidently and play with trick" with some smirk. } 17... gxf5 18. Nh4 Bxe3 19. Qxe3 Kh8 20. Rxd8+ Rxd8 21. Qxc5 Rg8 { Black has some counter attack. }) 17... Bxg5 { Svidler checked the line on the 15th move. Now white has to take with the f-pawn. if he could take with the h-pawn, he would have a irresistible attack along the h-file. } { [%clk 0:34:17] } 18. fxg5 { [%clk 0:45:59] } 18... Qb6 { [%clk 0:34:00] } 19. h4 { [%clk 0:41:19] } 19... c4 { [%clk 0:30:02] } (19... Rxd1+ 20. Rxd1 Rd8 21. Bxc6 Rxd1+ 22. Qxd1 Qxc6 23. Qd8+ Kg7 24. Qxe7 Qe4! $10 { White's king is exposed. White's knight cannot reach f6 and h6 since it is cut off. Black can hold. }) 20. Nd5 { [%clk 0:38:22] } 20... Bxd5 { [%clk 0:24:09] } 21. Bxd5 { [%clk 0:37:56] } 21... e6 { [%clk 0:24:04] } 22. Bg2 { [%clk 0:32:28] } 22... Qc5 { [%clk 0:17:18] } 23. h5 { Svidler and Leko were discussing this position on white's 20th move. the pawn will land on h6 and becomes annoying for black. } { [%clk 0:30:30] } 23... Rac8 { [%clk 0:13:53] } (23... Rxd1+ { black can no longer exchange everything. } 24. Rxd1 Rd8? 25. Bxc6 Rxd1+ 26. Qxd1 Qxc6 27. Qd8+ Kg7 28. h6#) 24. Bxc6 { [%clk 0:30:17] } 24... Qxc6 { [%clk 0:13:52] } 25. h6 { [%clk 0:30:07] } 25... Kf8 { [%clk 0:13:17] } 26. Kh2 { [%clk 0:27:02] } 26... Ke8 { [%clk 0:12:59] } 27. Qe3 { [%clk 0:25:10] } 27... a6 { Gukesh plays the safe line. } { [%clk 0:11:46] } (27... Rd5 { Svidler: black can try playing for a win. If Black can play Rd8 and Rcd8, black is playing for a win. } 28. Qxa7? Rxe5 29. Qd4 Rxg5 $19) 28. Kg3 { [%clk 0:23:34] } 28... Rd5 { Leko: i feel black has advantage now. White must be careful. } { [%clk 0:11:33] } 29. Rxd5 { [%clk 0:22:10] } 29... Qxd5 { [%clk 0:11:28] } 30. a4 { [%clk 0:21:46] } 30... Rd8 { [%clk 0:10:32] } 31. f3 { white plans to play Qf4, Qf6, aiming for counter attack. } { [%clk 0:21:28] } 31... Qd2?? { Svidler: I am pretty sure Qd2 is a draw (smirk), do we really want to risk?
+Leko: no. rook endgame can be tricky with pawn on h6.
+(after the move)
+Leko: how can you make such a commital decision?
+Svidler: white is not threatening anything. just play Qc6 and chill.
+I do believe people have tendency to force matter. Like Anish says, he likes to resolve things. Grandmaster Jakob Aagaard has written one should sometimes have the mindset, instead of trying to prove there is a draw, the opponent must prove there is a win.
+I cant help remembering how Ding Liren lost his last game to Gukesh by trying to force the matter:
+B7/8/4b3/4kp2/5Rp1/6P1/1r6/6K1 w - - 16 55 (show the diagram)
+Rf2?? was the blunder. Gukesh makes the same mistake... } { [%clk 0:07:57] } (31... Qc6) 32. Qxd2 { [%clk 0:19:51] } 32... Rxd2 { [%clk 0:07:56] } 33. axb5 { [%clk 0:19:16] } 33... axb5 { [%clk 0:07:55] } 34. Ra8+ { [%clk 0:19:10] } 34... Ke7 { [%clk 0:03:59] } (34... Rd8 35. Ra5 Rd5 36. Kf4 { black is now in zugzwang. }) 35. Rh8 { [%clk 0:18:32] } 35... Rd8 { [%clk 0:02:37] } 36. Rxh7 { Now the pawn is lost for black. } { [%clk 0:18:22] } 36... Rb8 { [%clk 0:02:05] } 37. f4 { [%clk 0:17:30] } (37. Kf4 { Svidler shows a simple line without deep calculation. Black is in zugzwang: his rook must be on the back rank. White's king can infiltrate to the queenside and collect the pawns. If black tries to stop it, white can triangulate with his king.
+Sindarov on the other hand, calculates everything and goes for a commital pawn breakthrough. } 37... Ra8 38. Ke3 Rc8 (38... Rd8 39. Ke4 { triangulation! } 39... Rc8 40. Kd4) 39. Kd4 Rd8+ 40. Kc5 Rd5+ 41. Kc6 Rxe5 42. f4 Re2 43. Rh8 Rxb2 44. Rc8 Rh2 45. Rc7+ Kf8 46. Kxb5) 37... Rd8 { [%clk 0:00:51] } 38. Rg7 { [%clk 0:12:40] } 38... Kf8 { [%clk 0:00:51] } 39. f5 { [%clk 0:12:34] } 39... gxf5 { [%clk 0:00:31] } 40. g6 { [%clk 0:39:11] } 40... fxg6 { [%clk 0:30:54] } 41. Rxg6 { [%clk 0:31:20] } 41... Kf7 { [%clk 0:23:50] } 42. Rf6+ { [%clk 0:30:45] } 42... Kg8 { [%clk 0:23:32] } 43. Rxe6 { [%clk 0:30:35] } 43... Rd2 { [%clk 0:23:14] } 44. Re7 { [%clk 0:30:24] } 44... Rxb2 { [%clk 0:23:32] } 45. e6 { [%clk 0:30:00] } 45... Re2 { [%clk 0:23:05] } 46. Rg7+ { [%clk 0:29:53] } 46... Kh8 { [%clk 0:23:29] } 47. e7 { Gukesh defends well in most of the game. He sits on the table way more than Sindarov. I believe some more walk would have prevented his only blunder in the game. } { [%clk 0:30:16] } 1-0
 
 
 [Event "FIDE World Chess Championship Match"]

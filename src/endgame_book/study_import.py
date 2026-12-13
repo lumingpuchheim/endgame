@@ -32,7 +32,7 @@ EVAL = {10: "the position is equal", 13: "the position is unclear", 14: "White i
 ONLY_MOVE = 7
 MARK = {1: "!", 2: "?", 3: "!!", 4: "??", 5: "!?", 6: "?!"}
 # people whose words the notes quote; "Leko: “...”" is shown as their own voice
-SPEAKERS = {"Leko", "Svidler", "Niemann", "Sutovsky", "Ashley", "Carlsen", "Gukesh", "Sindarov", "Kramnik"}
+SPEAKERS = {"Leko", "Svidler", "Niemann", "Sutovsky", "Ashley", "Carlsen", "Gukesh", "Sindarov", "Kramnik", "Giri", "Anish"}
 LONG_LINE = 10          # a side line of this many half-moves or more ends with a board of its last position
 DROP_HEADERS = ("StudyName", "ChapterName", "ChapterURL", "Annotator", "Orientation")
 _RESULT_NOTE = re.compile(r"^\s*(1-0|0-1|1/2-1/2)\s+(White wins|Black wins|The game is a draw)\.\s*")
