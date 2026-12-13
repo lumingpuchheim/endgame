@@ -496,6 +496,15 @@ def _book_title(folder: str, book: str) -> str:
     return book.replace("-", " ").title()
 
 
+# A book whose chapters are the games ("Game 1: ..."): no "Chapter 1" above the title, no number in the
+# contents or the page headings; the title says which game it is.
+NO_CHAPTER_NUMBERS = r"""\renewcommand{\printchaptername}{}\renewcommand{\chapternamenum}{}\renewcommand{\printchapternum}{}
+\renewcommand{\afterchapternum}{}
+\renewcommand{\cftchapterpresnum}{\setbox0=\hbox\bgroup}\renewcommand{\cftchapteraftersnum}{\egroup}
+\setlength{\cftchapternumwidth}{0pt}
+\makeatletter\renewcommand{\chaptermark}[1]{\markboth{\memUChead{#1}}{\memUChead{#1}}}\makeatother
+"""
+
 MAIN = r"""\documentclass[12pt,a4paper,oneside]{memoir}
 \usepackage{endgame}
 % Your two voices, as in myChessNotebook: what you thought at the board, and what you saw afterwards.
@@ -543,7 +552,7 @@ MAIN = r"""\documentclass[12pt,a4paper,oneside]{memoir}
   {\color{ocre}\bfseries Lesson.}\ #1}}\par\medskip}
 \newcommand{\egbad}[1]{\textcolor{red}{\bfseries #1}}
 \newcommand{\egcheck}[1]{\marginpar{\raggedright\scriptsize\color{red}#1}}
-\hypersetup{pdftitle={@@TITLE@@}, pdfauthor={Ming Lu}}
+@@NOCHAPNUM@@\hypersetup{pdftitle={@@TITLE@@}, pdfauthor={Ming Lu}}
 \begin{document}
 \frontmatter
 \begin{titlingpage}\centering\vspace*{5cm}{\Huge\bfseries\color{ocre}@@TITLE@@\par}\vspace{1cm}
@@ -593,7 +602,7 @@ def build(book: str, compile_pdf: bool = True) -> int:
         bib = ("\\chapter*{Bibliography}\\addcontentsline{toc}{chapter}{Bibliography}\n"
                "\\printbibliography[heading=bibempty]\n") if "\\cite{" in chapter else ""    # only a book that cites
         handle.write(MAIN.replace("@@TITLE@@", title).replace("@@CHAPTER@@", chapter_path.replace(os.sep, "/"))
-                     .replace("@@BIB@@", bib))
+                     .replace("@@BIB@@", bib).replace("@@NOCHAPNUM@@", NO_CHAPTER_NUMBERS if _games_as_chapters(folder) else ""))
     tex.OUT = os.path.join(out_folder, "build")
     os.makedirs(tex.OUT, exist_ok=True)
     for number in range(1, tex.MAX_PASSES + 1):
