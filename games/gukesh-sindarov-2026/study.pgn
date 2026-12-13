@@ -37,7 +37,213 @@ Leko: great preparation by Sindarov. Asking question to Gukesh: are you ready to
 I understand the position is unpleasant for black because he cannot castle. I would say it is a taste to decide if one should pick the c2 pawn. We can also see the different attitude between two commentators: Svidler is frank that he doesnt know how to proceed. Leko is cautious against engines. } 17. Nf5 Rg8 { Svidler: we are ready to exchange rooks by playing Rd8 and we are a pawn up. why is it bad? } 18. Nxe7 Nxe7 19. e6 fxe6 20. Nd4 Rd8 (20... Kf7 21. Nxb5 cxb5 22. Rd7 b6 23. Rxc7 Rgc8 24. Rac1 { White has a active rook after the exchange. his position should be no worse although he is down one pawn. }) 21. a4 e5 22. Ne6 Rxd2 23. Bxd2 Ba6 24. Nxc7+ Kf7 25. Nxa6 bxa6 $10) 14. c4 { Sindarov spends 20 minutes for the move. The pawn move away from c2 to avoid any Bf5 attack.
 Also, it restricts blacks bishop from going to d5 via e6. } { [%clk 1:31:51] } 14... a5 { Black doesnt have an easy play. because he cannot castle, he must figure out how to brig the h8 rook into the battle. playing f6 is a massive weakening. Black would love to move the king to e7 to connect the rooks. currently he can only start a counter attack on the queenside.
 Black prepares for b3 with a4, creating a hook. after the exchange on b3, b3 pawn remains weak. } { [%clk 1:16:37] } (14... b6 15. Rd2 h6 16. Rad1 Rd8 { black intends to play c5, controlling the d4 square so that he can play Be6. } (16... Be6 { The commentators propose b6, h6, Be6. it doesnt work tactically. } 17. Nd4 Nxe5 18. b3 Bb4 19. Nxe6 fxe6 20. Bd4 Bxd2 21. Bxe5 Bg5 22. Bxg7 Rg8 23. Bf6) 17. c5 $14 { a logical move, frustrating the opponent's idea. }) 15. Rd2 { [%clk 1:23:12] } (15. a4 b6 16. b3 c5 { Leko: for illustration purposes, imagine all pieces go off and we have an opposite colored bishops endgame. it is losing for white because black can collect all the pawns while white cannot. }) 15... a4 { [%clk 1:07:23] } (15... b6 { The commentators would like to control the c5 square. they propose this move and are shocked that it is bad. } 16. c5 bxc5 17. Bxc5 { white has advantage because he has full control over the c5 square. }) 16. Rad1 { [%clk 1:19:14] } 16... Be6 { [%clk 1:04:54] } 17. b3 { [%clk 1:18:08] } 17... Bb4 { Gukesh spends 30 minutes here to find the right move. I believe he wants to bring the h8 rook into the battle by move the king to e7, when tactically possible.
-I feel the commentators fail to get the quintessence of the position. Black wants to bring the h8 rook. he can even accept some weakness. } { [%clk 0:28:40] } (17... axb3 18. axb3 b5 (18... h6 19. Nd4 $16) (18... f5! 19. exf6 gxf6 20. Bc5 Kf7 21. Bxe7 Nxe7 $10 { here we have our move. The h8 rook is finally connected. the endgame can be ugly, but it is much better or easier than leaving the h8 rook in the corner. }) 19. Neg5 bxc4 20. Nxe6 fxe6 21. bxc4 $16) (17... h6 18. Nd4 Nxe5? 19. Nxe6?! fxe6 20. Bf4 { Even White has better moves. he still has advantage here. }) 18. Re2 { [%clk 1:15:48] } (18. Rb2 Ba3 19. Re2 { Sindarov proposes the idea in the press conference. Bishop on a3 is worse than b4. this would be more tricky to play for black. }) 18... h6 { Black still needs to make sure white has no access to g5 and d4 before playing Ke7. } { [%clk 0:23:30] } (18... Ke7 { the move is premature. } 19. Nd4 axb3 20. Bg5+ Ke8 21. axb3) 19. Ng3 { [%clk 0:57:11] } (19. Nd4 Rd8 $10) (19. Bc5 Nf4 20. Re3 Bxc5 21. Nxc5 axb3 22. axb3 b6 $10) 19... c5! { [%clk 0:16:29] } 20. Nh5 { [%clk 0:55:56] } 20... Rg8 { [%clk 0:16:18] } 21. g4 { [%clk 0:47:20] } (21. Ne1 Nxe5 22. f4 Nc6 23. f5 Bxf5 24. Bxc5+ Be6 $10) 21... Ke7 { Black finally connects the rooks. } { [%clk 0:15:51] } 22. Ne1 { Sindarov is careful that he doesnt overpresses. } { [%clk 0:27:41] } (22. Nh2 b5 { black is faster. }) 22... axb3 { [%clk 0:15:46] } 23. axb3 { [%clk 0:27:22] } 23... Nxe5 { [%clk 0:11:06] } 24. f4 { [%clk 0:27:10] } 24... g6 { [%clk 0:10:22] } 25. Ng3 { [%clk 0:27:00] } 25... Nc6 { [%clk 0:09:26] } 26. f5 { [%clk 0:25:48] } 26... gxf5 { [%clk 0:09:20] } 27. Nxf5+ { [%clk 0:25:31] } 27... Kf6 { [%clk 0:08:39] } 28. Rf2 { [%clk 0:20:12] } 28... Rgd8 { [%clk 0:08:16] } 29. Nd3 { [%clk 0:19:17] } 29... Bxf5 { [%clk 0:07:13] } 30. Rxf5+ { [%clk 0:19:02] } 30... Kg7 { [%clk 0:07:09] } 31. Rh5 { [%clk 0:18:53] } 31... Bc3 { [%clk 0:05:42] } 32. Bxh6+ { [%clk 0:17:20] } 32... Kg8 { [%clk 0:05:30] } 33. Rg5+ { [%clk 0:16:54] } 33... Kh7 { [%clk 0:05:24] } 34. Rh5 { [%clk 0:16:51] } 34... Kg8 { [%clk 0:04:49] } 35. Rg5+ { [%clk 0:16:22] } 35... Kh7 { [%clk 0:04:44] } 36. Rh5 { [%clk 0:16:16] } 36... Kg8 { [%clk 0:04:40] } 37. Rg5+ { [%clk 0:16:03] } 37... Kh7 { [%clk 0:06:38] } 38. Rh5 { [%clk 0:15:51] } 38... Kg8 { 1/2-1/2 The game is a draw. } { The first game has a high quality. Sindarov tries to win and Gukesh keeps solid. It is a good start for the whole match. } { [%clk 0:06:32] } 1/2-1/2
+I feel the commentators fail to get the quintessence of the position. Black wants to bring the h8 rook. he can even accept some weakness. } { [%clk 0:28:40] } (17... axb3 18. axb3 b5 (18... h6 19. Nd4 $16) (18... f5! 19. exf6 gxf6 20. Bc5 Kf7 21. Bxe7 Nxe7 $10 { here we have our move. The h8 rook is finally connected. the endgame can be ugly, but it is much better or easier than leaving the h8 rook in the corner. }) 19. Neg5 (19. Nc5 Bxc5 20. Bxc5 bxc4 21. bxc4 Bxc4 22. Rd7 Rc8 23. h4 Bd5 24. R1xd5 cxd5 25. e6 fxe6 26. Rxg7) 19... bxc4 20. Nxe6 fxe6 21. bxc4 $16) (17... h6 18. Nd4 Nxe5? 19. Nxe6?! fxe6 20. Bf4 { Even White has better moves. he still has advantage here. }) 18. Re2 { [%clk 1:15:48] } (18. Rb2 Ba3 19. Re2 { Sindarov proposes the idea in the press conference. Bishop on a3 is worse than b4. this would be more tricky to play for black. }) 18... h6 { Black still needs to make sure white has no access to g5 and d4 before playing Ke7. } { [%clk 0:23:30] } (18... Ke7 { the move is premature. } 19. Nd4 axb3 20. Bg5+ Ke8 21. axb3) 19. Ng3 { [%clk 0:57:11] } (19. Nd4 Rd8 $10) (19. Bc5 Nf4 20. Re3 Bxc5 21. Nxc5 axb3 22. axb3 b6 $10) 19... c5! { [%clk 0:16:29] } 20. Nh5 { [%clk 0:55:56] } 20... Rg8 { [%clk 0:16:18] } 21. g4 { [%clk 0:47:20] } (21. Ne1 Nxe5 22. f4 Nc6 23. f5 Bxf5 24. Bxc5+ Be6 $10) 21... Ke7 { Black finally connects the rooks. } { [%clk 0:15:51] } 22. Ne1 { Sindarov is careful that he doesnt overpresses. } { [%clk 0:27:41] } (22. Nh2 b5 { black is faster. }) 22... axb3 { [%clk 0:15:46] } 23. axb3 { [%clk 0:27:22] } 23... Nxe5 { [%clk 0:11:06] } 24. f4 { [%clk 0:27:10] } 24... g6 { [%clk 0:10:22] } 25. Ng3 { [%clk 0:27:00] } 25... Nc6 { [%clk 0:09:26] } 26. f5 { [%clk 0:25:48] } 26... gxf5 { [%clk 0:09:20] } 27. Nxf5+ { [%clk 0:25:31] } 27... Kf6 { [%clk 0:08:39] } 28. Rf2 { [%clk 0:20:12] } 28... Rgd8 { [%clk 0:08:16] } 29. Nd3 { [%clk 0:19:17] } 29... Bxf5 { [%clk 0:07:13] } 30. Rxf5+ { [%clk 0:19:02] } 30... Kg7 { [%clk 0:07:09] } 31. Rh5 { [%clk 0:18:53] } 31... Bc3 { [%clk 0:05:42] } 32. Bxh6+ { [%clk 0:17:20] } 32... Kg8 { [%clk 0:05:30] } 33. Rg5+ { [%clk 0:16:54] } 33... Kh7 { [%clk 0:05:24] } 34. Rh5 { [%clk 0:16:51] } 34... Kg8 { [%clk 0:04:49] } 35. Rg5+ { [%clk 0:16:22] } 35... Kh7 { [%clk 0:04:44] } 36. Rh5 { [%clk 0:16:16] } 36... Kg8 { [%clk 0:04:40] } 37. Rg5+ { [%clk 0:16:03] } 37... Kh7 { [%clk 0:06:38] } 38. Rh5 { [%clk 0:15:51] } 38... Kg8 { 1/2-1/2 The game is a draw. } { The first game has a high quality. Sindarov tries to win and Gukesh keeps solid. It is a good start for the whole match. } { [%clk 0:06:32] } 1/2-1/2
+
+
+[Event "FIDE World Championship Match 2026"]
+[Site "Geneva, Switzerland"]
+[Date "2026.11.25"]
+[Round "2"]
+[White "Gukesh D"]
+[Black "Sindarov, Javokhir"]
+[Result "1/2-1/2"]
+[WhiteElo "2710"]
+[WhiteTitle "GM"]
+[WhiteFideId "46616543"]
+[BlackElo "2782"]
+[BlackTitle "GM"]
+[BlackFideId "14205483"]
+[TimeControl "120'/40m + 30'/end, 30/move from move 41"]
+[Variant "Standard"]
+[ECO "D02"]
+[Opening "Queen's Pawn Game: London System"]
+[GameURL "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-2/L3j03TZq/p6HX9bPF"]
+
+1. d4 { [%clk 1:59:53] } 1... d5 { [%clk 1:59:34] } 2. Nf3 { [%clk 1:59:44] }
+2... Nf6 { [%clk 1:59:15] } 3. Bf4 { [%clk 1:59:37] } 3... c5
+{ [%clk 1:58:24] } 4. e3 { [%clk 1:59:29] } 4... e6 { [%clk 1:57:49] } 5. Nbd2
+{ [%clk 1:58:38] } 5... Nc6 { [%clk 1:56:20] } 6. c3 { [%clk 1:58:22] } 6...
+Be7 { [%clk 1:56:06] } 7. Ne5 { [%clk 1:58:11] } 7... Qb6 { [%clk 1:54:18] } 8.
+Rb1 { [%clk 1:52:01] } 8... Nxe5 { [%clk 1:53:21] } 9. Bxe5 { [%clk 1:48:42] }
+9... Bd7 { [%clk 1:52:41] } 10. a4 { [%clk 1:47:29] } 10... O-O
+{ [%clk 1:52:10] } 11. Bd3 { [%clk 1:43:15] } 11... Qd8 { [%clk 1:49:29] } 12.
+O-O { [%clk 1:29:18] } 12... Rc8 { [%clk 1:38:46] } 13. Ra1 { [%clk 1:22:39] }
+13... Be8 { [%clk 1:34:15] } 14. Qe2 { [%clk 1:20:18] } 14... Nd7
+{ [%clk 1:26:23] } 15. Bg3 { [%clk 1:19:13] } 15... f5 { [%clk 1:26:08] } 16.
+f3 { [%clk 0:49:44] } 16... Nf6 { [%clk 1:23:38] } 17. Be5 { [%clk 0:46:03] }
+17... Nd7 { [%clk 1:22:09] } 18. Bg3 { [%clk 0:45:03] } 18... Nf6
+{ [%clk 1:21:53] } 19. Be5 { [%clk 0:42:32] } 19... Nd7 { [%clk 1:21:37] } 20.
+Bg3 { [%clk 0:42:13] } 20... Nf6 { [%clk 1:21:26] } 1/2-1/2
+
+
+[Event "FIDE World Championship Match 2026"]
+[Site "Geneva, Switzerland"]
+[Date "2026.11.26"]
+[Round "3"]
+[White "Sindarov, Javokhir"]
+[Black "Gukesh D"]
+[Result "1/2-1/2"]
+[WhiteElo "2782"]
+[WhiteTitle "GM"]
+[WhiteFideId "14205483"]
+[BlackElo "2710"]
+[BlackTitle "GM"]
+[BlackFideId "46616543"]
+[TimeControl "120'/40m + 30'/end, 30/move from move 41"]
+[Variant "Standard"]
+[ECO "C67"]
+[Opening "Ruy Lopez: Berlin Defense, Cordel Variation"]
+[GameURL "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-3/fnmEB1kH/RD8sbYw1"]
+
+1. e4 { [%clk 1:59:49] } 1... e5 { [%clk 1:59:53] } 2. Nf3 { [%clk 1:59:43] }
+2... Nc6 { [%clk 1:59:47] } 3. Bb5 { [%clk 1:59:34] } 3... Nf6
+{ [%clk 1:59:39] } 4. O-O { [%clk 1:59:21] } 4... Nxe4 { [%clk 1:59:34] } 5. d4
+{ [%clk 1:59:10] } 5... Be7 { [%clk 1:59:18] } 6. Qe2 { [%clk 1:55:27] } 6...
+Nd6 { [%clk 1:59:11] } 7. Bxc6 { [%clk 1:54:10] } 7... bxc6 { [%clk 1:59:05] }
+8. dxe5 { [%clk 1:54:05] } 8... Nf5 { [%clk 1:58:59] } 9. Qe4
+{ [%clk 1:47:40] } 9... g6 { [%clk 1:58:52] } 10. Nd4 { [%clk 1:38:30] } 10...
+Nxd4 { [%clk 1:58:20] } 11. Qxd4 { [%clk 1:38:24] } 11... d5 { [%clk 1:58:16] }
+12. Nc3 { [%clk 1:29:15] } 12... Be6 { [%clk 1:58:09] } 13. Na4
+{ [%clk 1:25:15] } 13... Qb8 { [%clk 1:58:03] } 14. a3 { [%clk 1:18:15] } 14...
+Qb5 { [%clk 1:57:56] } 15. Be3 { [%clk 1:18:06] } 15... Qc4 { [%clk 1:57:48] }
+16. b3 { [%clk 1:03:01] } 16... Qxd4 { [%clk 1:46:48] } 17. Bxd4
+{ [%clk 1:02:53] } 17... Bf5 { [%clk 1:46:07] } 18. Ra2 { [%clk 1:01:10] }
+18... a5 { [%clk 1:44:30] } 19. f3 { [%clk 0:52:41] } 19... h5
+{ [%clk 1:29:58] } 20. Re1 { [%clk 0:51:12] } 20... g5 { [%clk 1:22:29] } 21.
+c3 { [%clk 0:35:06] } 21... Kd7 { [%clk 1:08:58] } 22. Nc5+ { [%clk 0:29:03] }
+22... Bxc5 { [%clk 1:08:47] } 23. Bxc5 { [%clk 0:29:01] } 23... Rhb8
+{ [%clk 0:57:29] } 24. b4 { [%clk 0:27:40] } 24... axb4 { [%clk 0:49:51] } 25.
+cxb4 { [%clk 0:27:19] } 25... Ra4 { [%clk 0:49:44] } 26. Raa1
+{ [%clk 0:19:40] } 26... Ke6 { [%clk 0:42:04] } 27. Bd4 { [%clk 0:17:06] }
+27... Bd3 { [%clk 0:41:24] } 28. Re3 { [%clk 0:13:12] } 28... Bc4
+{ [%clk 0:35:32] } 29. f4 { [%clk 0:12:47] } 29... gxf4 { [%clk 0:19:41] } 30.
+Rf3 { [%clk 0:12:43] } 30... Rba8 { [%clk 0:15:55] } 31. h3 { [%clk 0:07:05] }
+31... Kf5 { [%clk 0:13:26] } 32. g3 { [%clk 0:06:44] } 32... Ke6
+{ [%clk 0:13:12] } 33. Kg2 { [%clk 0:04:14] } 33... c5 { [%clk 0:11:32] } 34.
+Bxc5 { [%clk 0:03:36] } 34... d4 { [%clk 0:11:15] } 35. Rxf4 { [%clk 0:03:29] }
+35... Bd5+ { [%clk 0:10:39] } 36. Kf2 { [%clk 0:03:19] } 36... d3
+{ [%clk 0:07:47] } 37. b5 { [%clk 0:01:20] } 37... Rxf4+ { [%clk 0:06:52] } 38.
+gxf4 { [%clk 0:01:16] } 38... Bc4 { [%clk 0:06:51] } 39. Bb4 { [%clk 0:00:08] }
+39... Bxb5 { [%clk 0:04:48] } 40. Rc1 { [%clk 0:30:36] } 40... c6
+{ [%clk 0:34:05] } 41. Ke3 { [%clk 0:28:54] } 41... Rg8 { [%clk 0:29:39] } 42.
+Ke4 { [%clk 0:27:42] } 42... f5+ { [%clk 0:16:55] } 43. exf6 { [%clk 0:28:00] }
+43... Rg2 { [%clk 0:16:49] } 44. Bc3 { [%clk 0:21:01] } 44... Re2+
+{ [%clk 0:16:45] } 45. Kf3 { [%clk 0:18:59] } 45... c5 { [%clk 0:15:18] } 46.
+Re1 { [%clk 0:16:58] } 46... Bc6+ { [%clk 0:15:43] } 47. Kg3 { [%clk 0:17:24] }
+47... Rxe1 { [%clk 0:15:33] } 48. f5+ { [%clk 0:16:35] } 48... Kxf5
+{ [%clk 0:15:13] } 49. Bxe1 { [%clk 0:16:16] } 49... Kxf6 { [%clk 0:15:14] }
+50. Kf4 { [%clk 0:16:40] } 50... Ke6 { [%clk 0:14:08] } 51. Ke3
+{ [%clk 0:17:03] } 51... Bb5 { [%clk 0:14:26] } 52. a4 { [%clk 0:17:11] } 52...
+Ba6 { [%clk 0:14:44] } 53. Kd2 { [%clk 0:17:19] } 53... Ke5 { [%clk 0:14:41] }
+54. Bf2 { [%clk 0:16:49] } 54... Kf4 { [%clk 0:14:51] } 55. h4
+{ [%clk 0:12:30] } 55... Kg4 { [%clk 0:15:17] } 56. Kc3 { [%clk 0:12:32] }
+56... Kf3 { [%clk 0:15:39] } 57. Be1 { [%clk 0:12:59] } 57... Ke2
+{ [%clk 0:16:04] } 58. Bd2 { [%clk 0:13:19] } 58... Kf3 { [%clk 0:16:21] } 59.
+Bg5 { [%clk 0:13:43] } 59... Ke2 { [%clk 0:16:47] } 60. Bd2 { [%clk 0:14:07] }
+60... Kf3 { [%clk 0:16:46] } 1/2-1/2
+
+
+[Event "FIDE World Championship Match 2026"]
+[Site "Geneva, Switzerland"]
+[Date "2026.11.28"]
+[Round "4"]
+[White "Gukesh D"]
+[Black "Sindarov, Javokhir"]
+[Result "1/2-1/2"]
+[WhiteElo "2710"]
+[WhiteTitle "GM"]
+[WhiteFideId "46616543"]
+[BlackElo "2782"]
+[BlackTitle "GM"]
+[BlackFideId "14205483"]
+[TimeControl "120'/40m + 30'/end, 30/move from move 41"]
+[Variant "Standard"]
+[ECO "C43"]
+[Opening "Petrov's Defense: Modern Attack"]
+[GameURL "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-4/wIwJtPqz/IriXvwPw"]
+
+1. e4 { [%clk 1:59:53] } 1... e5 { [%clk 1:59:43] } 2. Nf3 { [%clk 1:59:45] }
+2... Nf6 { [%clk 1:59:18] } 3. d4 { [%clk 1:58:35] } 3... Nxe4
+{ [%clk 1:58:39] } 4. dxe5 { [%clk 1:57:37] } 4... d5 { [%clk 1:58:04] } 5. Be2
+{ [%clk 1:57:30] } 5... Nc6 { [%clk 1:40:06] } 6. O-O { [%clk 1:57:20] } 6...
+a6 { [%clk 1:36:55] } 7. Nc3 { [%clk 1:51:36] } 7... Be6 { [%clk 1:25:48] } 8.
+Be3 { [%clk 1:45:26] } 8... Be7 { [%clk 1:23:17] } 9. Qb1 { [%clk 1:45:19] }
+9... Nxc3 { [%clk 1:15:33] } 10. bxc3 { [%clk 1:45:13] } 10... Qc8
+{ [%clk 1:15:23] } 11. a4 { [%clk 1:19:54] } 11... b6 { [%clk 1:03:54] } 12. h3
+{ [%clk 1:10:32] } 12... O-O { [%clk 1:02:59] } 13. Re1 { [%clk 1:07:08] }
+13... f6 { [%clk 0:49:14] } 14. exf6 { [%clk 1:05:42] } 14... Bxf6
+{ [%clk 0:49:09] } 15. Nd4 { [%clk 0:58:42] } 15... Nxd4 { [%clk 0:46:56] } 16.
+Bxd4 { [%clk 0:56:46] } 16... Qd7 { [%clk 0:44:26] } 17. a5 { [%clk 0:48:22] }
+17... b5 { [%clk 0:38:57] } 18. Qb4 { [%clk 0:48:06] } 18... Bf5
+{ [%clk 0:31:02] } 19. Bf3 { [%clk 0:43:10] } 19... Bxd4 { [%clk 0:28:45] } 20.
+cxd4 { [%clk 0:41:58] } 20... Rae8 { [%clk 0:28:33] } 21. Rxe8
+{ [%clk 0:27:20] } 21... Rxe8 { [%clk 0:28:12] } 22. Re1 { [%clk 0:27:01] }
+22... Rxe1+ { [%clk 0:25:41] } 23. Qxe1 { [%clk 0:27:00] } 23... Bxc2
+{ [%clk 0:25:08] } 24. Bxd5+ { [%clk 0:12:25] } 24... Kf8 { [%clk 0:24:58] }
+25. Qb4+ { [%clk 0:12:19] } 25... Qe7 { [%clk 0:24:29] } 26. Qc3
+{ [%clk 0:09:51] } 26... Be4 { [%clk 0:22:52] } 27. Bxe4 { [%clk 0:09:23] }
+27... Qxe4 { [%clk 0:22:48] } 28. Qxc7 { [%clk 0:09:08] } 28... Qxd4
+{ [%clk 0:19:26] } 29. g3 { [%clk 0:07:34] } 29... Qf6 { [%clk 0:18:36] } 30.
+Qc8+ { [%clk 0:07:16] } 30... Kf7 { [%clk 0:18:33] } 31. Qb7+
+{ [%clk 0:06:42] } 31... Kf8 { [%clk 0:18:28] } 32. Qc8+ { [%clk 0:06:39] }
+32... Kf7 { [%clk 0:18:23] } 33. Qb7+ { [%clk 0:06:35] } 33... Kf8
+{ [%clk 0:18:17] } 34. Qc8+ { [%clk 0:06:31] } 1/2-1/2
+
+
+[Event "FIDE World Championship Match 2026"]
+[Site "Geneva, Switzerland"]
+[Date "2026.11.29"]
+[Round "5"]
+[White "Sindarov, Javokhir"]
+[Black "Gukesh D"]
+[Result "1-0"]
+[WhiteElo "2782"]
+[WhiteTitle "GM"]
+[WhiteFideId "14205483"]
+[BlackElo "2710"]
+[BlackTitle "GM"]
+[BlackFideId "46616543"]
+[TimeControl "120'/40m + 30'/end, 30/move from move 41"]
+[Variant "Standard"]
+[ECO "A05"]
+[Opening "King's Indian Attack"]
+
+1. Nf3 { [%clk 1:59:56] } 1... d5 { [%clk 1:59:47] } 2. g3 { [%clk 1:59:46] }
+2... Nf6 { [%clk 1:49:50] } 3. Bg2 { [%clk 1:59:35] } 3... c5
+{ [%clk 1:49:42] } 4. O-O { [%clk 1:59:19] } 4... g6 { [%clk 1:49:37] } 5. d3
+{ [%clk 1:58:04] } 5... Bg7 { [%clk 1:49:24] } 6. Nbd2 { [%clk 1:57:26] } 6...
+O-O { [%clk 1:48:46] } 7. e4 { [%clk 1:57:15] } 7... Nc6 { [%clk 1:48:38] } 8.
+c3 { [%clk 1:57:08] } 8... dxe4 { [%clk 1:47:22] } 9. dxe4 { [%clk 1:57:01] }
+9... Qc7 { [%clk 1:47:10] } 10. Qe2 { [%clk 1:55:48] } 10... Rd8
+{ [%clk 1:21:30] } 11. Nc4 { [%clk 1:30:13] } 11... b5 { [%clk 1:18:28] } 12.
+Bf4 { [%clk 1:25:51] } 12... Qb7 { [%clk 1:17:46] } 13. e5 { [%clk 1:21:41] }
+13... Nd5 { [%clk 0:45:01] } 14. Ne3 { [%clk 1:20:32] } 14... Be6
+{ [%clk 0:42:01] } 15. Rfd1 { [%clk 1:07:43] } 15... Nxf4 { [%clk 0:34:32] }
+16. gxf4 { [%clk 1:07:13] } 16... Bh6 { [%clk 0:34:23] } 17. Ng5
+{ [%clk 0:46:02] } 17... Bxg5 { [%clk 0:34:17] } 18. fxg5 { [%clk 0:45:59] }
+18... Qb6 { [%clk 0:34:00] } 19. h4 { [%clk 0:41:19] } 19... c4
+{ [%clk 0:30:02] } 20. Nd5 { [%clk 0:38:22] } 20... Bxd5 { [%clk 0:24:09] } 21.
+Bxd5 { [%clk 0:37:56] } 21... e6 { [%clk 0:24:04] } 22. Bg2 { [%clk 0:32:28] }
+22... Qc5 { [%clk 0:17:18] } 23. h5 { [%clk 0:30:30] } 23... Rac8
+{ [%clk 0:13:53] } 24. Bxc6 { [%clk 0:30:17] } 24... Qxc6 { [%clk 0:13:52] }
+25. h6 { [%clk 0:30:07] } 25... Kf8 { [%clk 0:13:17] } 26. Kh2
+{ [%clk 0:27:02] } 26... Ke8 { [%clk 0:12:59] } 27. Qe3 { [%clk 0:25:10] }
+27... a6 { [%clk 0:11:46] } 28. Kg3 { [%clk 0:23:34] } 28... Rd5
+{ [%clk 0:11:33] } 29. Rxd5 { [%clk 0:22:10] } 29... Qxd5 { [%clk 0:11:28] }
+30. a4 { [%clk 0:21:46] } 30... Rd8 { [%clk 0:10:32] } 31. f3
+{ [%clk 0:21:28] } 31... Qd2 { [%clk 0:07:57] } 32. Qxd2 { [%clk 0:19:51] }
+32... Rxd2 { [%clk 0:07:56] } 33. axb5 { [%clk 0:19:16] } 33... axb5
+{ [%clk 0:07:55] } 34. Ra8+ { [%clk 0:19:10] } 34... Ke7 { [%clk 0:03:59] } 35.
+Rh8 { [%clk 0:18:32] } 35... Rd8 { [%clk 0:02:37] } 36. Rxh7 { [%clk 0:18:22] }
+36... Rb8 { [%clk 0:02:05] } 37. f4 { [%clk 0:17:30] } 37... Rd8
+{ [%clk 0:00:51] } 38. Rg7 { [%clk 0:12:40] } 38... Kf8 { [%clk 0:00:51] } 39.
+f5 { [%clk 0:12:34] } 39... gxf5 { [%clk 0:00:31] } 40. g6 { [%clk 0:39:11] }
+40... fxg6 { [%clk 0:30:54] } 41. Rxg6 { [%clk 0:31:20] } 41... Kf7
+{ [%clk 0:23:50] } 42. Rf6+ { [%clk 0:30:45] } 42... Kg8 { [%clk 0:23:32] } 43.
+Rxe6 { [%clk 0:30:35] } 43... Rd2 { [%clk 0:23:14] } 44. Re7 { [%clk 0:30:24] }
+44... Rxb2 { [%clk 0:23:32] } 45. e6 { [%clk 0:30:00] } 45... Re2
+{ [%clk 0:23:05] } 46. Rg7+ { [%clk 0:29:53] } 46... Kh8 { [%clk 0:23:29] } 47.
+e7 { [%clk 0:30:16] } 1-0
 
 
 [Event "FIDE World Chess Championship Match"]
@@ -71,6 +277,118 @@ In Sicilian, black often sacrifices the rook for a knight and a pawn. Sacrificin
 In another live stream with Magnus Carlsen as guest, the commentators are shocked by the exchange sacrifice. Magnus cannot make sense of the move in the live stream.
 I am curious how human cognition works. Commentators like Leko don’t play active chess anymore. Experiences allow him to senses the danger. Gukesh is probably too young. Carlsen has once criticized Gukesh lacks sense of danger. I am not sure if this sense can develop with experiences. } { [%clk 1:26:30] } 14. Qxf3 { Leko: wait a second, how will white survive this position? } { [%clk 0:59:51] } (14. gxf3 { During the game Svidler proposes this interesting idea. } 14... d4 15. Qh4 { Leko: I feel the first time in the game White can control the game. } 15... Bf5 16. Bh6 Bf6 17. Bg5 Bg7 $10 { White should repeat to get a draw. } 18. Bh3?! (18. Bh6 Bh8? 19. Bh3 Qd7 20. Bxf5 Qxf5 { The evaluation changes because bishop on h8 is misplaced. } 21. Ne4 Qd5 $16 (21... Ne5? 22. Qxe7 $18)) 18... Qd7 19. Bxf5 Qxf5 20. Ne4 Ne5 21. Bd2 Re8 22. Qg5 Qxf3 $15) 14... d4 { [%clk 1:26:15] } 15. Ne4 { Leko: white has no easy move. } { [%clk 0:43:28] } (15. Nb5 { Leko: Such a move doesn’t occur to us because it makes a bad impression.. } 15... e5 (15... Bf5 16. g4 Be6 17. Nxd4 Nxd4 18. Bxd4 Bxd4 19. Qe4 Bxb2+ 20. Kxb2 Qxd1 21. Qxe6+ Kf8 $10 { Leko: this is not an easy solution. }) 16. Bd2 { Leko: only with this move white coordinates himself. } 16... Be6 17. h4 a6 18. Na3) (15. Bb5? Bd7! 16. Bxc6 Bxc6 $19 17. Qg3 e5 $19) 15... Be6! { Leko: this is a move of genius. “Stop dreaming of queen exchange. I will go with my attack.” } { [%clk 1:11:12] } (15... Qd5 16. Bd2! Qxa2 17. Qa3 $10) 16. Bf4 { White wants to make sure black cannot play Ne5. } { [%clk 0:38:25] } (16. Bd2 Ne5 17. Qa3 Rc8 $17) 16... Bd5 { Here is the critical moment of the game. } { [%clk 0:48:54] } (16... Rc8 { The commentators are expecting this move, bringing another attacker. Sindarov rejects it because of a tactical line. } 17. Qa3 (17. Ng5 Bxa2 18. Qh3 h6 19. Ne6 Qd5 20. Nxg7 Qe4 21. Qf3 { Sindarov stopped his calculation here. } 21... Na5! { Here Sindarov missed the move! } 22. Qxe4 (22. Rd3 Qe1+ 23. Rd1 Qxf2 { The same motive here. The queen is untouchable because of checkmate. } 24. Rd2 Qe1+ 25. Rd1 Qb4) 22... Nb3#) 17... Bd5 18. Bd3 Bf8! 19. Rhe1 Kh8! (19... e5? 20. Bg5 $18 { King on g8 allows Nf6+. })) (16... Nb4!? 17. a3 Na2+ 18. Kd2 Rc8 19. Ng5 (19. Bd3 Nc4+ 20. Bxc4 Bxc4 $19) 19... Nc4+ 20. Ke1 Qa5+ 21. b4 Qd5 22. Bxc4 Qxc4 $17) 17. a3 { Gukesh was able to play this move because Sindarov signaled the move, waited for 15 minutes until he made the move. } { [%clk 0:37:03] } 17... Qd7 { [%clk 0:46:44] } 18. Nc5 $7 { [%clk 0:34:55] } (18. Bd3 Rf8 19. Qg3 Qf5 $19) 18... Qc8 { [%clk 0:42:34] } 19. Ne4 $7 { [%clk 0:27:39] } 19... Na5 { No repetition! } { [%clk 0:34:01] } 20. Bd3 { Gukesh spends 4 minutes for the only move. He senses Sindarov wants to win. With one game behind on the match he is being hunted in the game again. He fails to handle the situation emotionally. } { [%clk 0:23:25] } 20... Qc6 { [%clk 0:33:39] } 21. Qe2? { Rhe1 is a natural good move, bringing the last defender. } { [%clk 0:22:36] } (21. Rhe1 Rf8?! { Maybe Gukesh is worrying about the pin in time pressure. That is why he moves his queen away. Actually this move gives better advantage. } (21... Na4 22. Qh3! { White ignores the queenside and goes for counter attack. } 22... e5 23. Ng5 { Here black must defend and be creative to find the line to draw. } 23... exf4? (23... h5 24. Bxe5 Bxe5 25. Rxe5 Nb3+ 26. Kb1 Qc3!! 27. bxc3 Nxc3+ 28. Kb2 Nxd1+ 29. Ka2 Nc3+ $10) 24. Qxh7+ Kf8 25. Re7!! Qf6 26. Rde1 Bg8 27. Qxg6 Qxg6 28. Bxg6 $18) (21... Rc8 22. Qh3! { Counter attack! } 22... Na4 23. Ng5 Nb3+ 24. Kb1 Nc3+ 25. bxc3 Qxc3 26. Qxc8+! Qxc8 27. cxb3 Qc3 28. Bc1 Qxb3+ 29. Bb2 $10) 22. Qg3) 21... Nac4?! { Sindarov gets excited because he gets attack for free. He plays impulsively. } { [%clk 0:32:16] } (21... Rc8 22. h4 Nbc4 23. Qe1 (23. Rh3 { An idea from the commentators: bringing the rook into Defence via the third rank. } 23... Qb5 24. Bxc4 Nxc4 25. Rb3 Qc6 26. f3 e5 $19 { In long term black is better because b3 rook is misplaced. }) 23... h6 24. Rh3 e5 25. Bh2 b5 26. Kb1 Nxb2 27. Kxb2 $17) 22. Rde1 { [%clk 0:19:17] } (22. b3 { One needs time to find this move. First one must realize other moves are losing. Then one can think of this move with heavy heart. } 22... Nxa3 23. Kd2 Rc8 (23... Rf8 24. Bg5! $10 (24. Bg3? Bh6+ 25. Ke1 Rc8 { c2 pawn falls. White is losing. })) 24. Rc1 { b3 pawn dominates the black knights. It is unclear how black can make progress. The vital c2 pawn is well protected. }) 22... Rc8 { [%clk 0:27:49] } 23. Qg4?? { This is a panic blunder in time trouble caused by thinking too much on previous moves. } { [%clk 0:09:04] } (23. h4 { White never has time for a counter attack now. He wants to bring the h rook to the defense via the third rank. } 23... e5 (23... Na4 24. b3 Nxa3 25. bxa4 Qxa4 26. Rh3 $7 Nc4 27. Bxc4 Bxc4 28. Rd3) (23... Qa4 24. Rh3 Nxb2 25. Bb5! (25. Kxb2 Nc4+ 26. Bxc4? (26. Kb1 Qb5+ 27. Kc1 Qb2+ 28. Kd1 Qb1+ 29. Bc1 Nb2+ 30. Kd2 $10) 26... d3+) 25... Qa5 26. Bd2 Rc3 $7 27. Nxc3 dxc3 28. Bxc3 Bxc3 29. Rxc3 Qxc3 30. Qxe7 $10) 24. Bg5 h6 25. Bd2 { White is fine. Peter Svidler as a dynamic player says he would never want to play e5 to block the g7 bishop. }) 23... Na4 { [%clk 0:26:21] } 24. Re2 { [%clk 0:06:46] } (24. b3 Ncb2 $7) 24... Naxb2 { [%clk 0:25:24] } 25. Bxc4 { [%clk 0:06:36] } 25... Qxc4 { 0-1 Black wins. } { What a game! I am impressed even in unknown territory, the experienced commentators are able to find the right move with intuition: bringing the last piece into attack/defence. Finding a good move after Rxf3 with clarity. } { [%clk 0:23:58] } 0-1
 
+
+[Event "FIDE World Championship Match 2026"]
+[Site "Geneva, Switzerland"]
+[Date "2026.12.02"]
+[Round "7"]
+[White "Sindarov, Javokhir"]
+[Black "Gukesh D"]
+[Result "1/2-1/2"]
+[WhiteElo "2782"]
+[WhiteTitle "GM"]
+[WhiteFideId "14205483"]
+[BlackElo "2710"]
+[BlackTitle "GM"]
+[BlackFideId "46616543"]
+[TimeControl "120'/40m + 30'/end, 30/move from move 41"]
+[Variant "Standard"]
+[ECO "C01"]
+[Opening "French Defense: Exchange Variation"]
+[GameURL "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-7/OZYNuhhF/sD9adieq"]
+
+1. e4 { [%clk 1:59:55] } 1... e6 { [%clk 1:59:54] } 2. d4 { [%clk 1:59:10] }
+2... d5 { [%clk 1:59:47] } 3. exd5 { [%clk 1:58:54] } 3... exd5
+{ [%clk 1:59:40] } 4. Nf3 { [%clk 1:58:14] } 4... Nc6 { [%clk 1:59:34] } 5. Nc3
+{ [%clk 1:57:40] } 5... Nge7 { [%clk 1:59:26] } 6. h3 { [%clk 1:54:41] } 6...
+Ng6 { [%clk 1:47:01] } 7. a3 { [%clk 1:34:26] } 7... Bf5 { [%clk 1:46:19] } 8.
+Bd3 { [%clk 1:31:53] } 8... Qd7 { [%clk 1:45:58] } 9. Qe2+ { [%clk 1:25:45] }
+9... Be7 { [%clk 1:45:15] } 10. Be3 { [%clk 1:25:32] } 10... O-O-O
+{ [%clk 1:31:54] } 11. O-O-O { [%clk 1:24:35] } 11... h5 { [%clk 1:30:57] } 12.
+Bxf5 { [%clk 1:17:28] } 12... Qxf5 { [%clk 1:30:51] } 13. Qd3
+{ [%clk 1:17:20] } 13... Qd7 { [%clk 1:26:49] } 14. Kb1 { [%clk 1:14:10] }
+14... h4 { [%clk 1:21:48] } 15. Rde1 { [%clk 1:07:45] } 15... Bf6
+{ [%clk 1:13:27] } 16. Nh2 { [%clk 1:01:28] } 16... Nf8 { [%clk 1:00:49] } 17.
+Ng4 { [%clk 0:57:20] } 17... Be7 { [%clk 1:00:40] } 18. f4 { [%clk 0:47:51] }
+18... f5 { [%clk 0:59:22] } 19. Ne5 { [%clk 0:47:23] } 19... Nxe5
+{ [%clk 0:59:17] } 20. fxe5 { [%clk 0:47:20] } 20... g6 { [%clk 0:58:29] } 21.
+Ne2 { [%clk 0:47:08] } 21... Qc6 { [%clk 0:44:28] } 22. Reg1 { [%clk 0:38:05] }
+22... Qc4 { [%clk 0:36:28] } 23. Qxc4 { [%clk 0:37:13] } 23... dxc4
+{ [%clk 0:36:25] } 24. g4 { [%clk 0:37:01] } 24... hxg3 { [%clk 0:36:08] } 25.
+Rxg3 { [%clk 0:36:57] } 25... Rh4 { [%clk 0:35:01] } 26. Rf1 { [%clk 0:35:16] }
+26... c5 { [%clk 0:32:55] } 27. dxc5 { [%clk 0:33:25] } 27... Rd5
+{ [%clk 0:32:24] } 28. e6 { [%clk 0:14:00] } 28... Re5 { [%clk 0:31:09] } 29.
+Nc3 { [%clk 0:13:10] } 29... a6 { [%clk 0:21:49] } 30. Ka2 { [%clk 0:10:25] }
+30... Kd8 { [%clk 0:17:00] } 31. Rd1+ { [%clk 0:07:44] } 31... Ke8
+{ [%clk 0:16:20] } 32. Nd5 { [%clk 0:07:09] } 32... Nxe6 { [%clk 0:15:46] } 33.
+Rxg6 { [%clk 0:06:09] } 33... Rxh3 { [%clk 0:15:45] } 34. Bg1
+{ [%clk 0:05:15] } 34... Rh1 { [%clk 0:10:43] } 35. Rg8+ { [%clk 0:03:50] }
+35... Bf8 { [%clk 0:10:03] } 36. Rg2 { [%clk 0:02:25] } 36... f4
+{ [%clk 0:06:28] } 37. Nf6+ { [%clk 0:01:53] } 37... Kf7 { [%clk 0:06:19] } 38.
+Nd7 { [%clk 0:01:50] } 38... Rf5 { [%clk 0:02:20] } 39. Nxf8 { [%clk 0:01:44] }
+39... Nxf8 { [%clk 0:02:05] } 40. Rg4 { [%clk 0:30:38] } 40... f3
+{ [%clk 0:31:17] } 41. Rdd4 { [%clk 0:25:55] } 41... f2 { [%clk 0:14:52] } 42.
+Bxf2 { [%clk 0:26:04] } 42... Rxf2 { [%clk 0:14:37] } 43. Rxc4
+{ [%clk 0:26:31] } 43... Ne6 { [%clk 0:12:50] } 44. c6 { [%clk 0:26:15] } 44...
+bxc6 { [%clk 0:12:42] } 45. Rxc6 { [%clk 0:26:30] } 45... a5 { [%clk 0:11:53] }
+46. Re4 { [%clk 0:24:49] } 46... Nf4 { [%clk 0:12:05] } 47. Rec4
+{ [%clk 0:23:27] } 47... Ne6 { [%clk 0:10:51] } 48. Re4 { [%clk 0:23:04] }
+48... Nf4 { [%clk 0:10:32] } 1/2-1/2
+
+
+[Event "FIDE World Championship Match 2026"]
+[Site "Geneva, Switzerland"]
+[Date "2026.12.03"]
+[Round "8"]
+[White "Gukesh D"]
+[Black "Sindarov, Javokhir"]
+[Result "1/2-1/2"]
+[WhiteElo "2710"]
+[WhiteTitle "GM"]
+[WhiteFideId "46616543"]
+[BlackElo "2782"]
+[BlackTitle "GM"]
+[BlackFideId "14205483"]
+[TimeControl "120'/40m + 30'/end, 30/move from move 41"]
+[Variant "Standard"]
+[ECO "A30"]
+[Opening "English Opening: Symmetrical Variation"]
+[GameURL "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-8/K9grUNXr/mnKMvPYn"]
+
+1. c4 { [%clk 1:59:56] } 1... c5 { [%clk 1:59:32] } 2. b3 { [%clk 1:59:47] }
+2... b6 { [%clk 1:55:23] } 3. Bb2 { [%clk 1:59:22] } 3... Bb7
+{ [%clk 1:54:14] } 4. Nf3 { [%clk 1:59:13] } 4... Nf6 { [%clk 1:53:06] } 5. g3
+{ [%clk 1:59:06] } 5... Bxf3 { [%clk 1:46:55] } 6. exf3 { [%clk 1:59:00] } 6...
+Nc6 { [%clk 1:46:51] } 7. Bg2 { [%clk 1:53:00] } 7... g6 { [%clk 1:41:36] } 8.
+Na3 { [%clk 1:41:10] } 8... Bg7 { [%clk 1:39:14] } 9. Nc2 { [%clk 1:40:24] }
+9... O-O { [%clk 1:32:04] } 10. d4 { [%clk 1:30:50] } 10... cxd4
+{ [%clk 1:27:56] } 11. Nxd4 { [%clk 1:28:13] } 11... Nxd4 { [%clk 1:27:33] }
+12. Qxd4 { [%clk 1:25:25] } 12... d5 { [%clk 1:24:45] } 13. cxd5
+{ [%clk 1:03:24] } 13... Qxd5 { [%clk 1:23:17] } 14. O-O-O { [%clk 0:56:18] }
+14... Rac8+ { [%clk 1:15:40] } 15. Kb1 { [%clk 0:55:56] } 15... Rfd8
+{ [%clk 1:15:34] } 16. Qxd5 { [%clk 0:51:20] } 16... Nxd5 { [%clk 1:15:24] }
+17. f4 { [%clk 0:50:48] } 17... Nc3+ { [%clk 1:14:41] } 18. Bxc3
+{ [%clk 0:50:43] } 18... Bxc3 { [%clk 1:14:38] } 19. Bb7 { [%clk 0:49:43] }
+19... Rb8 { [%clk 1:14:12] } 20. Bf3 { [%clk 0:48:58] } 20... e6
+{ [%clk 1:13:35] } 21. Kc2 { [%clk 0:46:16] } 21... Bd4 { [%clk 1:12:57] } 22.
+Rd2 { [%clk 0:46:05] } 22... Rbc8+ { [%clk 1:12:50] } 23. Kb1
+{ [%clk 0:45:55] } 23... Bc3 { [%clk 1:12:04] } 24. Rxd8+ { [%clk 0:36:47] }
+24... Rxd8 { [%clk 1:11:48] } 25. Rc1 { [%clk 0:36:24] } 25... Bb4
+{ [%clk 1:11:29] } 26. Rc2 { [%clk 0:34:00] } 26... Ba3 { [%clk 1:10:35] } 27.
+Re2 { [%clk 0:31:40] } 27... Rc8 { [%clk 1:08:42] } 28. Rc2 { [%clk 0:31:20] }
+28... Rc5 { [%clk 1:08:37] } 29. h3 { [%clk 0:29:16] } 29... Kg7
+{ [%clk 1:08:18] } 30. g4 { [%clk 0:26:55] } 30... f5 { [%clk 1:07:08] } 31.
+Rxc5 { [%clk 0:25:09] } 31... Bxc5 { [%clk 1:06:48] } 32. gxf5
+{ [%clk 0:24:01] } 32... exf5 { [%clk 1:05:52] } 33. Kc2 { [%clk 0:23:55] }
+33... Bxf2 { [%clk 1:05:38] } 34. Kd3 { [%clk 0:23:48] } 34... Bc5
+{ [%clk 1:05:32] } 35. Bd5 { [%clk 0:23:36] } 35... b5 { [%clk 1:05:25] } 36.
+a4 { [%clk 0:23:05] } 36... b4 { [%clk 1:05:01] } 37. Ke2 { [%clk 0:22:48] }
+37... Bd6 { [%clk 1:04:54] } 38. Kf3 { [%clk 0:22:43] } 38... Kf6
+{ [%clk 1:04:49] } 39. Bg8 { [%clk 0:22:36] } 39... a5 { [%clk 1:04:41] } 40.
+Bc4 { [%clk 0:52:57] } 40... Bc7 { [%clk 1:35:05] } 41. Bg8 { [%clk 0:52:41] }
+1/2-1/2
+
+
 [Event "FIDE World Chess Championship Match"]
 [Site "Geneva, Switzerland"]
 [Date "2026.11.11"]
@@ -101,6 +419,7 @@ I am frustrated to see players calculating when the position is about planning: 
 It is however psychologically difficult to exchange the beloved c4 knight! } 23. e5 gxf4 24. exd6 Qxd6 25. Qd3) 20. Rc1! { [%clk 0:26:57] } (20. Nxb4 Rb6 21. c3 a3 22. b3 Nb2) 20... Kd7 { The computer shows some entertaining lines: } { [%clk 0:15:15] } (20... Rb6 21. hxg6 fxg6 22. g5 hxg5 23. Rxh8+ Bxh8 24. Bxg5 d5 25. e5 Nd7 26. f4 Bxe5 27. fxe5 Ndxe5) 21. hxg6 { [%clk 0:25:53] } 21... fxg6? { Gukesh blunders here because he has no time. One must keep in mind an attack on the queenside is the key for the position while the f pawn not. } { [%clk 0:15:03] } (21... Rc8 22. g5 Qb7 { Svidler says no one can find this line. } 23. Rh2 hxg5 24. gxf7 Qb5 25. Ka1 b3 26. Nf5 Bf8) 22. g5 { [%clk 0:23:58] } 22... hxg5 { [%clk 0:13:58] } 23. Rxh8 { [%clk 0:23:52] } 23... Bxh8 { [%clk 0:13:56] } 24. Nf1? { Sindarov is very happy that the rook is off the board. He is still worried therefore he doesn’t take the pawn on b4 to open the lines. } { [%clk 0:21:16] } (24. Nxb4 Rb6 25. c3 { White consolidates }) 24... Ra5 { [%clk 0:11:26] } 25. Bd2 { [%clk 0:20:43] } 25... Nh5 { [%clk 0:09:39] } (25... Nxd2+ 26. Nxd2 (26. Qxd2 g4) 26... Nh5 27. Nxb4 Nf4 28. Qe3 a3 { The position is a massive improvement for black comparing to those his bishop is completely cut off. }) 26. Bxb4 { [%clk 0:07:07] } 26... Ra8 { [%clk 0:08:42] } (26... Nf4 27. Bxa5 Nxd3 28. Bxc7 Nxc1 29. Nxc1 Kxc7 { The position should be equal. Gukesh decides to keep the tension. }) 27. Nd2 { [%clk 0:06:24] } 27... Nxd2+? { Now blacks position is bad. His attacker knight on c4 has been removed. He has no more Nf4 as resource. } { [%clk 0:08:41] } (27... Rc8 28. b3 Nxd2+ 29. Bxd2 Qb6 30. e5 dxe5 31. dxe5+ Ke8) 28. Bxd2 { [%clk 0:06:18] } 28... Qb6 { [%clk 0:08:35] } 29. c3 { [%clk 0:05:35] } 29... a3 { [%clk 0:06:31] } 30. b4 { [%clk 0:05:29] } 30... e5 { [%clk 0:06:30] } 31. Bxg5 { [%clk 0:04:03] } 31... exd4 { [%clk 0:06:22] } 32. e5?? { [%clk 0:03:53] } (32. Qc4 d3 33. Qf7+ Kc8 $18) 32... dxe5 { [%clk 0:06:00] } 33. Qc4 { [%clk 0:02:24] } (33. c4 Qe6 34. c5 { Sindarov says he has considered the
 Is move. With low time on the clock, he abandons the idea. }) 33... Qe6 { [%clk 0:04:23] } 34. Qb5+ { [%clk 0:02:24] } 34... Qc6 { [%clk 0:04:14] } 35. Qxc6+ { [%clk 0:02:22] } 35... Kxc6 { [%clk 0:04:13] } 36. cxd4+ { [%clk 0:02:21] } 36... Kd6 { [%clk 0:03:47] } 37. dxe5+ { [%clk 0:02:09] } 37... Bxe5 { [%clk 0:03:45] } 38. Kc2 { [%clk 0:02:02] } 38... Ng7 { [%clk 0:01:53] } 39. Be3 { [%clk 0:01:29] } 39... Ne6 { [%clk 0:01:25] } 40. Rd1+ { [%clk 0:31:46] } 40... Ke7 { [%clk 0:31:05] } 41. Rd3 { 1/2-1/2 The game is a draw. } { [%clk 0:29:23] } 1/2-1/2
 
+
 [Event "FIDE World Chess Championship Match"]
 [Site "Geneva, Switzerland"]
 [Date "2026.11.11"]
@@ -125,6 +444,7 @@ Is move. With low time on the clock, he abandons the idea. }) 33... Qe6 { [%clk 
 [Annotator "https://lichess.org/@/lumingpuchheim"]
 
 1. e4 { It is the 10th game of the 14 game match, Gukesh trailed by 2 games and he must try to win while Sindarov is fine with a draw. } { [%clk 1:59:56] } 1... e5 { [%clk 1:59:54] } 2. Nf3 { [%clk 1:59:49] } 2... Nf6 { [%clk 1:59:49] } 3. Nxe5 { [%clk 1:59:42] } 3... d6 { [%clk 1:59:40] } 4. Nf3 { [%clk 1:59:37] } 4... Nxe4 { [%clk 1:59:35] } 5. Nc3 { [%clk 1:59:32] } 5... Nxc3 { [%clk 1:59:12] } 6. dxc3 { [%clk 1:59:26] } 6... Be7 { [%clk 1:58:51] } 7. Be3 { [%clk 1:59:20] } 7... Nc6 { [%clk 1:58:40] } 8. Qe2 { [%clk 1:57:03] } 8... O-O { [%clk 1:54:19] } 9. O-O-O { [%clk 1:56:57] } 9... Rb8 { [%clk 1:48:54] } 10. h4 { [%clk 1:33:55] } (10. Qb5 { Without preparation Svidler proposes the move with a natural idea: stop b5 and bring the queen to h5. } 10... Bf6 11. Bd3 Re8 12. Qh5 g6) 10... Bg4 { [%clk 1:43:52] } 11. Qc4 { [%clk 1:27:43] } 11... Qd7 { [%clk 1:31:52] } 12. Qf4 { [%clk 1:16:24] } (12. Bd3 { This move was discussed during the live commentary. } 12... d5 { This move has been foreseen by Gukesh. } 13. Qa4 a6 14. Be4 b5 15. Qxa6 Ra8 16. Qxb5 Ra5 { Black is not forced to sacrifice at all. As human we should reject the Bd3 line. }) 12... Qf5! { [%clk 1:21:32] } 13. Qg3 { [%clk 1:15:48] } 13... Bh5! { [%clk 1:19:50] } 14. Bd3 { [%clk 1:11:39] } 14... Qg4! { Great queen dance for Sindarov. He actually wanted to move his queen to the queenside to start a counter attack. } { [%clk 1:19:35] } 15. Qh2 { Now the white queen must hide because of the match situation. } { [%clk 1:11:17] } 15... Qa4 { [%clk 1:15:56] } (15... Bf6 16. Ng5 Bg6 17. Bxg6 fxg6 (17... hxg6? 18. f3 Qf5 (18... Qa4 19. h5 $18) 19. g4 Qe5 20. Bf4 Qb5) 18. f3 Qa4 19. h5 h6 20. Kb1 Rbe8 21. Ne4 g5 { Black successfully closes the files. }) 16. Kb1 { [%clk 1:07:04] } 16... Bf6?! { Sindarov blitzed out this move and it was criticized by Leko and Svidler. } { [%clk 1:14:51] } (16... Rbe8 17. Rdg1 Bf6 18. g4 { A human player may stop here since white’s attack is scary. Let’s enjoy the beauty of chess: } 18... Bxg4 19. b3 Qa3 20. Rxg4 Rxe3 { White would love to play Bc1 to consolidate. Eliminating it is logical. } 21. Ra4! Qxa4 22. Bxh7+ (22. bxa4 Rxf3 $17) 22... Kh8 23. bxa4 Rxf3 $10) (16... Rfe8 { Leko proposes this line. The same sacrifice idea exists and black is still fine! } 17. Rdg1 Bf6 18. g4 Bxg4 19. b3 Qa3 20. Rxg4 Rxe3 21. Bxh7+ Kf8 22. Ra4 Qxa4 23. bxa4 Rxf3 $10) 17. Ng5! { Sindarov was not happy at all. He was shocked. } { [%clk 0:48:52] } (17. Rdg1 Be5 18. Nxe5 Nxe5 { Sindarov was relying on this to play Bf6. Black defends easily. }) 17... Bxd1 { [%clk 1:07:21] } 18. Rxd1 { [%clk 0:48:47] } (18. Bxh7+ Kh8 19. Rxd1 Ne5 { Both player didn’t take 18. Bxh7 seriously because of this move. In fact, black would lose. } (19... Rbe8 20. Bc1 { The same motive again! }) 20. Be4 Qb5 21. Qh3 Nc4 22. Bc1) 18... Rfe8 { [%clk 0:38:37] } (18... g6 { Computer recommends this move. Sindarov rejected it because it may weaken his structure. With clock ticking, it is a pen understandable position. } 19. f4 Rfe8 20. Bc1 { We know the move. } 20... Re7 21. Qg3 { The queen stops again counter attack on e1. White prepares h5. }) 19. Nxh7 { [%clk 0:47:01] } (19. Bc1 h6 20. f4 Bxc3!! 21. bxc3 Nb4!! 22. cxb4 Qxb4+ 23. Bb2 Re1 24. Rxe1 Qxe1+ 25. Bc1 Qb4+ $10) 19... Qxh4 { [%clk 0:34:20] } 20. Nxf6+ { [%clk 0:46:22] } 20... Qxf6 { [%clk 0:34:19] } 21. Rh1 { [%clk 0:44:18] } 21... Kf8 { [%clk 0:32:07] } 22. Qg3 { [%clk 0:43:05] } 22... Rxe3! { [%clk 0:29:35] } 23. Qxe3 { [%clk 0:41:31] } 23... Qe5 { [%clk 0:28:14] } (23... g5 { In the live commentary, Leko and Svidler saw the line. Black controls the vital e5 square. That’s why they said white should have kept the tension with 19. Bxh7. } 24. a3 (24. Rh5 Re8 25. Qd2) 24... Re8 25. Qh3 Ne5 $10) 24. Be4 { Gukesh looked very excited here. } { [%clk 0:36:24] } (24. Qc1 { This is a computer line. The idea is prophylaxis. Blacks king can never move to the queenside via e7 because Re1. White removes his back rank weakness for good. Petrosian might have played this move. } 24... g5 25. Rh5 { Now white can chase the g5 pawn since he has no back rank problem any more. } 25... Re8 26. Rxg5) 24... Re8 { [%clk 0:22:34] } 25. f4?! { Gukesh decided to force the matter. } { [%clk 0:21:27] } (25. a3 { This is a cozy move, strethening the position. Black can however force a draw. } 25... Re6 { Now the bishop hangs. White must give check. } 26. Rh8+ Ke7 27. Bxc6 Qxe3 28. Re8+ Kf6 29. fxe3 bxc6 30. Ra8 Ke7 31. Rxa7 Kd7 32. Ra8 Rxe3 33. a4 c5 34. a5 Kc6 { The king is on time! }) (25. a4!! { Understandably this move is hard to find. White has some initiative. Leko wondered if someone may have thought of playing a rook endgame. } 25... g5 (25... Re6 26. Rh8+ Ke7 27. Bxc6 Qxe3 28. Re8+ Kf6 29. fxe3 bxc6 30. Ra8 Ke7 31. Rxa7 Kd7 32. Ra8 c5 33. a5 { Comparing to the previous line, the pawn is fast enough. In the live commentary Svidler says 25. a4 was hard to see because it was “untidy” for the middlegame. I believe if one can write down the thoughts, one may find the idea. Black can force an endgame. It doesn’t matter too much if the pawn structure is good for a middlegame since we are talking about endgame and the key point is if the pawn on a file is fast enough. } 33... Kc6 34. Rb8) (25... g6 26. f4 (26. Qf3?? Qxe4 27. Qf6 Ne7 $19) 26... Qf6 (26... Qe6 27. f5 gxf5 28. Qg5 $18) 27. Qf3 $18) 26. Qf3 Nd8 (26... Qxe4 27. Qf6 Ne7 28. Qh6+ Kg8 29. Qh8#) 27. Bxb7 g4 28. Qd5 Qxd5 29. Bxd5 Re5 30. Bc4 Rf5) 25... Qe6 { [%clk 0:22:26] } 26. f5 { [%clk 0:15:10] } (26. a4 Kg8 { This move is easy to miss because we believe the black king wants to move to the kingside. After f4 white’s queen is no more protected. } 27. Bh7+ Kf8 28. Be4 $10) 26... Qe5 { Black is solid now! } { [%clk 0:22:14] } 27. a4 { [%clk 0:14:57] } (27. Bxc6 { This can be practically better. } 27... bxc6 28. Qf2 c5 29. a3 Qf6 30. Qf4 Ke7 31. Qa4 Kd8 32. g4 Qe5) 27... Ke7 { Sindarov has an easier game. He just needs to run his king. } { [%clk 0:20:01] } 28. Qf3 { [%clk 0:13:14] } 28... Kd7 { [%clk 0:19:22] } 29. Bd5 { [%clk 0:13:12] } 29... Nd8 { [%clk 0:18:42] } 30. Bc4 { Now black has only one weakness, the g7 pawn. He should be able to hold. } { [%clk 0:08:43] } 30... c6 { [%clk 0:16:56] } 31. Bd3 { [%clk 0:08:30] } 31... Kc7 { [%clk 0:16:00] } 32. Qg4 { [%clk 0:08:26] } 32... d5! { [%clk 0:11:10] } 33. Rh7 { [%clk 0:07:45] } 33... c5 { Leko: the move hits my heart. I am worried for Gukesh now. } { [%clk 0:10:44] } 34. Ka2 { [%clk 0:02:39] } (34. c4 Nc6 35. cxd5 Qe1+ (35... Nb4 36. Rh1 Qe1+ 37. Qd1 Nxd3 38. cxd3 Qxd1+ 39. Rxd1 Re5 { White has no winning here. His pawns are weaker. }) 36. Ka2 Nb4+) 34... c4 { Now the pawns dominate the bishop. The knight on d8 also protects b7 and f7 pawns so that white has no counter attack at all. } { [%clk 0:09:40] } 35. Bf1 { [%clk 0:02:37] } 35... Qe4 { [%clk 0:08:20] } 36. Qg3+ { [%clk 0:02:19] } 36... Kd7 { [%clk 0:05:06] } 37. Qf2 { [%clk 0:01:47] } 37... Qe1 { [%clk 0:04:16] } 38. Qf3 { [%clk 0:01:31] } 38... Qd2 { [%clk 0:03:47] } (38... Re5 39. g3 (39. Rxg7 Qc1 $19) 39... Kd6 40. Qf4 Qe4 41. Qxe4 dxe4 42. g4 e3 43. Be2 Ke7 44. Rxg7) 39. f6 { [%clk 0:01:00] } 39... gxf6 { [%clk 0:02:01] } (39... g6 { Sindarov didn’t like this move in the game because f6 pawn was too scary for him. He decided to take the pawn. ...g6 would give Gukesh a tough test because he would have to find the only saving move u der time pressure. } 40. Bd3 $7 (40. g3 Kd6 { This move was hard to find because Black has no concrete threat. In fact after this move black consolidates his position while white cannot defend his pawn weaknesses. The remaining endgame is losing for him. } 41. Qf4+ Qxf4 42. gxf4 Re4 $19) 40... cxd3 41. Qxd5+ Kc8 42. Rh4! Qe3 43. Rc4+ Nc6 44. Rxc6+ bxc6 45. Qxc6+ Kb8 46. Qd6+ Kb7 47. Qd7+ $10 Kb6? { Amazingly, black loses after trying to win, although he has more material. } 48. a5+ Kxa5 49. Qb7 Qb6 50. b4+ Kb5 51. Qd7+ Ka6 (51... Qc6 52. c4+ Kb6 53. c5+ Kb5 54. c4+ Kxb4 55. Qxc6 Re2+ 56. Kb1 Re1+ 57. Kb2 Re2+ 58. Kc1 Kc3 59. Kd1 Ra2 60. Ke1 Ra1+ 61. Kf2 d2 62. Qf3+ Kc2 63. Qe4+ (63. c6? Rh1! (63... d1=Q 64. Qxd1+ Rxd1 65. c7) 64. c7 Rh8) 63... Kc3 (63... Kc1 64. Qd4) 64. Qe5+) 52. Qa4+ Kb7 53. Qxe8 d2 54. Qd7+ Kb8 55. Qxd2 $18) 40. Rh4 { [%clk 0:30:48] } 40... Nc6 { [%clk 0:30:57] } 41. Qxf6 { [%clk 0:14:04] } 41... Qxc2 { [%clk 0:29:25] } 42. Qxf7+ { [%clk 0:14:30] } 42... Kd6 { [%clk 0:29:42] } 43. Qxe8 { 1/2-1/2 The game is a draw. } { [%clk 0:14:29] } 1/2-1/2
+
 
 [Event "FIDE World Chess Championship Match"]
 [Site "Geneva, Switzerland"]
@@ -163,6 +483,7 @@ Forget the match situation! Easy said by done!
 Tomorrow is Sindarov’s birthday. Gukesh certainly is making progress. In game 9 he was able to create problems. In game 10 he had a winning chance. Now he finally wins a game. What will happen next? I am looking forward to the games.
 Gukesh: I finally broke him. } { [%clk 0:03:16] } 0-1
 
+
 [Event "FIDE World Chess Championship Match"]
 [Site "Geneva, Switzerland"]
 [Date "2026.11.11"]
@@ -196,6 +517,7 @@ If he plays e4, Petrov defense can be expected. Leko has prepared the line two d
 Gukesh resigns.
 Certainly there is something wrong with Gukesh’s mindset: avoid exchange at all costs. The fastest way to lose is self destruction. First you give away good squares to the opponent, then you forget your king safety.
 Asking what did Gukesh thought is not helpful because he didn’t know at all. Avoiding such mistakes is much more instructive for chess as well as for life. Charlie Munger said always inverse, always check what can go wrong. } 34. Bxe2 (34. Bxe2 Rxe2+ 35. Kb1 (35. Kd1 Rd2+ 36. Kc1 Ree2 37. Rg8+ Ka7 38. Rf1 Rxa2+ 39. Kd1 Red2+ 40. Ke1 Ra1#) 35... Bf5+ 36. Ka1 Bd2! 37. Rc1 (37. Kb2 Bxc3+ 38. Kxc3 Rc2#) 37... Bxc1 38. a4 Bb2+ 39. Ka2 Bxc3+ 40. Ka3 Bb4#) 34... Rxe2+ 35. Kb1 (35. Kd1 Rd2+ 36. Kc1 Ree2 37. Rg8+ Ka7 38. Rf1 Rxa2+ 39. Kd1 Red2+ 40. Ke1 Ra1#) 35... Bf5+ 36. Ka1 Bd2! 37. Rc1 (37. Kb2 Bxc3+ 38. Kxc3 Rc2#) 37... Bxc1 38. a4 Bb2+ 39. Ka2 Bxc3+ 40. Ka3 Bb4# 0-1
+
 
 [Event "FIDE World Championship Match 2026"]
 [Site "Geneva, Switzerland"]

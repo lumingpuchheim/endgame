@@ -368,7 +368,8 @@ def run(pgn_path: str, book: str, players: List[str], title: Optional[str], even
     if title:
         with open(os.path.join(folder, "title.tex"), "w", encoding="utf-8") as out:
             out.write(f"\\newcommand{{\\gbtitle}}{{{title}}}\n"
-                      "\\newcommand{\\gbchapters}{}   % each game is a chapter\n")
+                      "\\newcommand{\\gbchapters}{}   % each game is a chapter\n"
+                      "\\newcommand{\\gballgames}{}   % every game of the study, with or without comments\n")
     for warning in dict.fromkeys(WARNINGS):
         print("warning   " + warning)
     print(f"{len(names)} games in {folder}. Build the book with: scripts\\make_games.bat {book}")

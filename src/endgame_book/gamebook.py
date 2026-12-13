@@ -303,6 +303,12 @@ def _times_used(game) -> Dict[int, float]:
     return used
 
 
+def _event_year(h) -> str:
+    """'Event 1914', or the event alone when its name already has the year ('... Match 2026')."""
+    event, year = h.get("Event", ""), h.get("Date", "")[:4]
+    return event if not year.isdigit() or year in event else f"{event} {year}"
+
+
 def game_latex(name: str, folder: str, report: List[str], level: str = "section") -> str:
     """One game as LaTeX: heading, the moves with your comments between them, boards where you asked."""
     with open(os.path.join(folder, name + ".pgn"), encoding="utf-8") as handle:
@@ -319,7 +325,7 @@ def game_latex(name: str, folder: str, report: List[str], level: str = "section"
         by_move[key(note.label)] = note
 
     out = [f"% note: @ {name}", f"\\{level}{{{_tex_title(title)}}}",
-           f"{{\\color{{muted}}{h.get('Event', '')} {h.get('Date', '')[:4]}, {h.get('Result', '')}}}\\par", ""]
+           f"{{\\color{{muted}}{_event_year(h)}, {h.get('Result', '')}}}\\par", ""]
     start_note = next((n for n in notes if n.label == "start"), None)
     if start_note and start_note.text:
         out += [start_note.text, ""]
@@ -439,9 +445,10 @@ def _tex_title(title: str) -> str:
 
 
 def commented(path: str) -> bool:
-    """A game goes into the book once you have written a comment on it (not just its title)."""
+    """A game goes into the book once you have written a comment on it (not just its title), or once
+    it has a board (e.g. a game from a study without comments, with boards before the long thinks)."""
     _title, notes = read_notes(path)
-    return any(note.text for note in notes)
+    return any(note.text or note.board for note in notes)
 
 
 def chapter_latex(book: str, folder: str, report: List[str]) -> str:
@@ -449,13 +456,14 @@ def chapter_latex(book: str, folder: str, report: List[str]) -> str:
              if l.strip() and not l.startswith("#")]
     title = _book_title(folder, book)
     as_chapters = _games_as_chapters(folder)
+    all_games = _all_games(folder)
     parts = [] if as_chapters else [f"\\chapter{{{title}}}\\label{{ch:{book}}}"]
     intro = os.path.join(folder, "intro.tex")
     if os.path.exists(intro):
         parts.append(open(intro, encoding="utf-8").read())
     games: List[str] = []
     for name in names:
-        if not commented(os.path.join(folder, name + ".tex")):
+        if not all_games and not commented(os.path.join(folder, name + ".tex")):
             print(f"not yet   {name}: no comments yet, so it stays out of the book")
             continue
         games.append(game_latex(name, folder, report, "chapter" if as_chapters else "section"))
@@ -471,6 +479,12 @@ def _games_as_chapters(folder: str) -> bool:
     """A book of one match or one event: each game is a chapter of its own (\\gbchapters in title.tex)."""
     path = os.path.join(folder, "title.tex")
     return os.path.exists(path) and "\\gbchapters" in open(path, encoding="utf-8").read()
+
+
+def _all_games(folder: str) -> bool:
+    """A book of a whole match (\\gballgames in title.tex): every game is printed, with or without comments."""
+    path = os.path.join(folder, "title.tex")
+    return os.path.exists(path) and "\\gballgames" in open(path, encoding="utf-8").read()
 
 
 def _book_title(folder: str, book: str) -> str:

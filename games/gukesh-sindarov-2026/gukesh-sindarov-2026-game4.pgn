@@ -1,0 +1,45 @@
+[Event "FIDE World Championship Match 2026"]
+[Site "Geneva, Switzerland"]
+[Date "2026.11.28"]
+[Round "4"]
+[White "Gukesh D"]
+[Black "Sindarov, Javokhir"]
+[Result "1/2-1/2"]
+[WhiteElo "2710"]
+[WhiteTitle "GM"]
+[WhiteFideId "46616543"]
+[BlackElo "2782"]
+[BlackTitle "GM"]
+[BlackFideId "14205483"]
+[TimeControl "120'/40m + 30'/end, 30/move from move 41"]
+[Variant "Standard"]
+[ECO "C43"]
+[Opening "Petrov's Defense: Modern Attack"]
+[GameURL "https://lichess.org/broadcast/fide-world-chess-championship-2026/game-4/wIwJtPqz/IriXvwPw"]
+
+1. e4 { [%clk 1:59:53] } 1... e5 { [%clk 1:59:43] } 2. Nf3 { [%clk 1:59:45] }
+2... Nf6 { [%clk 1:59:18] } 3. d4 { [%clk 1:58:35] } 3... Nxe4
+{ [%clk 1:58:39] } 4. dxe5 { [%clk 1:57:37] } 4... d5 { [%clk 1:58:04] } 5. Be2
+{ [%clk 1:57:30] } 5... Nc6 { [%clk 1:40:06] } 6. O-O { [%clk 1:57:20] } 6...
+a6 { [%clk 1:36:55] } 7. Nc3 { [%clk 1:51:36] } 7... Be6 { [%clk 1:25:48] } 8.
+Be3 { [%clk 1:45:26] } 8... Be7 { [%clk 1:23:17] } 9. Qb1 { [%clk 1:45:19] }
+9... Nxc3 { [%clk 1:15:33] } 10. bxc3 { [%clk 1:45:13] } 10... Qc8
+{ [%clk 1:15:23] } 11. a4 { [%clk 1:19:54] } 11... b6 { [%clk 1:03:54] } 12. h3
+{ [%clk 1:10:32] } 12... O-O { [%clk 1:02:59] } 13. Re1 { [%clk 1:07:08] }
+13... f6 { [%clk 0:49:14] } 14. exf6 { [%clk 1:05:42] } 14... Bxf6
+{ [%clk 0:49:09] } 15. Nd4 { [%clk 0:58:42] } 15... Nxd4 { [%clk 0:46:56] } 16.
+Bxd4 { [%clk 0:56:46] } 16... Qd7 { [%clk 0:44:26] } 17. a5 { [%clk 0:48:22] }
+17... b5 { [%clk 0:38:57] } 18. Qb4 { [%clk 0:48:06] } 18... Bf5
+{ [%clk 0:31:02] } 19. Bf3 { [%clk 0:43:10] } 19... Bxd4 { [%clk 0:28:45] } 20.
+cxd4 { [%clk 0:41:58] } 20... Rae8 { [%clk 0:28:33] } 21. Rxe8
+{ [%clk 0:27:20] } 21... Rxe8 { [%clk 0:28:12] } 22. Re1 { [%clk 0:27:01] }
+22... Rxe1+ { [%clk 0:25:41] } 23. Qxe1 { [%clk 0:27:00] } 23... Bxc2
+{ [%clk 0:25:08] } 24. Bxd5+ { [%clk 0:12:25] } 24... Kf8 { [%clk 0:24:58] }
+25. Qb4+ { [%clk 0:12:19] } 25... Qe7 { [%clk 0:24:29] } 26. Qc3
+{ [%clk 0:09:51] } 26... Be4 { [%clk 0:22:52] } 27. Bxe4 { [%clk 0:09:23] }
+27... Qxe4 { [%clk 0:22:48] } 28. Qxc7 { [%clk 0:09:08] } 28... Qxd4
+{ [%clk 0:19:26] } 29. g3 { [%clk 0:07:34] } 29... Qf6 { [%clk 0:18:36] } 30.
+Qc8+ { [%clk 0:07:16] } 30... Kf7 { [%clk 0:18:33] } 31. Qb7+
+{ [%clk 0:06:42] } 31... Kf8 { [%clk 0:18:28] } 32. Qc8+ { [%clk 0:06:39] }
+32... Kf7 { [%clk 0:18:23] } 33. Qb7+ { [%clk 0:06:35] } 33... Kf8
+{ [%clk 0:18:17] } 34. Qc8+ { [%clk 0:06:31] } 1/2-1/2
