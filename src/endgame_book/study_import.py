@@ -271,7 +271,9 @@ def _needs_board(node: chess.pgn.ChildNode, has_next: bool, since_last: int) -> 
 
 def _side(start: chess.pgn.ChildNode) -> str:
     """A side line as its own small, indented paragraph, with a board where a long one ends."""
-    return f"\\egline{{{_closed(line_text(start))}}}" + _end_board(start)
+    # no bold headline inside a side line: there it would stand in the middle of the text
+    text = re.sub(r"\\textbf\{([^{}]*)\}", r"\1", line_text(start))
+    return f"\\egline{{{_closed(text)}}}" + _end_board(start)
 
 
 def _end_board(start: chess.pgn.ChildNode) -> str:
