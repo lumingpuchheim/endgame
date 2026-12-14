@@ -139,17 +139,43 @@ def _glossary_key(entry: str) -> Optional[str]:
 def _link(before: str, key: str) -> str:
     """The words just before a marker, as a link to the glossary entry: the entry's own words if the
     sentence has them ('process of elimination', 'prophylactic'), else the end of the sentence."""
-    starts = [m.end() for m in _WINDOW_END.finditer(before)]
-    start = starts[-1] if starts else 0
+    starts = [0] + [m.end() for m in _WINDOW_END.finditer(before)]
+    k = len(starts) - 1
+    while k > 0 and not re.search(r"\w", before[starts[k]:]):     # “... waiting move.” [index]: the quote
+        k -= 1
+    start = starts[k]
     window = before[start:]
+    if k < len(starts) - 1:
+        window = before[start:starts[k + 1]]
+        tail = before[starts[k + 1]:]
+    else:
+        tail = ""
     if not window.strip() or "\\" in window.replace("\\textbf", ""):
         return before
     found = None
     for phrase in sorted(GLOSSARY_WORDS.get(key, ()), key=len, reverse=True):
-        m = list(re.finditer(re.escape(phrase), window, re.I))
+        m = list(re.finditer(r"\b" + re.escape(phrase) + r"\w*", window, re.I))
         if m:
             found = (m[-1].start(), m[-1].end())
             break
+    if found is None:                              # 'force matters', 'worst piece': the entry's words, by their stems
+        for phrase in GLOSSARY_WORDS.get(key, ()):
+            words = phrase.split()
+            for size in range(len(words), 1, -1):
+                for first in range(len(words) - size, -1, -1):
+                    part = words[first:first + size]
+                    if not any(len(w) >= 5 for w in part):
+                        continue
+                    pattern = r"\b" + r"\w*\s+".join(re.escape(w[:max(4, len(w) - 3)] if len(w) >= 5 else w)
+                                                    for w in part) + r"\w*"
+                    m = list(re.finditer(pattern, window, re.I))
+                    if m:
+                        found = (m[-1].start(), m[-1].end())
+                        break
+                if found:
+                    break
+            if found:
+                break
     if found is None:                              # 'prophylactic', 'pinned', 'weaknesses': a word of the entry
         for phrase in GLOSSARY_WORDS.get(key, ()):
             for word in phrase.split():
@@ -168,7 +194,7 @@ def _link(before: str, key: str) -> str:
         first = words[0] if len(words) <= 8 else words[-4]
         found = (first.start(), words[-1].end())
     a, b = found
-    return before[:start] + window[:a] + "\\termas{" + key + "}{" + window[a:b] + "}" + window[b:]
+    return before[:start] + window[:a] + "\\termas{" + key + "}{" + window[a:b] + "}" + window[b:] + tail
 
 
 def _with_links(text: str) -> str:
@@ -190,7 +216,7 @@ def comment_text(node: chess.pgn.GameNode) -> str:
     """The comment without [%clk] and other commands, as paragraphs of LaTeX."""
     text = re.sub(r"\[%[^\]]*\]", "", node.comment or "").strip()
     text = EDITED.get(f"{CURRENT['game']}|{text}", EDITED.get(text, text))
-    if isinstance(node, chess.pgn.ChildNode):       # notes.json: your text added to this move
+    if isinstance(node, chess.pgn.ChildNode) and node.is_mainline():   # notes.json: your text added to this move
         board = node.parent.board()
         label = f"{board.fullmove_number}{'.' if board.turn else '...'}{board.san(node.move)}"
         added = ADDED.get(f"{CURRENT['game']} {label}")
