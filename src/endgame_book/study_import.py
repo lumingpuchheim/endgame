@@ -281,6 +281,20 @@ def _side(start: chess.pgn.ChildNode) -> str:
     return "\n".join(out) + _end_board(start)
 
 
+def _measured(body: List[str], pairs: list) -> int:
+    """A note's length, its side lines counted as one paragraph each (the layout before the tree)."""
+    text = "\n\n".join(body)
+    for tree, one in pairs:
+        text = text.replace(tree, one, 1)
+    return len(text)
+
+
+def _side_inline(start: chess.pgn.ChildNode) -> str:
+    """A side line in one paragraph, its branches in parentheses: only to measure a note's length."""
+    text = re.sub(r"\\textbf\{([^{}]*)\}", r"\1", line_text(start))
+    return f"\\egline{{{_closed(text)}}}" + _end_board(start)
+
+
 def _tree(start: chess.pgn.ChildNode, depth: int) -> List[tuple]:
     """[(depth, text)]: the line from `start` until it branches, then each branch one level deeper."""
     out: List[str] = []
@@ -373,6 +387,7 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
     # it (as in PGN: 1.e4 (1.d4 is another possibility)); a board goes into the note before, where
     # those side lines start
     bodies, boards = [], [False] * (last + 1)
+    inline: List[list] = []
     for i in range(last + 1):
         node = mainline[i]
         board = node.parent.board()
@@ -389,6 +404,9 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
             parts.append(text)
         alternatives = node.parent.variations[1:]
         parts += [_side(v) for v in alternatives]
+        # to measure the discussion as one paragraph per side line (as before the tree), so that the
+        # layout of the side lines does not change where boards go
+        inline.append([(_side(v), _side_inline(v)) for v in alternatives])
         if i == last and node.variations:          # after the last move: what the study goes on with is analysis
             parts.append(_side(node.variations[0]))
         elif i == last and text and not alternatives:
@@ -405,7 +423,7 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
     # a long discussion of a move (its note of LONG_NOTE characters or more): the position before it,
     # unless the reader has just seen it
     for i in range(1, last + 1):
-        if len("\n\n".join(bodies[i])) >= LONG_NOTE and not boards[i - 1] \
+        if _measured(bodies[i], inline[i]) >= LONG_NOTE and not boards[i - 1] \
                 and "\\egclocksnow" not in "".join(bodies[i - 1]):
             boards[i - 1] = True
     # a long think (more than LONG_THINK seconds on one move): the position the player was looking at
