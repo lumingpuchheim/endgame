@@ -1,23 +1,48 @@
 % J. Sindarov - D. Gukesh, World Championship 2026: notes from the lichess study, written by study_import.py (run it again after changing the study).
 @ title | Game 9: J. Sindarov -- D. Gukesh
 
+@ 7.h4
+\egquote{Svidler}{“Here I always play h4, h5 and \N h3 once Black has played ...\N d7, because he can no longer take on h3 with the bishop.”}
+
+\egquote{Svidler}{“With a pawn on h6, White's knight has no access to g5. However, Black can never castle kingside, because the h6 pawn hangs.”}
+
+I feel this is what Gukesh is aiming for: a position without clarity. He accepts that his position is objectively worse, because he must win.
+
+@ 7...h6 | board
+
+@ 8.g4
+\egline{8.O-O-O \N gf6 9.e5: \egquote{Leko}{“This is a typical idea: White pushes the pawn because of the pin on the d-file. Instead of panicking, Black has a defence.”} 9...b4: \egquote{Leko}{“Pay attention. If White's king were on b1, White could take on f6 and g7. With the king on c1 that is impossible, because ...cxd2 comes with check, and White loses material.”} 10.exf6 bxc3 11.fxg7? (11.\Q xc3 \N xf6: The position is equal. \egquote{Svidler}{“This is a dream position for Black: the b-file is open, and Black can castle queenside. I am shocked that the position is not better for Black.”}) 11...cxd2+: Black is winning.}
+
+@ 8...Bb7
+\egquote{Svidler}{“As Black I am not worried after g4. Black can play ...\N gf6 and ...\N b6, emptying d7 for the knight from f6.”}
+
+\egquote{Leko}{“Now the queen on d8 is protected, so there is no pin on the d-file. He intends ...c5.”}
+
+\egline{8...\N gf6 9.\N h3 \N b6.}
+
 @ 10.a3 | board
+\egquote{Leko}{“With h4 and g4 Sindarov shows aggression, then he slows down with \N ge2 and a3. These moves don't match.”}
+
+\egline{10.O-O-O b4 11.\N d5 cxd4?: \egquote{Svidler}{“The position is a version of the Dragondorf Sicilian in which White is better, because Black hasn't played ...\N f6 and ...h5 yet.”} (11...e6 12.\N df4 \N e7: The position is equal.) 12.\N xd4.}
 
 @ 10...Ngf6 | board
+Gukesh takes his time over the decision.
+
+\egline{10...e6 11.O-O-O (11.dxc5: The computer recommends this line. Now Black no longer has the ...d5 break! 11...dxc5 12.O-O-O \Q c7 13.\N f4 \N e5 14.\Q d6 \Q xd6 15.\R xd6 \N e7: Gukesh may have rejected ...e6 because here the queens come off.) 11...\N e7 12.\K b1 \Q c7: \egquote{Svidler}{“Black can castle long and break through with ...d5. Playing g4 makes White vulnerable, because the f3 pawn is weak.”}.}
 
 @ 11...Nb6 | board
 \textbf{Thinking where there is nothing to calculate.} Gukesh spends 20 minutes on this move, although neither side has castled and nothing is forced. Watching live, I was frustrated: just make a move!
 
 Black wants his knights on b6 and d7 and threatens ...\N c4; White cannot open lines with his pawns on g4 and h4. The position resembles a Sicilian Dragon or Najdorf, where Black’s central idea is ...d5.
 
-@ 12.Ng3
-\textbf{Planning, not calculating.} Again 10 minutes for a natural move. Two points behind, Gukesh certainly doesn’t want to trade queens, so ...\Q c7 is logical: make the move and see what happens.
-
-\eglesson{Know what kind of position you are in. When it asks for a plan, calculating costs you the time you will need when it asks for calculation. Gukesh is punished later for exactly that.}
-
+@ 12.Ng3 | board
 \egline{12.g5 hxg5 (12...\N h5 13.gxh6 \B f6 14.b3 cxd4 15.\B xd4 e5 16.\B f2 d5 17.\B xb6 \Q xb6 18.\N xd5 \B xd5 19.exd5 O-O) 13.hxg5 \N fd7.}
 
 @ 12...Qc7
+\textbf{Planning, not calculating.} Again 5 minutes for a natural move. Two points behind, Gukesh certainly doesn’t want to trade queens, so ...\Q c7 is logical: make the move and see what happens.
+
+\eglesson{Know what kind of position you are in. When it asks for a plan, calculating costs you the time you will need when it asks for calculation. Gukesh is punished later for exactly that.}
+
 \textbf{\termas{closing-the-files}{...h5 was the key move}\egidea{\term{closing-the-files}}\index{Strategy!Closing the files}.} Here and over the next few moves ...h5 was good, and Gukesh missed it: as long as the kingside stays closed, Black can castle there.
 
 \egline{12...h5 13.dxc5 hxg4 14.fxg4 dxc5 15.\Q xd8+ \R xd8 16.\B xc5 \N c4.}
@@ -66,7 +91,7 @@ White’s position is very dangerous now.
 @ 18...Nc4 | board
 
 @ 19.Kb1
-\egline{19.hxg6 b3: Gukesh was very happy with this move; Sindarov was not. 20.\N c3 a4 21.\N b5! (21.\N f5 a3 (21...fxg6 22.\N b5 \Q c6 23.\N xg7+ \K f7 24.\N a3: By closing the lines on the queenside, White defends successfully.) 22.cxb3 \N xb2 (22...a2? 23.\N xg7+ \K f8 24.bxc4 a1=Q+ 25.\K c2 \Q aa5 26.g5) 23.\Q xa6 \Q xc3+ 24.\K b1 \N xd1 25.\Q a8+ \K d7 26.\Q b7+ \Q c7) 21...\Q c6 22.\N a3: White is still fine. I don’t think this is findable.}
+\egline{19.hxg6 b3: Gukesh was very happy with this move; Sindarov was not. 20.\N c3 a4 21.\N b5! (21.\N f5 a3 (21...fxg6 22.\N b5 \Q c6 23.\N xg7+ \K f7 24.\N a3: By closing the lines on the queenside, White defends successfully.) 22.cxb3 \N xb2 (22...a2? 23.\N xg7+ \K f8 24.bxc4 a1=Q+ 25.\K c2 \Q aa5 26.g5) 23.\Q xa6 \Q xc3+ 24.\K b1 \N xd1 25.\Q a8+ \K d7 26.\Q b7+ \Q c7) 21...\Q c6 22.\N a3: White is still fine, but I don't think this is findable.}
 
 @ 19...a4
 \egline{19...\N xe3 20.\Q xe3 g5 21.f4 \N h7 22.\N f5 O-O: \termas{closing-the-files}{The same motif}\egidea{\term{closing-the-files}}\index{Strategy!Closing the files}: by closing all the lines on the kingside, Black can attack freely. In the press conference both players agreed that White’s position was difficult to defend. Psychologically, however, it is hard to exchange the beloved knight on c4! 23.e5 gxf4 24.exd6 \Q xd6 25.\Q d3.}
@@ -94,6 +119,8 @@ The computer shows some entertaining lines:
 @ 21...fxg6
 \textbf{The clock decides.} Short of time, Gukesh takes the wrong way: the key to the position is the attack on the queenside, not the f-pawn.
 
+\eglesson{When we know the main idea of a position, we can often find the right move. For any position, ask: what is the main idea here?}
+
 \egline{21...\R c8 22.g5 \Q b7: Svidler says no one can find this line. 23.\R h2 hxg5 24.gxf7 \Q b5 25.\K a1 b3 26.\N f5 \B f8.}
 
 \diagram{2r2b2/3kpP2/r2p1n2/1q3Np1/p1nPP3/1p1QBP2/NPP4R/K1R5 w - - 2 27}
@@ -112,7 +139,7 @@ The computer shows some entertaining lines:
 \egline{25...\N xd2+ 26.\N xd2 (26.\Q xd2 g4) 26...\N h5 27.\N xb4 \N f4 28.\Q e3 a3: This is a huge improvement for Black compared with the lines in which his bishop is completely cut off.}
 
 @ 26...Ra8
-\egline{26...\N f4 27.\B xa5 \N xd3 28.\B xc7 \N xc1 29.\N xc1 \K xc7: The position should be equal. Gukesh decides to keep the tension.}
+\egline{26...\N f4 27.\B xa5 \N xd3 28.\B xc7 \N xc1 29.\N xc1 \K xc7: The position should be equal, but Gukesh decides to keep the tension.}
 
 @ 27.Nd2 | board
 
@@ -124,6 +151,14 @@ The computer shows some entertaining lines:
 @ 31...exd4 | board
 
 @ 32.e5
+\textbf{From defence to attack.} Sindarov rushes and misses the win.
+
+\egquote{Svidler}{“Sindarov has defended for so long that it is hard to adjust: now he should be looking for a win.”}
+
+I often see an attacker shocked that he has to defend, or a defender shocked that he can play for a win.
+
+\eglesson{What matters is not how I got the position, but how I should play it now. Admittedly, that is easier said than done.}
+
 \egline{32.\Q c4 d3 33.\Q f7+ \K c8: White is winning.}
 
 @ 33.Qc4
@@ -138,4 +173,5 @@ The computer shows some entertaining lines:
 \item Close the files before you castle on that side: ...h5 would have made Black’s king safe.
 \item Keep the piece that does the most damage: \nocheck{16...\B a6} kept the knight.
 \item Don’t give up your best attacker: \nocheck{27...\N xd2+}? ended Black’s attack.
+\item What matters is not how you got the position, but how you play it now: after \nocheck{32.e5}?? the defender missed his win.
 \end{itemize}
