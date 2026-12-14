@@ -281,6 +281,10 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
         elif i == last and text and not alternatives:
             parts.pop()                             # the comment on the last move sums up the game:
             end_text = text                         # it goes after the result
+        if any("\\diagram{" in part for part in parts) and not (i == last and end_text):
+            # a board from a side line or a comment: show the game's position again, so the reader
+            # knows where the game stands before its next move
+            parts.append("{\\color{muted}\\itshape Back to the game:}\n\\diagram{" + node.board().fen() + "}")
         bodies.append(parts)
         if i > 0 and _needs_board(mainline[i - 1], True, i - 1 - last_board):
             boards[i - 1] = True
