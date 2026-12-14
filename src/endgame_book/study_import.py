@@ -332,10 +332,11 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
     return name, pgn + "\n", "\n".join(notes) + "\n"
 
 
-def _with_boards(notes: str, path: str, name: str) -> str:
+def _with_boards(notes: str, path: str, name: str, game=None) -> str:
     """boards.txt in the book's folder: boards you asked for, one per line, "<game> <move>", e.g.
-    "gukesh-sindarov-2026-game6 21...Nac4": a board after that move (before the next one). Kept when the
-    study is imported again."""
+    "gukesh-sindarov-2026-game6 21...Nac4": a board after that move (before the next one). A move that is
+    not in the game but starts a side line ("gukesh-sindarov-2026-game10 25.a4"): the game's position,
+    with the clocks, just before that side line. Kept when the study is imported again."""
     if not os.path.exists(path):
         return notes
     wanted = [line.split()[1] for line in open(path, encoding="utf-8")
@@ -343,11 +344,46 @@ def _with_boards(notes: str, path: str, name: str) -> str:
     lines = notes.split("\n")
     for label in wanted:
         at = next((k for k, l in enumerate(lines) if l.split(" |")[0] == f"@ {label}"), None)
-        if at is None:
+        side = _side_line_board(label, game) if at is None and game is not None else None
+        if side:
+            start, board = side
+            k = next((k for k, l in enumerate(lines) if l.startswith(start)), None)
+            if k is not None:
+                lines[k:k] = [board, ""]
+            else:
+                WARNINGS.append(f"boards.txt: {name} {label}: no such move or side line")
+        elif at is None:
             lines += ["", f"@ {label} | board"]
         elif "board" not in lines[at]:
             lines[at] = f"@ {label} | board"
     return "\n".join(lines)
+
+
+def _side_line_board(label: str, game) -> Optional[tuple]:
+    """For "25.a4", a side line instead of White's 25th move: (how the side line starts in the notes,
+    the game's position before that move with both clocks). None if the game never reaches that move."""
+    m = re.match(r"(\d+)(\.\.\.|\.)(\S+)$", label)
+    if not m:
+        return None
+    number, white, san = int(m.group(1)), m.group(2) == ".", m.group(3)
+    left, board_node = {True: None, False: None}, game
+    for node in game.mainline():
+        before = node.parent.board()
+        if before.fullmove_number == number and before.turn == white:
+            board_node = node.parent
+            break
+        if node.clock() is not None:
+            left[before.turn] = node.clock()
+    else:
+        return None
+    from .gamebook import _left, _surname
+    piece = re.sub(r"^([KQRBN])", r"\\\1 ", san)
+    start = "\\egline{" + f"{number}{m.group(2)}{piece}"
+    board = ""
+    if left[True] is not None and left[False] is not None:
+        board = (f"\\egclocks{{{_surname(game.headers.get('White', ''))}}}{{{_left(left[True])}}}"
+                 f"{{{_surname(game.headers.get('Black', ''))}}}{{{_left(left[False])}}}\n")
+    return start, board + "\\diagram{" + board_node.board().fen() + "}"
 
 
 def _with_before(notes: str, path: str) -> str:
@@ -386,7 +422,7 @@ def run(pgn_path: str, book: str, players: List[str], title: Optional[str], even
                 continue
             name, pgn, notes = convert(game, event_short)
             notes = _with_before(notes, os.path.join(folder, "before", name + ".tex"))
-            notes = _with_boards(notes, os.path.join(folder, "boards.txt"), name)
+            notes = _with_boards(notes, os.path.join(folder, "boards.txt"), name, game)
             for ext, text in ((".pgn", pgn), (".tex", notes)):
                 with open(os.path.join(folder, name + ext), "w", encoding="utf-8") as out:
                     out.write(text)

@@ -2,3 +2,4 @@
 # Kept when the study is imported again.
 gukesh-sindarov-2026-game6 21...Nac4
 gukesh-sindarov-2026-game10 24...Re8
+gukesh-sindarov-2026-game10 25.a4
