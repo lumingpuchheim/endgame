@@ -1,0 +1,13 @@
+All 13 games of the 2026 World Chess Championship between Gukesh D and Javokhir Sindarov in Geneva.
+
+Eight games are annotated in depth: the plans behind the moves, the alternatives that were not played, and the critical moments. The other five are given with the time spent on every move and a board wherever a player thought for more than twenty minutes.
+
+This book pays attention to the human side of top-level chess:
+
+- The clock: the time spent on each move, and what a long think early in the game cost later.
+- The commentators: what Peter Leko, Peter Svidler and Anish Giri said during the live broadcast, and how differently they think: by feeling, by intuition, or by concrete calculation.
+- The lessons: short boxes that take an idea from the board into life, from the sunk cost fallacy to Charlie Munger's advice to be "consistently not stupid".
+
+An epilogue without a single board asks what the match teaches about fear, pride, and grasping the essence of a position.
+
+With a glossary of the important ideas, an index, and a link to every position on lichess, to analyse it or play it out against the computer.

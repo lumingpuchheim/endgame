@@ -173,8 +173,11 @@ def write_game_epub(book: str, root: str = ".") -> str:
     conv = GameConverter(band, "one", root)
     copyright_html = (f'<div class="copyright"><p>{html.escape(title)}</p>'
                       "<p>Copyright © 2026 Ming Lu</p></div>")
+    blurb = os.path.join(GAMES, book, "description.txt")        # the store's description, also in the EPUB
+    description = (re.sub(r"\s+", " ", open(blurb, encoding="utf-8").read()).strip()
+                   if os.path.exists(blurb) else title)
     return epub.write_epub(band, "one", root, conv=conv, title=title, copyright_html=copyright_html,
-                           description=title, extra_css=CSS,
+                           description=description, extra_css=CSS,
                            cover_image=os.path.join(GAMES, book, "cover.jpg"))
 
 
