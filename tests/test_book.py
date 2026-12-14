@@ -1136,4 +1136,4 @@ def test_side_lines_as_a_tree():
     game = chess.pgn.read_game(io.StringIO("1. e4 (1. d4 d5 (1... Nf6 2. c4) 2. c4) (1. Nf3) 1... e5 *"))
     side = study_import._side(game.variations[1])
     assert side == "\\egline{1.d4}\n\\egline[2]{1...d5 2.c4}\n\\egline[2]{1...\\N f6 2.c4}"
-    assert re.sub(r"\\s+", "", _tree_as_parentheses(side)) == "1.d4.(1...d52.c4.)(1...\\Nf62.c4.)"
+    assert re.sub(r"\s+", "", _tree_as_parentheses(side)) == "1.d4.(1...d52.c4.)(1...\\Nf62.c4.)"
