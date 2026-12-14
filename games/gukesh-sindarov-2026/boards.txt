@@ -1,0 +1,3 @@
+# Boards you asked for: "<game> <move>" puts a board after that move, i.e. before the next one.
+# Kept when the study is imported again.
+gukesh-sindarov-2026-game6 21...Nac4

@@ -321,6 +321,24 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
     return name, pgn + "\n", "\n".join(notes) + "\n"
 
 
+def _with_boards(notes: str, path: str, name: str) -> str:
+    """boards.txt in the book's folder: boards you asked for, one per line, "<game> <move>", e.g.
+    "gukesh-sindarov-2026-game6 21...Nac4": a board after that move (before the next one). Kept when the
+    study is imported again."""
+    if not os.path.exists(path):
+        return notes
+    wanted = [line.split()[1] for line in open(path, encoding="utf-8")
+              if len(line.split()) == 2 and line.split()[0] == name and not line.startswith("#")]
+    lines = notes.split("\n")
+    for label in wanted:
+        at = next((k for k, l in enumerate(lines) if l.split(" |")[0] == f"@ {label}"), None)
+        if at is None:
+            lines += ["", f"@ {label} | board"]
+        elif "board" not in lines[at]:
+            lines[at] = f"@ {label} | board"
+    return "\n".join(lines)
+
+
 def _with_before(notes: str, path: str) -> str:
     """before/<game>.tex in the book's folder: your own text at the start of that game, before the
     study's first comment. It is kept when the study is imported again."""
@@ -357,6 +375,7 @@ def run(pgn_path: str, book: str, players: List[str], title: Optional[str], even
                 continue
             name, pgn, notes = convert(game, event_short)
             notes = _with_before(notes, os.path.join(folder, "before", name + ".tex"))
+            notes = _with_boards(notes, os.path.join(folder, "boards.txt"), name)
             for ext, text in ((".pgn", pgn), (".tex", notes)):
                 with open(os.path.join(folder, name + ext), "w", encoding="utf-8") as out:
                     out.write(text)
