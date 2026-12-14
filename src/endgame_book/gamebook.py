@@ -344,6 +344,7 @@ def game_latex(name: str, folder: str, report: List[str], level: str = "section"
     with open(os.path.join(folder, name + ".pgn"), encoding="utf-8") as handle:
         game = chess.pgn.read_game(handle)
     title, notes = read_notes(os.path.join(folder, name + ".tex"))
+    all_games = _all_games(folder)
     h = game.headers
     title = title or f"{h.get('White', '?')} - {h.get('Black', '?')}, {h.get('Event', '')} {h.get('Date', '')[:4]}"
     by_move: Dict[str, Note] = {}
@@ -396,16 +397,27 @@ def game_latex(name: str, folder: str, report: List[str], level: str = "section"
         out.append(f"% note: @ {name} {label}")
         clocks = (f"\\egclocks{{{players[True]}}}{{{_left(left[True])}}}{{{players[False]}}}{{{_left(left[False])}}}"
                   if left[True] is not None and left[False] is not None else "")
+        game_board = []
         if note.board:
             if note.exercise:
-                out.append(f"% exercise: {name} {label}")
+                game_board.append(f"% exercise: {name} {label}")
             if clocks:                                               # the clocks, above the board
-                out.append(clocks)
-            out.append(f"\\diagram[{name}-{_slug(label)}]{{{board.fen()}}}")
+                game_board.append(clocks)
+            game_board.append(f"\\diagram[{name}-{_slug(label)}]{{{board.fen()}}}")
+        # a book of a whole match: first why the move was played (the note), then the board after it;
+        # elsewhere the board comes first, as you wrote it
+        after = note.board and all_games and note.text
+        if not after:
+            out += game_board
         problems = check_comment(note.text, before, board)
         if note.text:
+            text = mark_problems(note.text, problems)
+            if after:                       # the game's position again after a side line: the board follows anyway
+                text = re.sub(r"\s*\\egclocksnow\s*\\diagram\{[^{}]*\}\s*$", "", text)
             # \egclocksnow in a note (the game's position again after a side line): the clocks of the game
-            out += [mark_problems(note.text, problems).replace("\\egclocksnow", clocks), ""]
+            out += [text.replace("\\egclocksnow", clocks), ""]
+        if after:
+            out += game_board + [""]
         for problem in problems:
             report.append(f"{name}, {label}: {problem}")
     if run:
