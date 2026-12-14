@@ -1,0 +1,3 @@
+# ! ? marks you add: "<game> <move> <mark>", e.g. "gukesh-sindarov-2026-game12 33...Qe2+ !!".
+# Kept when the study is imported again.
+gukesh-sindarov-2026-game12 33...Qe2+ !!

@@ -414,6 +414,33 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
     return name, pgn + "\n", "\n".join(notes) + "\n"
 
 
+_MARKS = {"!": 1, "?": 2, "!!": 3, "??": 4, "!?": 5, "?!": 6}
+
+
+def _add_marks(game, path: str) -> None:
+    """marks.txt in the book's folder: ! ? marks you add, one per line, "<game> <move> <mark>", e.g.
+    "gukesh-sindarov-2026-game12 33...Qe2+ !!". Kept when the study is imported again."""
+    if not os.path.exists(path):
+        return
+    name = None
+    for line in open(path, encoding="utf-8"):
+        parts = line.split()
+        if len(parts) != 3 or line.startswith("#") or parts[2] not in _MARKS:
+            continue
+        if name is None:
+            name = convert(game, "")[0]                  # the game's name, as the book knows it
+        if parts[0] != name:
+            continue
+        for node in game.mainline():
+            board = node.parent.board()
+            label = f"{board.fullmove_number}{'.' if board.turn else '...'}{board.san(node.move)}"
+            if label == parts[1]:
+                node.nags = {n for n in node.nags if n not in _MARKS.values()} | {_MARKS[parts[2]]}
+                break
+        else:
+            WARNINGS.append(f"marks.txt: {parts[0]} {parts[1]}: no such move in the game")
+
+
 def _with_boards(notes: str, path: str, name: str, game=None) -> str:
     """boards.txt in the book's folder: boards you asked for, one per line, "<game> <move>", e.g.
     "gukesh-sindarov-2026-game6 21...Nac4": a board after that move (before the next one). A move that is
@@ -502,6 +529,7 @@ def run(pgn_path: str, book: str, players: List[str], title: Optional[str], even
             who = (game.headers.get("White", "") + " " + game.headers.get("Black", "")).lower()
             if players and not all(p.lower() in who for p in players):
                 continue
+            _add_marks(game, os.path.join(folder, "marks.txt"))
             name, pgn, notes = convert(game, event_short)
             notes = _with_before(notes, os.path.join(folder, "before", name + ".tex"))
             notes = _with_boards(notes, os.path.join(folder, "boards.txt"), name, game)
