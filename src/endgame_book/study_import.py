@@ -69,6 +69,9 @@ def _escape(text: str) -> str:
 # Your comments in better English: {comment as in the study: comment as in the book}, from the book's
 # language.json. A comment you change in the study no longer matches and is printed as you wrote it.
 EDITED: dict = {}
+# Your notes added to a move that the study leaves without them: {"<game> <move>": text}, from the book's
+# notes.json. Kept when the study is imported again.
+ADDED: dict = {}
 CURRENT = {"game": ""}           # the game being converted: "<name>|<comment>" in language.json is for it alone
 WARNINGS: List[str] = []
 
@@ -187,6 +190,12 @@ def comment_text(node: chess.pgn.GameNode) -> str:
     """The comment without [%clk] and other commands, as paragraphs of LaTeX."""
     text = re.sub(r"\[%[^\]]*\]", "", node.comment or "").strip()
     text = EDITED.get(f"{CURRENT['game']}|{text}", EDITED.get(text, text))
+    if isinstance(node, chess.pgn.ChildNode):       # notes.json: your text added to this move
+        board = node.parent.board()
+        label = f"{board.fullmove_number}{'.' if board.turn else '...'}{board.san(node.move)}"
+        added = ADDED.get(f"{CURRENT['game']} {label}")
+        if added:
+            text = (text + "\n" + added).strip()
     text = _RESULT_NOTE.sub("", text.strip()).strip()
     paragraphs = [p.strip() for p in re.split(r"\s*\n\s*", text) if p.strip()]
     out, takeaways = [], None
@@ -563,6 +572,11 @@ def _with_before(notes: str, path: str) -> str:
 def run(pgn_path: str, book: str, players: List[str], title: Optional[str], event_short: str) -> int:
     folder = os.path.join(GAMES, book)
     os.makedirs(folder, exist_ok=True)
+    added = os.path.join(folder, "notes.json")
+    if os.path.exists(added):
+        import json
+        with open(added, encoding="utf-8") as handle:
+            ADDED.update(json.load(handle))
     edits = os.path.join(folder, "language.json")
     if os.path.exists(edits):
         import json
