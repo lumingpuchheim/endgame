@@ -121,7 +121,7 @@ def _idea(key: str) -> str:
 
 
 # index entries whose glossary entry has another name
-INDEX_GLOSSARY = {"Strategy!Do not weaken yourself": "do-not-weaken", "Pawn!Breakthrough": "breakthrough"}
+INDEX_GLOSSARY = {"Strategy!Do not weaken yourself": "do-not-weaken", "Pawn!Breakthrough": "pawn-breakthrough"}
 _WINDOW_END = re.compile(r"(?:[.!?:;]\s|\{|\n|“|”)")
 
 
