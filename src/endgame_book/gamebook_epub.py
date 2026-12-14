@@ -174,7 +174,8 @@ def write_game_epub(book: str, root: str = ".") -> str:
     copyright_html = (f'<div class="copyright"><p>{html.escape(title)}</p>'
                       "<p>Copyright © 2026 Ming Lu</p></div>")
     return epub.write_epub(band, "one", root, conv=conv, title=title, copyright_html=copyright_html,
-                           description=title, extra_css=CSS)
+                           description=title, extra_css=CSS,
+                           cover_image=os.path.join(GAMES, book, "cover.jpg"))
 
 
 def main(argv=None) -> int:

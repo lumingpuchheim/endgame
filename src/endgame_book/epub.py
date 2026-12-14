@@ -1146,7 +1146,7 @@ def index_page(conv: Converter) -> str:
 
 def write_epub(band, book: str = "one", root: str = ".", out: Optional[str] = None, conv=None,
                title: Optional[str] = None, copyright_html: Optional[str] = None,
-               description: Optional[str] = None, extra_css: str = "") -> str:
+               description: Optional[str] = None, extra_css: str = "", cover_image: Optional[str] = None) -> str:
     """The EPUB. The game books (gamebook_epub.py) pass their own converter, title, copyright page and
     description; the endgame books use their band's."""
     conv = conv or Converter(band, book, root)
@@ -1159,7 +1159,13 @@ def write_epub(band, book: str = "one", root: str = ".", out: Optional[str] = No
     failed = draw_boards(conv.boards, images, band)
     failed += draw_charts(conv.charts, images, work)
     cover = os.path.join(work, "cover.jpg")
-    has_cover = draw_cover(os.path.join(band.folder, job + ".pdf"), cover)
+    if cover_image and os.path.exists(cover_image):      # a cover of its own (games/<book>/cover.jpg)
+        import shutil
+        os.makedirs(work, exist_ok=True)
+        shutil.copyfile(cover_image, cover)
+        has_cover = True
+    else:
+        has_cover = draw_cover(os.path.join(band.folder, job + ".pdf"), cover)
     title, subtitle = (title, "") if title else title_of(band, book)
     description = description if description is not None else band.describe()
     ident = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "endgame-book/" + job))
@@ -1272,7 +1278,8 @@ def write_epub(band, book: str = "one", root: str = ".", out: Optional[str] = No
     report = [f"written   {out}  ({len(chapters)} chapters, {len(image_names)} boards, "
               f"{os.path.getsize(out) / 1e6:.1f} MB)"]
     if has_cover:
-        report.append(f"written   {cover}  (the cover for KDP: page 1 of the PDF, 1600 x 2560 pixels)")
+        report.append(f"written   {cover}  (the cover for KDP, 1600 x 2560 pixels"
+                      + (f": {cover_image})" if cover_image and os.path.exists(cover_image) else ": page 1 of the PDF)"))
     else:
         report.append("WARNING   no cover: build the PDF first, the cover is its first page")
     if failed:
