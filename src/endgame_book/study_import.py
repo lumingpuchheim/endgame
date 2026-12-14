@@ -173,6 +173,7 @@ def _count(node: chess.pgn.GameNode) -> int:
     return 1 + sum(_count(child) for child in node.variations)
 
 
+LONG_NOTE = 600          # a note this long (in characters) is a long discussion: a board before the move
 LONG_THINK = 20 * 60     # a move that took longer than this gets a board of the position before it
 
 
@@ -289,6 +290,12 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
         if i > 0 and _needs_board(mainline[i - 1], True, i - 1 - last_board):
             boards[i - 1] = True
             last_board = i - 1
+    # a long discussion of a move (its note of LONG_NOTE characters or more): the position before it,
+    # unless the reader has just seen it
+    for i in range(1, last + 1):
+        if len("\n\n".join(bodies[i])) >= LONG_NOTE and not boards[i - 1] \
+                and "Back to the game" not in "".join(bodies[i - 1]):
+            boards[i - 1] = True
     # a long think (more than LONG_THINK seconds on one move): the position the player was looking at
     for ply, spent in _times_used(game).items():
         if spent > LONG_THINK and 0 < ply <= last:
