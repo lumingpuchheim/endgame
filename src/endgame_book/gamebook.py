@@ -102,6 +102,35 @@ def _problem(text: str, move: str, first: str) -> Problem:
     return p
 
 
+def _tree_as_parentheses(text: str) -> str:
+    """Side lines as a tree (\\egline[2]{...}: a branch, one step further in, of the line above it) are
+    checked as if the branches stood in parentheses, as in PGN: each branch starts where the line it
+    branches off stops."""
+    out, pos, opened = [], 0, 0
+    for m in re.finditer(r"\\egline(?:\[(\d+)\])?\{", text):
+        if m.start() < pos:
+            continue
+        depth, i, level = int(m.group(1) or 1), m.end(), 1
+        while i < len(text) and level:              # the paragraph's closing brace
+            level += {"{": 1, "}": -1}.get(text[i], 0)
+            i += 1
+        out.append(text[pos:m.start()])
+        if depth == 1:
+            out.append(")" * opened)
+            opened = 0
+        else:
+            while opened > depth - 2:
+                out.append(")")
+                opened -= 1
+            while opened < depth - 1:
+                out.append("(")
+                opened += 1
+        out.append(text[m.end():i - 1] + ". ")      # a line ends where its paragraph ends
+        pos = i
+    out.append(text[pos:] + ")" * opened)
+    return "".join(out)
+
+
 def check_comment(text: str, before: Dict[Tuple[int, bool], chess.Board],
                   here: Optional[chess.Board] = None) -> List[str]:
     """The moves in a comment that cannot be played. Each line starts from the game's position before the
@@ -110,6 +139,7 @@ def check_comment(text: str, before: Dict[Tuple[int, bool], chess.Board],
     then 34.Qb7"), or, in parentheses, branches off the line it stands in; a board of its own in the
     comment (\\diagram{FEN}) is a starting position too. Moves inside \\nocheck{...} are not checked:
     a move that is impossible on purpose, e.g. a thinking error your reflection points out."""
+    text = _tree_as_parentheses(text)
     text = re.sub(r"\\nocheck\{[^{}]*\}", lambda m: " " * len(m.group(0)), text)
     text = plain(text)
     runs = runs_of_moves(text)
@@ -573,7 +603,8 @@ MAIN = r"""\documentclass[12pt,a4paper,oneside]{memoir}
 % set apart by space; inside a group the paragraphs stay close
 \renewcommand{\moves}[1]{\par\vspace{1.6\baselineskip plus 4pt}\noindent{\large\bfseries #1}\par\nopagebreak[3]}
 % A side line (from a lichess study): smaller and indented, below the note it belongs to
-\providecommand{\egline}[1]{\par{\small\leftskip=1.5em\noindent #1\par}\nopagebreak[2]}
+% \egline{...}: a side line; \egline[2]{...}: a branch of it, one step further in
+\providecommand{\egline}[2][1]{\par{\small\leftskip=#1\dimexpr1.5em\relax\noindent #2\par}\nopagebreak[2]}
 % A lesson, for chess and for life (a comment that starts with "Lesson:" in a lichess study): in a box
 \providecommand{\eglesson}[1]{\par\medskip\noindent\colorbox{ocre!10}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
   {\color{ocre}\bfseries Lesson.}\ #1}}\par\medskip}

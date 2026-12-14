@@ -1123,4 +1123,17 @@ def test_study_import_notes_and_resignation():
     assert name == "gukesh-sindarov-2026-game6"
     assert "[%clk" in moves and "Bb5" not in moves                   # the game ends where he resigns
     assert "@ 2.Nf3\nLeko: natural.\n\n\\egline{2.\\B c4 \\N f6: The position is equal. c2 is fine.}" in notes
-    assert "@ 2...Nc6\nGukesh resigns.\n\n\\egline{3.\\B b5 a6.}" in notes   # the rest is analysis
+    assert "@ 2...Nc6\nGukesh resigns.\n\n\\egline{3.\\B b5 a6}" in notes   # the rest is analysis
+
+
+def test_side_lines_as_a_tree():
+    """A side line that branches: the branches follow, one step further in, and the checker reads
+    them as if they stood in parentheses."""
+    import io
+    import chess.pgn
+    from endgame_book import study_import
+    from endgame_book.gamebook import _tree_as_parentheses
+    game = chess.pgn.read_game(io.StringIO("1. e4 (1. d4 d5 (1... Nf6 2. c4) 2. c4) (1. Nf3) 1... e5 *"))
+    side = study_import._side(game.variations[1])
+    assert side == "\\egline{1.d4}\n\\egline[2]{1...d5 2.c4}\n\\egline[2]{1...\\N f6 2.c4}"
+    assert re.sub(r"\\s+", "", _tree_as_parentheses(side)) == "1.d4.(1...d52.c4.)(1...\\Nf62.c4.)"

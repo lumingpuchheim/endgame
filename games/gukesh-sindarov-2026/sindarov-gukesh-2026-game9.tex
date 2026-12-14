@@ -11,24 +11,30 @@ I feel this is what Gukesh is aiming for: a position without clarity. He accepts
 @ 7...h6 | board
 
 @ 8.g4
-\egline{8.O-O-O \N gf6 9.e5: \egquote{Leko}{“This is a typical idea: White pushes the pawn because of the pin on the d-file. Instead of panicking, Black has a defence.”} 9...b4: \egquote{Leko}{“Pay attention. If White's king were on b1, White could take on f6 and g7. With the king on c1 that is impossible, because ...cxd2 comes with check, and White loses material.”} 10.exf6 bxc3 11.fxg7? (11.\Q xc3 \N xf6: The position is equal. \egquote{Svidler}{“This is a dream position for Black: the b-file is open, and Black can castle queenside. I am shocked that the position is not better for Black.”}) 11...cxd2+: Black is winning.}
+\egline{8.O-O-O \N gf6 9.e5: \egquote{Leko}{“This is a typical idea: White pushes the pawn because of the pin on the d-file. Instead of panicking, Black has a defence.”} 9...b4: \egquote{Leko}{“Pay attention. If White's king were on b1, White could take on f6 and g7. With the king on c1 that is impossible, because ...cxd2 comes with check, and White loses material.”} 10.exf6 bxc3}
+\egline[2]{11.fxg7? cxd2+: Black is winning.}
+\egline[2]{11.\Q xc3 \N xf6: The position is equal. \egquote{Svidler}{“This is a dream position for Black: the b-file is open, and Black can castle queenside. I am shocked that the position is not better for Black.”}}
 
 @ 8...Bb7
 \egquote{Svidler}{“As Black I am not worried after g4. Black can play ...\N gf6 and ...\N b6, emptying d7 for the knight from f6.”}
 
 \egquote{Leko}{“Now the queen on d8 is protected, so there is no pin on the d-file. He intends ...c5.”}
 
-\egline{8...\N gf6 9.\N h3 \N b6.}
+\egline{8...\N gf6 9.\N h3 \N b6}
 
 @ 10.a3 | board
 \egquote{Leko}{“With h4 and g4 Sindarov shows aggression, then he slows down with \N ge2 and a3. These moves don't match.”}
 
-\egline{10.O-O-O b4 11.\N d5 cxd4?: \egquote{Svidler}{“The position is a version of the Dragondorf Sicilian in which White is better, because Black hasn't played ...\N f6 and ...h5 yet.”} (11...e6 12.\N df4 \N e7: The position is equal.) 12.\N xd4.}
+\egline{10.O-O-O b4 11.\N d5}
+\egline[2]{11...cxd4?: \egquote{Svidler}{“The position is a version of the Dragondorf Sicilian in which White is better, because Black hasn't played ...\N f6 and ...h5 yet.”} 12.\N xd4}
+\egline[2]{11...e6 12.\N df4 \N e7: The position is equal.}
 
 @ 10...Ngf6 | board
 Gukesh takes his time over the decision.
 
-\egline{10...e6 11.O-O-O (11.dxc5: The computer recommends this line. Now Black no longer has the ...d5 break! 11...dxc5 12.O-O-O \Q c7 13.\N f4 \N e5 14.\Q d6 \Q xd6 15.\R xd6 \N e7: Gukesh may have rejected ...e6 because here the queens come off.) 11...\N e7 12.\K b1 \Q c7: \egquote{Svidler}{“Black can castle long and break through with ...d5. Playing g4 makes White vulnerable, because the f3 pawn is weak.”}.}
+\egline{10...e6}
+\egline[2]{11.O-O-O \N e7 12.\K b1 \Q c7: \egquote{Svidler}{“Black can castle long and break through with ...d5. Playing g4 makes White vulnerable, because the f3 pawn is weak.”}}
+\egline[2]{11.dxc5: The computer recommends this line. Now Black no longer has the ...d5 break! 11...dxc5 12.O-O-O \Q c7 13.\N f4 \N e5 14.\Q d6 \Q xd6 15.\R xd6 \N e7: Gukesh may have rejected ...e6 because here the queens come off.}
 
 @ 11...Nb6 | board
 \textbf{Thinking where there is nothing to calculate.} Gukesh spends 20 minutes on this move, although neither side has castled and nothing is forced. Watching live, I was frustrated: just make a move!
@@ -36,7 +42,9 @@ Gukesh takes his time over the decision.
 Black wants his knights on b6 and d7 and threatens ...\N c4; White cannot open lines with his pawns on g4 and h4. The position resembles a Sicilian Dragon or Najdorf, where Black’s central idea is ...d5.
 
 @ 12.Ng3 | board
-\egline{12.g5 hxg5 (12...\N h5 13.gxh6 \B f6 14.b3 cxd4 15.\B xd4 e5 16.\B f2 d5 17.\B xb6 \Q xb6 18.\N xd5 \B xd5 19.exd5 O-O) 13.hxg5 \N fd7.}
+\egline{12.g5}
+\egline[2]{12...hxg5 13.hxg5 \N fd7}
+\egline[2]{12...\N h5 13.gxh6 \B f6 14.b3 cxd4 15.\B xd4 e5 16.\B f2 d5 17.\B xb6 \Q xb6 18.\N xd5 \B xd5 19.exd5 O-O}
 
 @ 12...Qc7
 \textbf{Planning, not calculating.} Again 5 minutes for a natural move. Two points behind, Gukesh certainly doesn’t want to trade queens, so ...\Q c7 is logical: make the move and see what happens.
@@ -45,14 +53,14 @@ Black wants his knights on b6 and d7 and threatens ...\N c4; White cannot open l
 
 \textbf{\termas{closing-the-files}{...h5 was the key move}\egidea{\term{closing-the-files}}\index{Strategy!Closing the files}.} Here and over the next few moves ...h5 was good, and Gukesh missed it: as long as the kingside stays closed, Black can castle there.
 
-\egline{12...h5 13.dxc5 hxg4 14.fxg4 dxc5 15.\Q xd8+ \R xd8 16.\B xc5 \N c4.}
+\egline{12...h5 13.dxc5 hxg4 14.fxg4 dxc5 15.\Q xd8+ \R xd8 16.\B xc5 \N c4}
 
 @ 13.O-O-O
 Sindarov had shown his intention to play h5 and then changed his mind and castled, the first time this happened in the match.
 
-\egline{13.h5 \N fd7 14.hxg6 fxg6 15.O-O-O O-O-O 16.\K b1 \K b8.}
+\egline{13.h5 \N fd7 14.hxg6 fxg6 15.O-O-O O-O-O 16.\K b1 \K b8}
 
-\egline{13.g5 hxg5 14.hxg5 \R xh3 15.gxf6 \B xf6 16.\B xh3 \N c4 17.\Q e2 \N xe3.}
+\egline{13.g5 hxg5 14.hxg5 \R xh3 15.gxf6 \B xf6 16.\B xh3 \N c4 17.\Q e2 \N xe3}
 
 \diagram{r3k3/1bq1pp2/p2p1bp1/1pp5/3PP3/P1N1nPNB/1PP1Q3/R3K3 w Qq - 0 18}
 
@@ -62,13 +70,15 @@ Sindarov had shown his intention to play h5 and then changed his mind and castle
 @ 13...b4
 \textbf{Where should the black king go?} Castling kingside is bad because of g5. Staying in the center with the h-file closed, Black must reckon with White opening the d-file. After ...b4, the exchange of pawns stops White from opening the d-file and keeps Black’s options open: he may also castle queenside.
 
-\egline{13...h5 14.gxh5 \N xh5 15.\N xh5 \R xh5 16.dxc5 dxc5.}
+\egline{13...h5 14.gxh5 \N xh5 15.\N xh5 \R xh5 16.dxc5 dxc5}
 
 @ 15.Na2 | board
 \textbf{\termas{prophylaxis}{Think like Petrosian}\egidea{\term{prophylaxis}}\index{Strategy!Prophylaxis}.} If Black can close the kingside and then castle there, he can attack for free. ...h5 must be checked, since it is also White’s main resource.
 
 @ 15...a5
-\egline{15...h5 16.gxh5 (16.g5 b3 17.\N c3 bxc2 18.\Q xc2 \N fd7 19.\K b1 O-O: Black’s king is much safer, and he can attack freely.) 16...\N xh5 17.\Q xb4 \N xg3 18.\R xg3 \R xh4.}
+\egline{15...h5}
+\egline[2]{16.gxh5 \N xh5 17.\Q xb4 \N xg3 18.\R xg3 \R xh4}
+\egline[2]{16.g5 b3 17.\N c3 bxc2 18.\Q xc2 \N fd7 19.\K b1 O-O: Black’s king is much safer, and he can attack freely.}
 
 @ 16.h5 | board
 \egline{16.\K b1 h5 17.gxh5 \N xh5: Sindarov mentioned this line in the press conference after the game. He did not like it, which is why he played h5.}
@@ -76,7 +86,7 @@ Sindarov had shown his intention to play h5 and then changed his mind and castle
 @ 16...Ba6
 \textbf{Keep the piece that does the most damage.} \egquote{Svidler}{“Black’s knight can do much more damage than the bishop.”} So ...\B a6, exchanging the bishop, is more logical than ...\N c4.
 
-\egline{16...\N c4 17.\B xc4 \Q xc4: The engine says this is also playable. 18.\K b1 \N d7 19.hxg6 fxg6 20.\B xh6: Losing the h6 pawn is not the end of the world for Black, because White’s bishop on h6 is pinned\index{Pin}. For a human, however, the decision is difficult. 20...b3 21.cxb3 \Q xb3 22.\N c3? \N b6 23.\R dh1 \N c4.}
+\egline{16...\N c4 17.\B xc4 \Q xc4: The engine says this is also playable. 18.\K b1 \N d7 19.hxg6 fxg6 20.\B xh6: Losing the h6 pawn is not the end of the world for Black, because White’s bishop on h6 is pinned\index{Pin}. For a human, however, the decision is difficult. 20...b3 21.cxb3 \Q xb3 22.\N c3? \N b6 23.\R dh1 \N c4}
 
 \diagram{r3k2r/1b2p1b1/3p2pB/p7/2nPP1P1/1qN2PNR/1P1Q4/1K5R w kq - 4 24}
 
@@ -86,15 +96,23 @@ Sindarov had shown his intention to play h5 and then changed his mind and castle
 @ 18.Qd3
 White’s position is very dangerous now.
 
-\egline{18.hxg6 \N c4 19.gxf7+? (19.\Q d3 b3 20.\N c3 a4 21.\R dh1) 19...\K xf7 20.\Q d3 a4: Black mobilizes his forces.}
+\egline{18.hxg6 \N c4}
+\egline[2]{19.gxf7+? \K xf7 20.\Q d3 a4: Black mobilizes his forces.}
+\egline[2]{19.\Q d3 b3 20.\N c3 a4 21.\R dh1}
 
 @ 18...Nc4 | board
 
 @ 19.Kb1
-\egline{19.hxg6 b3: Gukesh was very happy with this move; Sindarov was not. 20.\N c3 a4 21.\N b5! (21.\N f5 a3 (21...fxg6 22.\N b5 \Q c6 23.\N xg7+ \K f7 24.\N a3: By closing the lines on the queenside, White defends successfully.) 22.cxb3 \N xb2 (22...a2? 23.\N xg7+ \K f8 24.bxc4 a1=Q+ 25.\K c2 \Q aa5 26.g5) 23.\Q xa6 \Q xc3+ 24.\K b1 \N xd1 25.\Q a8+ \K d7 26.\Q b7+ \Q c7) 21...\Q c6 22.\N a3: White is still fine, but I don't think this is findable.}
+\egline{19.hxg6 b3: Gukesh was very happy with this move; Sindarov was not. 20.\N c3 a4}
+\egline[2]{21.\N b5! \Q c6 22.\N a3: White is still fine, but I don't think this is findable.}
+\egline[2]{21.\N f5}
+\egline[3]{21...a3 22.cxb3}
+\egline[4]{22...\N xb2 23.\Q xa6 \Q xc3+ 24.\K b1 \N xd1 25.\Q a8+ \K d7 26.\Q b7+ \Q c7}
+\egline[4]{22...a2? 23.\N xg7+ \K f8 24.bxc4 a1=Q+ 25.\K c2 \Q aa5 26.g5}
+\egline[3]{21...fxg6 22.\N b5 \Q c6 23.\N xg7+ \K f7 24.\N a3: By closing the lines on the queenside, White defends successfully.}
 
 @ 19...a4
-\egline{19...\N xe3 20.\Q xe3 g5 21.f4 \N h7 22.\N f5 O-O: \termas{closing-the-files}{The same motif}\egidea{\term{closing-the-files}}\index{Strategy!Closing the files}: by closing all the lines on the kingside, Black can attack freely. In the press conference both players agreed that White’s position was difficult to defend. Psychologically, however, it is hard to exchange the beloved knight on c4! 23.e5 gxf4 24.exd6 \Q xd6 25.\Q d3.}
+\egline{19...\N xe3 20.\Q xe3 g5 21.f4 \N h7 22.\N f5 O-O: \termas{closing-the-files}{The same motif}\egidea{\term{closing-the-files}}\index{Strategy!Closing the files}: by closing all the lines on the kingside, Black can attack freely. In the press conference both players agreed that White’s position was difficult to defend. Psychologically, however, it is hard to exchange the beloved knight on c4! 23.e5 gxf4 24.exd6 \Q xd6 25.\Q d3}
 
 \diagram{5rk1/4ppbn/r2q3p/p4N1P/1p1P1pP1/3Q3R/NPP5/1K1R4 b - - 1 25}
 
@@ -102,12 +120,12 @@ White’s position is very dangerous now.
 \diagram{4k2r/2q1ppb1/r2p1npp/7P/ppnPP1P1/3QBPNR/NPP5/1K1R4 w k - 0 20}
 
 @ 20.Rc1
-\egline{20.\N xb4 \R b6 21.c3 a3 22.b3 \N b2.}
+\egline{20.\N xb4 \R b6 21.c3 a3 22.b3 \N b2}
 
 @ 20...Kd7
 The computer shows some entertaining lines:
 
-\egline{20...\R b6 21.hxg6 fxg6 22.g5 hxg5 23.\R xh8+ \B xh8 24.\B xg5 d5 25.e5 \N d7 26.f4 \B xe5 27.fxe5 \N dxe5.}
+\egline{20...\R b6 21.hxg6 fxg6 22.g5 hxg5 23.\R xh8+ \B xh8 24.\B xg5 d5 25.e5 \N d7 26.f4 \B xe5 27.fxe5 \N dxe5}
 
 \diagram{4k3/2q1p3/1r4p1/3pn1B1/ppnP4/3Q2N1/NPP5/1KR5 w - - 0 28}
 
@@ -121,7 +139,7 @@ The computer shows some entertaining lines:
 
 \eglesson{When we know the main idea of a position, we can often find the right move. For any position, ask: what is the main idea here?}
 
-\egline{21...\R c8 22.g5 \Q b7: Svidler says no one can find this line. 23.\R h2 hxg5 24.gxf7 \Q b5 25.\K a1 b3 26.\N f5 \B f8.}
+\egline{21...\R c8 22.g5 \Q b7: Svidler says no one can find this line. 23.\R h2 hxg5 24.gxf7 \Q b5 25.\K a1 b3 26.\N f5 \B f8}
 
 \diagram{2r2b2/3kpP2/r2p1n2/1q3Np1/p1nPP3/1p1QBP2/NPP4R/K1R5 w - - 2 27}
 
@@ -136,7 +154,9 @@ The computer shows some entertaining lines:
 \egline{24.\N xb4 \R b6 25.c3: White consolidates.}
 
 @ 25...Nh5
-\egline{25...\N xd2+ 26.\N xd2 (26.\Q xd2 g4) 26...\N h5 27.\N xb4 \N f4 28.\Q e3 a3: This is a huge improvement for Black compared with the lines in which his bishop is completely cut off.}
+\egline{25...\N xd2+}
+\egline[2]{26.\N xd2 \N h5 27.\N xb4 \N f4 28.\Q e3 a3: This is a huge improvement for Black compared with the lines in which his bishop is completely cut off.}
+\egline[2]{26.\Q xd2 g4}
 
 @ 26...Ra8
 \egline{26...\N f4 27.\B xa5 \N xd3 28.\B xc7 \N xc1 29.\N xc1 \K xc7: The position should be equal, but Gukesh decides to keep the tension.}
@@ -146,7 +166,7 @@ The computer shows some entertaining lines:
 @ 27...Nxd2+
 \textbf{Black gives up his best attacker.} With the c4 knight gone, ...\N f4 is no longer available, and Black’s position is bad.
 
-\egline{27...\R c8 28.b3 \N xd2+ 29.\B xd2 \Q b6 30.e5 dxe5 31.dxe5+ \K e8.}
+\egline{27...\R c8 28.b3 \N xd2+ 29.\B xd2 \Q b6 30.e5 dxe5 31.dxe5+ \K e8}
 
 @ 31...exd4 | board
 

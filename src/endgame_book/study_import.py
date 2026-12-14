@@ -270,10 +270,40 @@ def _needs_board(node: chess.pgn.ChildNode, has_next: bool, since_last: int) -> 
 
 
 def _side(start: chess.pgn.ChildNode) -> str:
-    """A side line as its own small, indented paragraph, with a board where a long one ends."""
-    # no bold headline inside a side line: there it would stand in the middle of the text
-    text = re.sub(r"\\textbf\{([^{}]*)\}", r"\1", line_text(start))
-    return f"\\egline{{{_closed(text)}}}" + _end_board(start)
+    """A side line as a tree: the line runs to where it branches; there all the possible moves follow,
+    each in its own paragraph, one step further in, the line's own continuation first. A board where a
+    long line ends."""
+    out = []
+    for depth, text in _tree(start, 1):
+        # no bold headline inside a side line: there it would stand in the middle of the text
+        text = re.sub(r"\\textbf\{([^{}]*)\}", r"\1", text)      # each line is its own paragraph: no full stop needed
+        out.append(f"\\egline{{{text}}}" if depth == 1 else f"\\egline[{depth}]{{{text}}}")
+    return "\n".join(out) + _end_board(start)
+
+
+def _tree(start: chess.pgn.ChildNode, depth: int) -> List[tuple]:
+    """[(depth, text)]: the line from `start` until it branches, then each branch one level deeper."""
+    out: List[str] = []
+    node, resume = start, True
+    while True:
+        board = node.parent.board()
+        number = f"{board.fullmove_number}." if board.turn else (f"{board.fullmove_number}..." if resume else "")
+        out.append(number + _san(board, node))
+        resume = False
+        said = verdict(board, node)
+        text = comment_text(node)
+        if said or text:
+            out[-1] += ":"                  # so that a word of the comment is not read as the next move
+            out.append(" ".join(t for t in (said, text.replace("\n\n", " ")) if t))
+            resume = True
+        if not node.variations:
+            return [(depth, " ".join(out))]
+        if len(node.variations) > 1:        # a branch: every possible move, one level deeper
+            paragraphs = [(depth, " ".join(out))]
+            for child in node.variations:
+                paragraphs += _tree(child, depth + 1)
+            return paragraphs
+        node = node.variations[0]
 
 
 def _end_board(start: chess.pgn.ChildNode) -> str:
