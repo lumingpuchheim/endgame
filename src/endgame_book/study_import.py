@@ -52,8 +52,9 @@ def _escape(text: str) -> str:
     text = text.replace("~", "-").replace("^", "")
 
     text = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", text)       # **the point** in bold
-    text = re.sub(r"\s*\[([a-z][a-z-]*)\]", lambda m: _idea(m.group(1)), text)      # [prophylaxis]: an idea
-    text = re.sub(r"\s*\[index:\s*([^\]]+)\]", lambda m: f"\\index{{{m.group(1).strip()}}}", text)   # an index entry only
+    # [prophylaxis]: an idea; [index: Pin]: an index entry. The words they follow become a link to the
+    # glossary, as in the endgame books, so the margin note does not come out of nowhere.
+    text = _with_links(text)
     # what someone said: Leko: “...” in the commentators' own voice
     text = re.sub(r"\b((?:[A-Z][a-z]+ )?[A-Z][a-z]+):\s*(“[^”]*”)", lambda m: f"\\egquote{{{m.group(1)}}}{{{m.group(2)}}}"
                   if m.group(1).split()[-1] in SPEAKERS else m.group(0), text)
@@ -82,6 +83,19 @@ def _glossary() -> dict:
 GLOSSARY = _glossary()
 
 
+def _glossary_words() -> dict:
+    """{key: {its words in lower case}}: the name without the kind in parentheses, and the text."""
+    path = os.path.join("lib", "glossary.tex")
+    text = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+    words = {}
+    for key, name, shown in re.findall(r"\\newglossaryentry\{([^}]*)\}\{name=\{([^}]*)\}(?:,\s*text=\{([^}]*)\})?", text):
+        words[key] = {w.strip().lower() for w in (re.sub(r"\s*\([^)]*\)\s*$", "", name), shown) if w.strip()}
+    return words
+
+
+GLOSSARY_WORDS = _glossary_words()
+
+
 # Ideas that your endgame books index under another name: the game books use the same entry.
 SAME_AS_ENDGAME_BOOK = {
     "wrong-bishop": "Theoretical draws!Wrong bishop and rook's pawn against king",
@@ -101,6 +115,72 @@ def _idea(key: str) -> str:
     index = f"{kind[:1].upper() + kind[1:]}!{entry}" if kind else entry
     index = SAME_AS_ENDGAME_BOOK.get(key, index)
     return f"\\egidea{{\\term{{{key}}}}}\\index{{{index}}}"
+
+
+# index entries whose glossary entry has another name
+INDEX_GLOSSARY = {"Strategy!Do not weaken yourself": "do-not-weaken", "Pawn!Breakthrough": "breakthrough"}
+_WINDOW_END = re.compile(r"(?:[.!?:;]\s|\{|\n|“|”)")
+
+
+def _glossary_key(entry: str) -> Optional[str]:
+    """The glossary key of an index entry ('Practical play!Process of elimination' -> 'process-of-elimination')."""
+    if entry in INDEX_GLOSSARY:
+        return INDEX_GLOSSARY[entry]
+    leaf = entry.split("!")[-1].strip().lower()
+    for key, words in GLOSSARY_WORDS.items():
+        if leaf in words:
+            return key
+    return None
+
+
+def _link(before: str, key: str) -> str:
+    """The words just before a marker, as a link to the glossary entry: the entry's own words if the
+    sentence has them ('process of elimination', 'prophylactic'), else the end of the sentence."""
+    starts = [m.end() for m in _WINDOW_END.finditer(before)]
+    start = starts[-1] if starts else 0
+    window = before[start:]
+    if not window.strip() or "\\" in window.replace("\\textbf", ""):
+        return before
+    found = None
+    for phrase in sorted(GLOSSARY_WORDS.get(key, ()), key=len, reverse=True):
+        m = list(re.finditer(re.escape(phrase), window, re.I))
+        if m:
+            found = (m[-1].start(), m[-1].end())
+            break
+    if found is None:                              # 'prophylactic', 'pinned', 'weaknesses': a word of the entry
+        for phrase in GLOSSARY_WORDS.get(key, ()):
+            for word in phrase.split():
+                if len(word) >= 5:
+                    stem = word[:max(4, len(word) - 3)]
+                    m = list(re.finditer(r"\b" + re.escape(stem) + r"\w*", window, re.I))
+                    if m:
+                        found = (m[-1].start(), m[-1].end())
+                        break
+            if found:
+                break
+    if found is None:                              # the end of the sentence: at most eight words
+        words = list(re.finditer(r"\S+", window))
+        if not words:
+            return before
+        first = words[0] if len(words) <= 8 else words[-4]
+        found = (first.start(), words[-1].end())
+    a, b = found
+    return before[:start] + window[:a] + "\\termas{" + key + "}{" + window[a:b] + "}" + window[b:]
+
+
+def _with_links(text: str) -> str:
+    out, pos = "", 0
+    for m in re.finditer(r"\s*\[(?:([a-z][a-z-]*)|index:\s*([^\]]+))\]", text):
+        before = out + text[pos:m.start()]
+        if m.group(1):                              # [prophylaxis]
+            key = m.group(1)
+            out = (_link(before, key) if key in GLOSSARY else before) + _idea(key)
+        else:                                       # [index: Pin]
+            entry = m.group(2).strip()
+            key = _glossary_key(entry)
+            out = (_link(before, key) if key else before) + f"\\index{{{entry}}}"
+        pos = m.end()
+    return out + text[pos:]
 
 
 def comment_text(node: chess.pgn.GameNode) -> str:
