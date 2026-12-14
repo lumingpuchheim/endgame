@@ -285,7 +285,7 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
         if any("\\diagram{" in part for part in parts) and not (i == last and end_text):
             # a board from a side line or a comment: show the game's position again, so the reader
             # knows where the game stands before its next move
-            parts.append("{\\color{muted}\\itshape Back to the game:}\n\\diagram{" + node.board().fen() + "}")
+            parts.append("\\egclocksnow\n\\diagram{" + node.board().fen() + "}")
         bodies.append(parts)
         if i > 0 and _needs_board(mainline[i - 1], True, i - 1 - last_board):
             boards[i - 1] = True
@@ -294,7 +294,7 @@ def convert(game: chess.pgn.Game, event_short: str) -> tuple:
     # unless the reader has just seen it
     for i in range(1, last + 1):
         if len("\n\n".join(bodies[i])) >= LONG_NOTE and not boards[i - 1] \
-                and "Back to the game" not in "".join(bodies[i - 1]):
+                and "\\egclocksnow" not in "".join(bodies[i - 1]):
             boards[i - 1] = True
     # a long think (more than LONG_THINK seconds on one move): the position the player was looking at
     for ply, spent in _times_used(game).items():

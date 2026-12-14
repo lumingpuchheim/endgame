@@ -364,15 +364,18 @@ def game_latex(name: str, folder: str, report: List[str], level: str = "section"
         out.append("\\moves{" + " ".join(run) + "}")
         run, resume = [], True
         out.append(f"% note: @ {name} {label}")
+        clocks = (f"\\egclocks{{{players[True]}}}{{{_left(left[True])}}}{{{players[False]}}}{{{_left(left[False])}}}"
+                  if left[True] is not None and left[False] is not None else "")
         if note.board:
             if note.exercise:
                 out.append(f"% exercise: {name} {label}")
-            if left[True] is not None and left[False] is not None:   # the clocks, above the board
-                out.append(f"\\egclocks{{{players[True]}}}{{{_left(left[True])}}}{{{players[False]}}}{{{_left(left[False])}}}")
+            if clocks:                                               # the clocks, above the board
+                out.append(clocks)
             out.append(f"\\diagram[{name}-{_slug(label)}]{{{board.fen()}}}")
         problems = check_comment(note.text, before, board)
         if note.text:
-            out += [mark_problems(note.text, problems), ""]
+            # \egclocksnow in a note (the game's position again after a side line): the clocks of the game
+            out += [mark_problems(note.text, problems).replace("\\egclocksnow", clocks), ""]
         for problem in problems:
             report.append(f"{name}, {label}: {problem}")
     if run:
