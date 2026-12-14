@@ -692,8 +692,14 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="python -m endgame_book.gamebook", description="Build a book of games.")
     parser.add_argument("book", help="the folder under games/, e.g. grandmaster-plays")
     parser.add_argument("--check", action="store_true", help="only check the moves, do not compile")
+    parser.add_argument("--epub", action="store_true",
+                        help="also write the ebook books/<book>/<title>.epub for Kindle (needs: py -m pip install pymupdf)")
     args = parser.parse_args(argv)
-    return build(args.book, not args.check)
+    status = build(args.book, not args.check)
+    if args.epub and status == 0 and not args.check:
+        from .gamebook_epub import write_game_epub
+        print(write_game_epub(args.book))
+    return status
 
 
 if __name__ == "__main__":

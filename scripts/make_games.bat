@@ -5,6 +5,8 @@ rem Usage (from anywhere):
 rem   make_games.bat grandmaster-plays            check every move in games\grandmaster-plays, then build
 rem                                               books\grandmaster-plays\Grandmaster-Plays.pdf
 rem   make_games.bat grandmaster-plays --check    only check the moves
+rem   make_games.bat gukesh-sindarov-2026 --epub also write the ebook (.epub) for Kindle, after the PDF
+rem                                               (needs once: py -m pip install pymupdf)
 rem
 rem Format of the files: see src\endgame_book\gamebook.py.
 

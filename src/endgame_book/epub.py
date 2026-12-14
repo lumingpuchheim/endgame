@@ -1030,6 +1030,7 @@ def glossary(conv: Converter) -> str:
 
 def _person(name: str) -> str:
     """'Kasparov, Garry' -> 'Garry Kasparov', as biblatex prints names."""
+    name = name.replace("{", "").replace("}", "")        # {Chess Cheatsheets}: a name kept whole
     if "," in name:
         last, first = [p.strip() for p in name.split(",", 1)]
         return f"{first} {last}"
@@ -1143,8 +1144,12 @@ def index_page(conv: Converter) -> str:
             + "\n".join(body))
 
 
-def write_epub(band, book: str = "one", root: str = ".", out: Optional[str] = None) -> str:
-    conv = Converter(band, book, root)
+def write_epub(band, book: str = "one", root: str = ".", out: Optional[str] = None, conv=None,
+               title: Optional[str] = None, copyright_html: Optional[str] = None,
+               description: Optional[str] = None, extra_css: str = "") -> str:
+    """The EPUB. The game books (gamebook_epub.py) pass their own converter, title, copyright page and
+    description; the endgame books use their band's."""
+    conv = conv or Converter(band, book, root)
     conv.run()                       # first run: the numbers of all labels
     chapters = conv.run()            # second run: the text, with the links
     job = band.job_two if book == "two" else band.job
@@ -1155,12 +1160,13 @@ def write_epub(band, book: str = "one", root: str = ".", out: Optional[str] = No
     failed += draw_charts(conv.charts, images, work)
     cover = os.path.join(work, "cover.jpg")
     has_cover = draw_cover(os.path.join(band.folder, job + ".pdf"), cover)
-    title, subtitle = title_of(band, book)
+    title, subtitle = (title, "") if title else title_of(band, book)
+    description = description if description is not None else band.describe()
     ident = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "endgame-book/" + job))
 
     files: List[Tuple[str, str, str]] = []           # (href, media type, content or path:...)
     # the PDF's second page, word for word (its first page, the cover, is the ebook's cover)
-    files.append(("copyright.xhtml", "application/xhtml+xml", xhtml("Copyright", (
+    files.append(("copyright.xhtml", "application/xhtml+xml", xhtml("Copyright", copyright_html or (
         f'<div class="copyright"><p>{typography(band.describe())}</p>'
         "<p>Copyright \u00a9 2026 Ming Lu</p>"
         "<p>Games: The Week in Chess. Analysis: Stockfish.</p></div>"))))
@@ -1238,7 +1244,7 @@ def write_epub(band, book: str = "one", root: str = ".", out: Optional[str] = No
            '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">'
            f'<dc:identifier id="uid">{ident}</dc:identifier><dc:title>{html.escape(title)}</dc:title>'
            '<dc:creator>Ming Lu</dc:creator><dc:language>en</dc:language>'
-           f'<dc:description>{html.escape(band.describe())}</dc:description>'
+           f'<dc:description>{html.escape(description)}</dc:description>'
            f'<meta property="dcterms:modified">{modified}</meta>'
            + ('<meta name="cover" content="cover"/>' if has_cover else "") +
            '</metadata><manifest>' + "".join(manifest) + '</manifest>'
@@ -1254,7 +1260,7 @@ def write_epub(band, book: str = "one", root: str = ".", out: Optional[str] = No
                    '</rootfiles></container>', compress_type=zipfile.ZIP_DEFLATED)
         z.writestr("OEBPS/content.opf", opf, compress_type=zipfile.ZIP_DEFLATED)
         z.writestr("OEBPS/toc.ncx", ncx, compress_type=zipfile.ZIP_DEFLATED)
-        z.writestr("OEBPS/style.css", CSS, compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr("OEBPS/style.css", CSS + extra_css, compress_type=zipfile.ZIP_DEFLATED)
         if has_font:
             z.write(FIGURINE_FONT, "OEBPS/fonts/figurines.ttf", compress_type=zipfile.ZIP_DEFLATED)
         for href, _media, content in files:
