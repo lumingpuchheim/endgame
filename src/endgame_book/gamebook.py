@@ -324,8 +324,10 @@ def game_latex(name: str, folder: str, report: List[str], level: str = "section"
             continue
         by_move[key(note.label)] = note
 
-    out = [f"% note: @ {name}", f"\\{level}{{{_tex_title(title)}}}",
-           f"{{\\color{{muted}}{_event_year(h)}, {h.get('Result', '')}}}\\par", ""]
+    out = [f"% note: @ {name}", f"\\{level}{{{_tex_title(title)}}}"]
+    if not _all_games(folder):           # a book of a whole match: no event, and no result to give away
+        out.append(f"{{\\color{{muted}}{_event_year(h)}, {h.get('Result', '')}}}\\par")
+    out.append("")
     start_note = next((n for n in notes if n.label == "start"), None)
     if start_note and start_note.text:
         out += [start_note.text, ""]
